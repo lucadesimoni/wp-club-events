@@ -1,7 +1,38 @@
 # Changelog
 
-All notable changes to **Club Events Manager** are documented here.
+All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
+
+## [2.0.0] — 2026-11-29
+
+### Changed
+- **Package name `wp-club-events-simple`.** Folder, main file
+  (`wp-club-events-simple.php`), release asset (`wp-club-events-simple.zip`)
+  and text domain now match the plugin name. Shortcodes, blocks
+  (`club-events/*`), the `club_event` post type, taxonomies, options and
+  tables keep their names, so existing pages and data keep working.
+- **Uninstall keeps data by default.** `uninstall.php` only removes events,
+  tables and options when `ce_delete_data_on_uninstall` is on (Settings >
+  Uninstall).
+
+### Added
+- **Takeover of the old `club-events` package.** While the old copy is
+  active, this one switches it off (`deactivate_plugins`) and runs its own
+  activation on the next admin request. On `pre_uninstall_plugin` for
+  `club-events/club-events.php` the old `uninstall.php` (which deleted all
+  events) is removed first, so deleting the old copy is safe.
+- **Group filter.** Timeline, cards and calendar render a second chip row
+  for `event_type` when the listing is not limited to one group and shows
+  more than one. Rows combine (AND). Chips come from the shown events only.
+  Items carry `data-category` and `data-type`; bars carry
+  `data-filter-key`. An empty state appears when no event matches.
+
+### Improved
+- **Events without a photo.** Cards use a date tile in the event colour
+  (as in the tiles view) and drop the duplicate date badge.
+- **Event page.** Group badge in the hero, hero text aligned with the
+  content column (container query), no gap under the header, and a
+  two-column details/subscribe layout when there is no description.
 
 ## [1.9.0] — 2026-11-26
 
