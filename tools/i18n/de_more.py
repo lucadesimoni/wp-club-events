@@ -1,9 +1,10 @@
 """German strings added in 2.1.0: admin screens, block editor, Elementor
 widgets, data API (abilities), patterns and loader notices.
 
-Written informal ("du") with "ß". build-de.py derives the variants:
-formal locales use FORMAL, Swiss locales replace "ß" with "ss",
-non-Swiss locales use „…“ instead of «…».
+Written with "du" (the club addresses its members informally, in every
+German locale, also the formal ones) and "ß". build-de.py derives the
+variants: Swiss locales replace "ß" with "ss", non-Swiss locales use „…“
+instead of «…».
 """
 
 MORE = {
@@ -332,62 +333,4 @@ MORE = {
     "ics": "ics",
     "share": "teilen",
     "tiles": "kacheln",
-}
-
-# Formal ("Sie") wording for de_DE_formal and de_CH. Only strings whose
-# informal translation addresses the reader need an entry.
-FORMAL = {
-    # Front end (existing strings)
-    "Stay Updated": "Bleiben Sie auf dem Laufenden",
-    "Subscribe to receive email notifications when new events are posted.": "Abonnieren Sie und erhalten Sie eine E-Mail, sobald ein neuer Anlass veröffentlicht wird.",
-    "Your Name": "Ihr Name",
-    "You are now subscribed to event updates!": "Sie erhalten ab jetzt Benachrichtigungen zu neuen Anlässen!",
-    "You have been unsubscribed.": "Sie wurden abgemeldet.",
-    "Please enter a valid email address.": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-    "You are already subscribed.": "Sie sind bereits angemeldet.",
-    "Please check your email to confirm your subscription.": "Bitte prüfen Sie Ihre E-Mails, um Ihre Anmeldung zu bestätigen.",
-    "Confirm your event subscription — %s": "Bestätigen Sie Ihr Anlass-Abonnement — %s",
-    "Please click the link below to confirm your subscription to event updates:": "Bitte klicken Sie auf den folgenden Link, um Ihr Abonnement für Anlass-Benachrichtigungen zu bestätigen:",
-    "If you did not request this, please ignore this email.": "Falls Sie sich nicht angemeldet haben, können Sie diese E-Mail ignorieren.",
-    "Subscribe — add all events to your calendar": "Abonnieren — alle Anlässe in Ihren Kalender",
-    "No events match your search.": "Keine Anlässe passen zu Ihrer Suche.",
-    "Please %s to view your events.": "Bitte %s, um Ihre Anlässe zu sehen.",
-    "log in": "melden Sie sich an",
-    "You do not have permission to submit events.": "Sie dürfen keine Anlässe einreichen.",
-    "You have not submitted any events yet.": "Sie haben noch keine Anlässe eingereicht.",
-    "You must be logged in.": "Sie müssen angemeldet sein.",
-    "Please enter an event title.": "Bitte geben Sie einen Titel ein.",
-    "Please enter a start date.": "Bitte geben Sie ein Startdatum ein.",
-    "You can only delete your own events.": "Sie können nur eigene Anlässe löschen.",
-    "If the button does not work, copy this link into your browser:": "Falls der Button nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:",
-    "One click to confirm and you will receive new events by e-mail.": "Ein Klick zur Bestätigung – dann erhalten Sie neue Anlässe per E-Mail.",
-    "Confirm your subscription": "Bestätigen Sie Ihr Abo",
-    "Please confirm that you want to receive new events from %s by e-mail.": "Bitte bestätigen Sie, dass Sie neue Anlässe von %s per E-Mail erhalten möchten.",
-    "You receive this e-mail because this address was entered in the event subscription form.": "Sie erhalten diese E-Mail, weil diese Adresse im Anmeldeformular für Anlässe eingetragen wurde.",
-    "You will no longer receive e-mails about new events.": "Sie erhalten dann keine E-Mails mehr zu neuen Anlässen.",
-    "The attached calendar file (.ics) adds the event to your calendar.": "Mit der angehängten Kalenderdatei (.ics) tragen Sie den Anlass in Ihren Kalender ein.",
-    "You receive this e-mail because you subscribed to new events.": "Sie erhalten diese E-Mail, weil Sie neue Anlässe abonniert haben.",
-    "Without a selection you receive all events.": "Ohne Auswahl erhalten Sie alle Anlässe.",
-    "You can unsubscribe at any time with the link in every e-mail.": "Abmelden können Sie sich jederzeit über den Link in jeder E-Mail.",
-    "WP Club Events Simple replaces the previous \"Club Events\" package. The old copy has been switched off; your events, settings and subscribers stay as they are. You can delete the old plugin from the plugin list.": "WP Club Events Simple ersetzt das bisherige Paket «Club Events». Die alte Kopie wurde ausgeschaltet; Anlässe, Einstellungen und Abonnenten bleiben unverändert. Das alte Plugin können Sie in der Plugin-Liste löschen.",
-    # Admin and editor
-    "Are you sure? This cannot be undone.": "Sind Sie sicher? Das kann nicht rückgängig gemacht werden.",
-    "Name is required.": "Bitte geben Sie einen Namen ein.",
-    "Sync failed. Check your API key and calendar ID.": "Synchronisierung fehlgeschlagen. Prüfen Sie API-Schlüssel und Kalender-ID.",
-    "Click \"Add Calendar\" to connect your first Google Calendar.": "Klicken Sie auf «Kalender hinzufügen», um Ihren ersten Google Kalender zu verbinden.",
-    "Create event types to categorize and color-code your calendar events.": "Legen Sie Gruppen an, um Anlässe aus dem Kalender zuzuordnen und farbig zu markieren.",
-    "Enter the global API key in Sync Settings, then add each calendar with its Calendar ID.": "Tragen Sie den API-Schlüssel in den Synchronisierungs-Einstellungen ein und fügen Sie dann jeden Kalender mit seiner Kalender-ID hinzu.",
-    "Go to console.cloud.google.com, create a project, and enable the Google Calendar API.": "Öffnen Sie console.cloud.google.com, legen Sie ein Projekt an und aktivieren Sie die Google Calendar API.",
-    "In Credentials, create an API key. Restrict it to the Calendar API and your domain.": "Erstellen Sie unter «Anmeldedaten» einen API-Schlüssel und beschränken Sie ihn auf die Calendar API und Ihre Domain.",
-    "In Google Calendar Settings → Access permissions, enable \"Make available to public\".": "Aktivieren Sie in Google Kalender unter Einstellungen → Zugriffsberechtigungen «Öffentlich freigeben».",
-    "No event types yet — create one above first.": "Noch keine Gruppen – legen Sie zuerst oben eine an.",
-    "Used for all calendars unless overridden per-calendar. Restrict it in Google Cloud Console.": "Gilt für alle Kalender, sofern ein Kalender keinen eigenen hat. Beschränken Sie ihn in der Google Cloud Console.",
-    "No upcoming events. Create your first event!": "Keine bevorstehenden Anlässe. Erstellen Sie Ihren ersten Anlass!",
-    "Pick an existing page (e.g. your \"Events\" page that already lists all events with a shortcode). Event links and the \"All Events\" back-link will point here instead of the built-in /events archive.": "Wählen Sie eine bestehende Seite (z. B. Ihre Seite «Anlässe», die alle Anlässe per Shortcode zeigt). Links zu Anlässen und «Alle Anlässe» führen dann dorthin statt zum eingebauten Archiv /events.",
-    "Use the shortcode": "Verwenden Sie den Shortcode",
-    "Add the subscription form to a page with": "Fügen Sie das Abo-Formular auf einer Seite ein mit",
-    "Add the subscription form to any page or post using:": "Fügen Sie das Abo-Formular auf einer Seite oder in einem Beitrag ein mit:",
-    "WP Club Events Simple has not been loaded: another active plugin already defines %s. Deactivate that plugin to use WP Club Events Simple.": "WP Club Events Simple wurde nicht geladen: Ein anderes aktives Plugin definiert bereits %s. Deaktivieren Sie dieses Plugin, um WP Club Events Simple zu nutzen.",
-    "WP Club Events Simple is active twice (two copies of the plugin are installed). Only the first copy is running; deactivate and delete the other one.": "WP Club Events Simple ist doppelt aktiv (zwei Kopien installiert). Nur die erste läuft; deaktivieren und löschen Sie die andere.",
-    "Everything coming up at the club — search, filter by category and add events straight to your calendar.": "Alles, was im Verein ansteht – suchen, nach Kategorie filtern und Anlässe direkt in Ihren Kalender übernehmen.",
 }

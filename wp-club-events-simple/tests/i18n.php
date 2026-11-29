@@ -4,7 +4,7 @@
  *
  * - every translatable string in PHP and JS has a German translation (de_DE),
  * - the block editor gets its own JSON translation file per locale,
- * - formal locales (de_DE_formal, de_CH) never address the reader with "du",
+ * - every German locale addresses the reader with "du", never "Sie",
  * - Swiss locales never use "ß",
  * - placeholders (%s, %d) survive translation.
  *
@@ -84,10 +84,8 @@ foreach ( [ 'de_DE', 'de_DE_formal', 'de_CH', 'de_CH_informal', 'de_AT' ] as $lo
 	}
 	check( "$locale: placeholders kept", ! $bad, implode( ' | ', $bad ) );
 
-	if ( in_array( $locale, [ 'de_DE_formal', 'de_CH' ], true ) ) {
-		$du = array_keys( array_filter( $po, fn( $t ) => preg_match( '/\b(du|dich|dir|dein|deine|deinen|deinem|deiner|deines|Du|Dein|Deine)\b/u', $t ) ) );
-		check( "$locale: formal (no \"du\")", ! $du, implode( ' | ', array_slice( $du, 0, 5 ) ) );
-	}
+	$sie = array_keys( array_filter( $po, fn( $t ) => preg_match( '/\b(Sie|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres)\b/u', $t ) ) );
+	check( "$locale: \"du\" form (no \"Sie\")", ! $sie, implode( ' | ', array_slice( $sie, 0, 5 ) ) );
 	if ( 0 === strpos( $locale, 'de_CH' ) ) {
 		$sz = array_keys( array_filter( $po, fn( $t ) => false !== strpos( $t, 'ß' ) ) );
 		check( "$locale: Swiss spelling (no ß)", ! $sz, implode( ' | ', array_slice( $sz, 0, 5 ) ) );

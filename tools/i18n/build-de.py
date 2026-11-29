@@ -193,10 +193,9 @@ def esc(text):
     return text.replace("\\", "\\\\").replace('"', '\\"')
 
 
-from de_more import MORE, FORMAL  # noqa: E402  (same folder)
+from de_more import MORE  # noqa: E402  (same folder)
 
 ALL = {**STRINGS, **MORE}
-FORMAL_LOCALES = {"de_DE_formal", "de_CH"}
 SWISS_LOCALES = {"de_CH", "de_CH_informal"}
 # Words the Swiss-first catalog writes with "ss" that take "ß" elsewhere.
 ESZETT = {"mässig": "mäßig", "Mässig": "Mäßig", "schliesslich": "schließlich",
@@ -204,8 +203,6 @@ ESZETT = {"mässig": "mäßig", "Mässig": "Mäßig", "schliesslich": "schließl
 
 
 def localise(locale, msgid, text):
-    if locale in FORMAL_LOCALES and msgid in FORMAL:
-        text = FORMAL[msgid]
     if locale in SWISS_LOCALES:
         return text.replace("ß", "ss")
     for ch, de in ESZETT.items():

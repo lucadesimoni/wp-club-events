@@ -3,6 +3,15 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.1] — 2026-11-29
+
+### Changed
+- **"du" in every German locale.** The formal overrides are gone: clubs
+  address their members informally, so `de_DE_formal` and `de_CH` use
+  "du" like the other German locales (widgets, blocks, e-mails, admin).
+  `tests/i18n.php` now fails on any "Sie"/"Ihr" address. Swiss locales
+  keep "ss".
+
 ## [2.1.0] — 2026-11-29
 
 ### Added

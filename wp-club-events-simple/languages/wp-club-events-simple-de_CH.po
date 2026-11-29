@@ -66,13 +66,13 @@ msgid "Link copied!"
 msgstr "Link kopiert!"
 
 msgid "Stay Updated"
-msgstr "Bleiben Sie auf dem Laufenden"
+msgstr "Bleib auf dem Laufenden"
 
 msgid "Subscribe to receive email notifications when new events are posted."
-msgstr "Abonnieren Sie und erhalten Sie eine E-Mail, sobald ein neuer Anlass veröffentlicht wird."
+msgstr "Abonniere und erhalte eine E-Mail, sobald ein neuer Anlass veröffentlicht wird."
 
 msgid "Your Name"
-msgstr "Ihr Name"
+msgstr "Dein Name"
 
 msgid "Optional"
 msgstr "Optional"
@@ -87,22 +87,22 @@ msgid "Categories (optional)"
 msgstr "Kategorien (optional)"
 
 msgid "You are now subscribed to event updates!"
-msgstr "Sie erhalten ab jetzt Benachrichtigungen zu neuen Anlässen!"
+msgstr "Du erhältst ab jetzt Benachrichtigungen zu neuen Anlässen!"
 
 msgid "You have been unsubscribed."
-msgstr "Sie wurden abgemeldet."
+msgstr "Du wurdest abgemeldet."
 
 msgid "Subscriptions are disabled."
 msgstr "Anmeldungen sind zurzeit deaktiviert."
 
 msgid "Please enter a valid email address."
-msgstr "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+msgstr "Bitte gib eine gültige E-Mail-Adresse ein."
 
 msgid "You are already subscribed."
-msgstr "Sie sind bereits angemeldet."
+msgstr "Du bist bereits angemeldet."
 
 msgid "Please check your email to confirm your subscription."
-msgstr "Bitte prüfen Sie Ihre E-Mails, um Ihre Anmeldung zu bestätigen."
+msgstr "Bitte prüfe deine E-Mails, um deine Anmeldung zu bestätigen."
 
 msgid "Invalid or expired confirmation link."
 msgstr "Ungültiger oder abgelaufener Bestätigungslink."
@@ -114,13 +114,13 @@ msgid "Hi there,"
 msgstr "Hallo,"
 
 msgid "Confirm your event subscription — %s"
-msgstr "Bestätigen Sie Ihr Anlass-Abonnement — %s"
+msgstr "Bestätige dein Anlass-Abonnement — %s"
 
 msgid "Please click the link below to confirm your subscription to event updates:"
-msgstr "Bitte klicken Sie auf den folgenden Link, um Ihr Abonnement für Anlass-Benachrichtigungen zu bestätigen:"
+msgstr "Bitte klicke auf den folgenden Link, um dein Abonnement für Anlass-Benachrichtigungen zu bestätigen:"
 
 msgid "If you did not request this, please ignore this email."
-msgstr "Falls Sie sich nicht angemeldet haben, können Sie diese E-Mail ignorieren."
+msgstr "Falls du dich nicht angemeldet hast, kannst du diese E-Mail ignorieren."
 
 msgid "A new event has been posted: %s"
 msgstr "Ein neuer Anlass wurde veröffentlicht: %s"
@@ -192,10 +192,10 @@ msgid "Subscribe (ICS)"
 msgstr "Abonnieren (ICS)"
 
 msgid "Subscribe — add all events to your calendar"
-msgstr "Abonnieren — alle Anlässe in Ihren Kalender"
+msgstr "Abonnieren — alle Anlässe in deinen Kalender"
 
 msgid "No events match your search."
-msgstr "Keine Anlässe passen zu Ihrer Suche."
+msgstr "Keine Anlässe passen zu deiner Suche."
 
 msgid "Upcoming events"
 msgstr "Nächste Anlässe"
@@ -225,13 +225,13 @@ msgid "Please %s to submit events."
 msgstr "Bitte %s, um Anlässe einzureichen."
 
 msgid "Please %s to view your events."
-msgstr "Bitte %s, um Ihre Anlässe zu sehen."
+msgstr "Bitte %s, um deine Anlässe zu sehen."
 
 msgid "log in"
-msgstr "melden Sie sich an"
+msgstr "melde dich an"
 
 msgid "You do not have permission to submit events."
-msgstr "Sie dürfen keine Anlässe einreichen."
+msgstr "Du darfst keine Anlässe einreichen."
 
 msgid "Event Title"
 msgstr "Titel des Anlasses"
@@ -255,7 +255,7 @@ msgid "Submit Event"
 msgstr "Anlass einreichen"
 
 msgid "You have not submitted any events yet."
-msgstr "Sie haben noch keine Anlässe eingereicht."
+msgstr "Du hast noch keine Anlässe eingereicht."
 
 msgid "Event"
 msgstr "Anlass"
@@ -279,16 +279,16 @@ msgid "Delete"
 msgstr "Löschen"
 
 msgid "You must be logged in."
-msgstr "Sie müssen angemeldet sein."
+msgstr "Du musst angemeldet sein."
 
 msgid "Event submissions are not enabled."
 msgstr "Das Einreichen von Anlässen ist nicht aktiviert."
 
 msgid "Please enter an event title."
-msgstr "Bitte geben Sie einen Titel ein."
+msgstr "Bitte gib einen Titel ein."
 
 msgid "Please enter a start date."
-msgstr "Bitte geben Sie ein Startdatum ein."
+msgstr "Bitte gib ein Startdatum ein."
 
 msgid "Event published successfully!"
 msgstr "Anlass erfolgreich veröffentlicht!"
@@ -300,7 +300,7 @@ msgid "Not authorized."
 msgstr "Nicht berechtigt."
 
 msgid "You can only delete your own events."
-msgstr "Sie können nur eigene Anlässe löschen."
+msgstr "Du kannst nur eigene Anlässe löschen."
 
 msgid "Published events can only be deleted by an admin."
 msgstr "Veröffentlichte Anlässe kann nur ein Admin löschen."
@@ -384,31 +384,31 @@ msgid "Pick the level below the heading above the timeline (event titles use the
 msgstr "Eine Ebene unter der Überschrift über dem Zeitstrahl wählen (Anlass-Titel nutzen die nächste Ebene)."
 
 msgid "If the button does not work, copy this link into your browser:"
-msgstr "Falls der Button nicht funktioniert, kopieren Sie diesen Link in Ihren Browser:"
+msgstr "Falls der Button nicht funktioniert, kopiere diesen Link in deinen Browser:"
 
 msgid "Unsubscribe"
 msgstr "Abmelden"
 
 msgid "One click to confirm and you will receive new events by e-mail."
-msgstr "Ein Klick zur Bestätigung – dann erhalten Sie neue Anlässe per E-Mail."
+msgstr "Ein Klick zur Bestätigung – dann erhältst du neue Anlässe per E-Mail."
 
 msgid "Confirm your subscription"
-msgstr "Bestätigen Sie Ihr Abo"
+msgstr "Bestätige dein Abo"
 
 msgid "Please confirm that you want to receive new events from %s by e-mail."
-msgstr "Bitte bestätigen Sie, dass Sie neue Anlässe von %s per E-Mail erhalten möchten."
+msgstr "Bitte bestätige, dass du neue Anlässe von %s per E-Mail erhalten möchtest."
 
 msgid "Confirm subscription"
 msgstr "Abo bestätigen"
 
 msgid "You receive this e-mail because this address was entered in the event subscription form."
-msgstr "Sie erhalten diese E-Mail, weil diese Adresse im Anmeldeformular für Anlässe eingetragen wurde."
+msgstr "Du erhältst diese E-Mail, weil diese Adresse im Anmeldeformular für Anlässe eingetragen wurde."
 
 msgid "Unsubscribe from event e-mails?"
 msgstr "Von den Anlass-E-Mails abmelden?"
 
 msgid "You will no longer receive e-mails about new events."
-msgstr "Sie erhalten dann keine E-Mails mehr zu neuen Anlässen."
+msgstr "Du erhältst dann keine E-Mails mehr zu neuen Anlässen."
 
 msgid "Add to calendar (Apple, Outlook)"
 msgstr "In Kalender eintragen (Apple, Outlook)"
@@ -429,10 +429,10 @@ msgid "View event"
 msgstr "Anlass ansehen"
 
 msgid "The attached calendar file (.ics) adds the event to your calendar."
-msgstr "Mit der angehängten Kalenderdatei (.ics) tragen Sie den Anlass in Ihren Kalender ein."
+msgstr "Mit der angehängten Kalenderdatei (.ics) trägst du den Anlass in deinen Kalender ein."
 
 msgid "You receive this e-mail because you subscribed to new events."
-msgstr "Sie erhalten diese E-Mail, weil Sie neue Anlässe abonniert haben."
+msgstr "Du erhältst diese E-Mail, weil du neue Anlässe abonniert hast."
 
 msgid "[%1$s] New event submission: %2$s"
 msgstr "[%1$s] Neuer Anlass eingereicht: %2$s"
@@ -480,16 +480,16 @@ msgid "Only certain categories (optional)"
 msgstr "Nur bestimmte Kategorien (optional)"
 
 msgid "Without a selection you receive all events."
-msgstr "Ohne Auswahl erhalten Sie alle Anlässe."
+msgstr "Ohne Auswahl erhältst du alle Anlässe."
 
 msgid "You can unsubscribe at any time with the link in every e-mail."
-msgstr "Abmelden können Sie sich jederzeit über den Link in jeder E-Mail."
+msgstr "Abmelden kannst du dich jederzeit über den Link in jeder E-Mail."
 
 msgid "No events match this selection."
 msgstr "Keine Anlässe für diese Auswahl."
 
 msgid "WP Club Events Simple replaces the previous \"Club Events\" package. The old copy has been switched off; your events, settings and subscribers stay as they are. You can delete the old plugin from the plugin list."
-msgstr "WP Club Events Simple ersetzt das bisherige Paket «Club Events». Die alte Kopie wurde ausgeschaltet; Anlässe, Einstellungen und Abonnenten bleiben unverändert. Das alte Plugin können Sie in der Plugin-Liste löschen."
+msgstr "WP Club Events Simple ersetzt das bisherige Paket «Club Events». Die alte Kopie wurde ausgeschaltet; Anlässe, Einstellungen und Abonnenten bleiben unverändert. Das alte Plugin kannst du in der Plugin-Liste löschen."
 
 msgid "Uninstall"
 msgstr "Deinstallation"
@@ -534,10 +534,10 @@ msgid "Add Type"
 msgstr "Gruppe hinzufügen"
 
 msgid "Are you sure? This cannot be undone."
-msgstr "Sind Sie sicher? Das kann nicht rückgängig gemacht werden."
+msgstr "Bist du sicher? Das kann nicht rückgängig gemacht werden."
 
 msgid "Name is required."
-msgstr "Bitte geben Sie einen Namen ein."
+msgstr "Bitte gib einen Namen ein."
 
 msgid "Saved!"
 msgstr "Gespeichert!"
@@ -552,7 +552,7 @@ msgid "Sync complete!"
 msgstr "Synchronisierung abgeschlossen!"
 
 msgid "Sync failed. Check your API key and calendar ID."
-msgstr "Synchronisierung fehlgeschlagen. Prüfen Sie API-Schlüssel und Kalender-ID."
+msgstr "Synchronisierung fehlgeschlagen. Prüfe API-Schlüssel und Kalender-ID."
 
 msgid "Syncing…"
 msgstr "Wird synchronisiert…"
@@ -594,7 +594,7 @@ msgid "Cancel"
 msgstr "Abbrechen"
 
 msgid "Click \"Add Calendar\" to connect your first Google Calendar."
-msgstr "Klicken Sie auf «Kalender hinzufügen», um Ihren ersten Google Kalender zu verbinden."
+msgstr "Klicke auf «Kalender hinzufügen», um deinen ersten Google Kalender zu verbinden."
 
 msgid "Connected Calendars"
 msgstr "Verbundene Kalender"
@@ -606,7 +606,7 @@ msgid "Create an API key"
 msgstr "API-Schlüssel erstellen"
 
 msgid "Create event types to categorize and color-code your calendar events."
-msgstr "Legen Sie Gruppen an, um Anlässe aus dem Kalender zuzuordnen und farbig zu markieren."
+msgstr "Lege Gruppen an, um Anlässe aus dem Kalender zuzuordnen und farbig zu markieren."
 
 msgid "Daily"
 msgstr "Täglich"
@@ -627,7 +627,7 @@ msgid "Enabled"
 msgstr "Aktiviert"
 
 msgid "Enter the global API key in Sync Settings, then add each calendar with its Calendar ID."
-msgstr "Tragen Sie den API-Schlüssel in den Synchronisierungs-Einstellungen ein und fügen Sie dann jeden Kalender mit seiner Kalender-ID hinzu."
+msgstr "Trage den API-Schlüssel in den Synchronisierungs-Einstellungen ein und füge dann jeden Kalender mit seiner Kalender-ID hinzu."
 
 msgid "Found in Google Calendar Settings → Integrate calendar. Looks like: abc123@group.calendar.google.com"
 msgstr "Zu finden in Google Kalender unter Einstellungen → Kalender integrieren. Sieht so aus: abc123@group.calendar.google.com"
@@ -636,7 +636,7 @@ msgid "Future (months)"
 msgstr "Zukunft (Monate)"
 
 msgid "Go to console.cloud.google.com, create a project, and enable the Google Calendar API."
-msgstr "Öffnen Sie console.cloud.google.com, legen Sie ein Projekt an und aktivieren Sie die Google Calendar API."
+msgstr "Öffne console.cloud.google.com, lege ein Projekt an und aktiviere die Google Calendar API."
 
 msgid "Google API Key"
 msgstr "Google-API-Schlüssel"
@@ -651,10 +651,10 @@ msgid "Imported events from this calendar are automatically tagged with the sele
 msgstr "Importierte Anlässe aus diesem Kalender erhalten automatisch die gewählten Gruppen."
 
 msgid "In Credentials, create an API key. Restrict it to the Calendar API and your domain."
-msgstr "Erstellen Sie unter «Anmeldedaten» einen API-Schlüssel und beschränken Sie ihn auf die Calendar API und Ihre Domain."
+msgstr "Erstelle unter «Anmeldedaten» einen API-Schlüssel und beschränke ihn auf die Calendar API und deine Domain."
 
 msgid "In Google Calendar Settings → Access permissions, enable \"Make available to public\"."
-msgstr "Aktivieren Sie in Google Kalender unter Einstellungen → Zugriffsberechtigungen «Öffentlich freigeben»."
+msgstr "Aktiviere in Google Kalender unter Einstellungen → Zugriffsberechtigungen «Öffentlich freigeben»."
 
 msgid "Last Sync"
 msgstr "Letzte Synchronisierung"
@@ -681,7 +681,7 @@ msgid "No event types created yet."
 msgstr "Noch keine Gruppen angelegt."
 
 msgid "No event types yet — create one above first."
-msgstr "Noch keine Gruppen – legen Sie zuerst oben eine an."
+msgstr "Noch keine Gruppen – lege zuerst oben eine an."
 
 msgid "Past (months)"
 msgstr "Vergangenheit (Monate)"
@@ -717,7 +717,7 @@ msgid "Use theme color (Astra)"
 msgstr "Theme-Farbe verwenden (Astra)"
 
 msgid "Used for all calendars unless overridden per-calendar. Restrict it in Google Cloud Console."
-msgstr "Gilt für alle Kalender, sofern ein Kalender keinen eigenen hat. Beschränken Sie ihn in der Google Cloud Console."
+msgstr "Gilt für alle Kalender, sofern ein Kalender keinen eigenen hat. Beschränke ihn in der Google Cloud Console."
 
 msgid "e.g. Club Main Calendar"
 msgstr "z. B. Vereinskalender"
@@ -756,7 +756,7 @@ msgid "Monthly calendar grid + event list"
 msgstr "Monatskalender mit Anlassliste"
 
 msgid "No upcoming events. Create your first event!"
-msgstr "Keine bevorstehenden Anlässe. Erstellen Sie Ihren ersten Anlass!"
+msgstr "Keine bevorstehenden Anlässe. Erstelle deinen ersten Anlass!"
 
 msgid "Published Events"
 msgstr "Veröffentlichte Anlässe"
@@ -864,7 +864,7 @@ msgid "Minimum Role to Submit"
 msgstr "Mindestrolle zum Einreichen"
 
 msgid "Pick an existing page (e.g. your \"Events\" page that already lists all events with a shortcode). Event links and the \"All Events\" back-link will point here instead of the built-in /events archive."
-msgstr "Wählen Sie eine bestehende Seite (z. B. Ihre Seite «Anlässe», die alle Anlässe per Shortcode zeigt). Links zu Anlässen und «Alle Anlässe» führen dann dorthin statt zum eingebauten Archiv /events."
+msgstr "Wähle eine bestehende Seite (z. B. deine Seite «Anlässe», die alle Anlässe per Shortcode zeigt). Links zu Anlässen und «Alle Anlässe» führen dann dorthin statt zum eingebauten Archiv /events."
 
 msgid "Redirects the /events archive to the selected Events Page above, so there is only one events index. (Requires an Events Page to be selected.)"
 msgstr "Leitet das Archiv /events auf die oben gewählte Anlass-Seite um, damit es nur eine Übersicht gibt. (Dafür muss eine Anlass-Seite gewählt sein.)"
@@ -879,7 +879,7 @@ msgid "Subscriber"
 msgstr "Abonnent"
 
 msgid "Use the shortcode"
-msgstr "Verwenden Sie den Shortcode"
+msgstr "Verwende den Shortcode"
 
 msgid "Users at or above this role will have events published immediately. Lower roles go to \"Pending Review\"."
 msgstr "Ab dieser Rolle werden Anlässe sofort veröffentlicht. Bei tieferen Rollen gehen sie zuerst zur Prüfung."
@@ -900,10 +900,10 @@ msgid "%d confirmed subscribers"
 msgstr "%d bestätigte Abonnenten"
 
 msgid "Add the subscription form to a page with"
-msgstr "Fügen Sie das Abo-Formular auf einer Seite ein mit"
+msgstr "Füge das Abo-Formular auf einer Seite ein mit"
 
 msgid "Add the subscription form to any page or post using:"
-msgstr "Fügen Sie das Abo-Formular auf einer Seite oder in einem Beitrag ein mit:"
+msgstr "Füge das Abo-Formular auf einer Seite oder in einem Beitrag ein mit:"
 
 msgid "Confirmed"
 msgstr "Bestätigt"
@@ -930,10 +930,10 @@ msgid "WP Club Events Simple could not start and has been paused for this reques
 msgstr "WP Club Events Simple konnte nicht starten und ist für diesen Aufruf pausiert; der Rest der Website läuft normal. Mit aktiviertem WP_DEBUG zeigt das PHP-Fehlerprotokoll den Grund."
 
 msgid "WP Club Events Simple has not been loaded: another active plugin already defines %s. Deactivate that plugin to use WP Club Events Simple."
-msgstr "WP Club Events Simple wurde nicht geladen: Ein anderes aktives Plugin definiert bereits %s. Deaktivieren Sie dieses Plugin, um WP Club Events Simple zu nutzen."
+msgstr "WP Club Events Simple wurde nicht geladen: Ein anderes aktives Plugin definiert bereits %s. Deaktiviere dieses Plugin, um WP Club Events Simple zu nutzen."
 
 msgid "WP Club Events Simple is active twice (two copies of the plugin are installed). Only the first copy is running; deactivate and delete the other one."
-msgstr "WP Club Events Simple ist doppelt aktiv (zwei Kopien installiert). Nur die erste läuft; deaktivieren und löschen Sie die andere."
+msgstr "WP Club Events Simple ist doppelt aktiv (zwei Kopien installiert). Nur die erste läuft; deaktiviere und lösche die andere."
 
 msgid "WP Club Events Simple needs PHP 7.4 or later (this site runs %s) and has not been loaded."
 msgstr "WP Club Events Simple braucht PHP 7.4 oder neuer (diese Website läuft mit %s) und wurde nicht geladen."
@@ -1077,7 +1077,7 @@ msgid "Events page"
 msgstr "Anlass-Seite"
 
 msgid "Everything coming up at the club — search, filter by category and add events straight to your calendar."
-msgstr "Alles, was im Verein ansteht – suchen, nach Kategorie filtern und Anlässe direkt in Ihren Kalender übernehmen."
+msgstr "Alles, was im Verein ansteht – suchen, nach Kategorie filtern und Anlässe direkt in deinen Kalender übernehmen."
 
 msgid "Heading, intro and the complete Events Hub with search, views and calendar subscription."
 msgstr "Titel, Einleitung und die komplette Anlass-Übersicht mit Suche, Ansichten und Kalender-Abo."
