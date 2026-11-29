@@ -88,6 +88,7 @@ jobs:
           php wp-club-events-simple/tests/directory-readiness.php
           php wp-club-events-simple/tests/robustness.php
           php wp-club-events-simple/tests/dates.php
+          php wp-club-events-simple/tests/i18n.php
 
       - name: Build wp-club-events-simple.zip
         run: |

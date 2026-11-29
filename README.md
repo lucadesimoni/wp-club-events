@@ -51,6 +51,15 @@ activate `wp-club-events-simple.zip` as above. It switches the old copy off
 by itself; then delete "Club Events" (the old copy) from the plugin list.
 Events, settings and subscribers are shared and stay as they are.
 
+## Languages
+
+The plugin follows the WordPress language (Settings → General → Site
+Language). German is complete in all five WordPress variants: *Deutsch*
+and *Deutsch (Österreich)* use "du", *Deutsch (Sie)* and *Deutsch
+(Schweiz)* use "Sie", *Deutsch (Schweiz, Du)* uses "du"; the Swiss variants
+write "ss". Any other language shows English. Translations are built with
+`python3 tools/i18n/build-de.py`; `tests/i18n.php` checks them.
+
 ## Quick start
 
 Create a page (e.g. *Anlässe*) and add the hub:
