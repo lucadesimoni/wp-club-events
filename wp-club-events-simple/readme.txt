@@ -4,7 +4,7 @@ Tags: events, calendar, google calendar, ics, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,13 +102,17 @@ only the event's title and URL.
 
 == Changelog ==
 
+= 2.1.1 =
+* German uses "du" everywhere, in every German site language (also
+  "Deutsch (Sie)" and "Deutsch (Schweiz)"), in all widgets, blocks,
+  e-mails and admin screens. Swiss locales keep "ss" instead of "ß".
+
 = 2.1.0 =
 * Full German: every text of the plugin is translated, including the
   admin screens, the block editor, the Elementor widgets and the data
   API descriptions (469 texts, up from 154).
-* Follows the WordPress language: de_DE and de_AT use "du", de_DE_formal
-  and de_CH use "Sie", de_CH_informal uses "du"; Swiss locales write "ss"
-  instead of "ß". Other languages show English.
+* Follows the WordPress language; Swiss locales write "ss" instead of
+  "ß". Other languages show English.
 * The block editor loads its own translation file.
 
 = 2.0.0 =
@@ -292,6 +296,9 @@ only the event's title and URL.
   embeds, ICS export, and email subscriptions.
 
 == Upgrade Notice ==
+
+= 2.1.1 =
+German always uses the "du" form, also on Swiss and formal German sites.
 
 = 2.1.0 =
 Complete German translation in all five WordPress German variants, including admin and block editor.
