@@ -465,7 +465,7 @@ msgid "Google Calendar sync failed"
 msgstr "Google-Kalender-Sync fehlgeschlagen"
 
 msgid "The Google Calendar sync for \"%s\" has failed after 3 attempts."
-msgstr "Der Google-Kalender-Sync für «%s» ist nach 3 Versuchen fehlgeschlagen."
+msgstr "Der Google-Kalender-Sync für „%s“ ist nach 3 Versuchen fehlgeschlagen."
 
 msgid "Error"
 msgstr "Fehler"
@@ -489,7 +489,7 @@ msgid "No events match this selection."
 msgstr "Keine Anlässe für diese Auswahl."
 
 msgid "WP Club Events Simple replaces the previous \"Club Events\" package. The old copy has been switched off; your events, settings and subscribers stay as they are. You can delete the old plugin from the plugin list."
-msgstr "WP Club Events Simple ersetzt das bisherige Paket «Club Events». Die alte Kopie wurde ausgeschaltet; Anlässe, Einstellungen und Abonnenten bleiben unverändert. Das alte Plugin kannst du in der Plugin-Liste löschen."
+msgstr "WP Club Events Simple ersetzt das bisherige Paket „Club Events“. Die alte Kopie wurde ausgeschaltet; Anlässe, Einstellungen und Abonnenten bleiben unverändert. Das alte Plugin kannst du in der Plugin-Liste löschen."
 
 msgid "Uninstall"
 msgstr "Deinstallation"
@@ -498,4 +498,949 @@ msgid "Delete all data when the plugin is deleted"
 msgstr "Beim Löschen des Plugins alle Daten entfernen"
 
 msgid "Off by default: events, subscribers and settings stay when the plugin is deleted, for example to reinstall it. Turn this on only to remove everything for good."
-msgstr "Standardmässig aus: Anlässe, Abonnenten und Einstellungen bleiben erhalten, wenn das Plugin gelöscht wird, zum Beispiel für eine Neuinstallation. Nur einschalten, um alles endgültig zu entfernen."
+msgstr "Standardmäßig aus: Anlässe, Abonnenten und Einstellungen bleiben erhalten, wenn das Plugin gelöscht wird, zum Beispiel für eine Neuinstallation. Nur einschalten, um alles endgültig zu entfernen."
+
+msgid "Club Events"
+msgstr "Club Events"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Subscribers"
+msgstr "Abonnenten"
+
+msgid "Google Calendars"
+msgstr "Google-Kalender"
+
+msgid "Categories (Riegen)"
+msgstr "Kategorien"
+
+msgid "Add Calendar"
+msgstr "Kalender hinzufügen"
+
+msgid "Edit Calendar"
+msgstr "Kalender bearbeiten"
+
+msgid "Add Event Type"
+msgstr "Gruppe hinzufügen"
+
+msgid "Edit Event Type"
+msgstr "Gruppe bearbeiten"
+
+msgid "Save Type"
+msgstr "Gruppe speichern"
+
+msgid "Add Type"
+msgstr "Gruppe hinzufügen"
+
+msgid "Are you sure? This cannot be undone."
+msgstr "Bist du sicher? Das kann nicht rückgängig gemacht werden."
+
+msgid "Name is required."
+msgstr "Bitte gib einen Namen ein."
+
+msgid "Saved!"
+msgstr "Gespeichert!"
+
+msgid "Saving…"
+msgstr "Wird gespeichert…"
+
+msgid "Security check failed."
+msgstr "Sicherheitsprüfung fehlgeschlagen."
+
+msgid "Sync complete!"
+msgstr "Synchronisierung abgeschlossen!"
+
+msgid "Sync failed. Check your API key and calendar ID."
+msgstr "Synchronisierung fehlgeschlagen. Prüfe API-Schlüssel und Kalender-ID."
+
+msgid "Syncing…"
+msgstr "Wird synchronisiert…"
+
+msgid "External Link"
+msgstr "Externer Link"
+
+msgid "Maps URL"
+msgstr "Karten-Link"
+
+msgid "Source"
+msgstr "Quelle"
+
+msgid "Synced from Google Calendar — some fields are read-only."
+msgstr "Aus Google Kalender synchronisiert – einige Felder sind schreibgeschützt."
+
+msgid "Venue or address"
+msgstr "Ort oder Adresse"
+
+msgid "AIza…"
+msgstr "AIza…"
+
+msgid "API Key (optional override)"
+msgstr "API-Schlüssel (optional, nur für diesen Kalender)"
+
+msgid "Actions"
+msgstr "Aktionen"
+
+msgid "Add your API key above and connect calendars"
+msgstr "Oben den API-Schlüssel eintragen und Kalender verbinden"
+
+msgid "Assign Event Types"
+msgstr "Gruppen zuweisen"
+
+msgid "Calendar ID"
+msgstr "Kalender-ID"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Click \"Add Calendar\" to connect your first Google Calendar."
+msgstr "Klicke auf „Kalender hinzufügen“, um deinen ersten Google Kalender zu verbinden."
+
+msgid "Connected Calendars"
+msgstr "Verbundene Kalender"
+
+msgid "Create a Google Cloud project"
+msgstr "Google-Cloud-Projekt anlegen"
+
+msgid "Create an API key"
+msgstr "API-Schlüssel erstellen"
+
+msgid "Create event types to categorize and color-code your calendar events."
+msgstr "Lege Gruppen an, um Anlässe aus dem Kalender zuzuordnen und farbig zu markieren."
+
+msgid "Daily"
+msgstr "Täglich"
+
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+msgid "Display Name"
+msgstr "Anzeigename"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Enable automatic sync"
+msgstr "Automatische Synchronisierung aktivieren"
+
+msgid "Enabled"
+msgstr "Aktiviert"
+
+msgid "Enter the global API key in Sync Settings, then add each calendar with its Calendar ID."
+msgstr "Trage den API-Schlüssel in den Synchronisierungs-Einstellungen ein und füge dann jeden Kalender mit seiner Kalender-ID hinzu."
+
+msgid "Found in Google Calendar Settings → Integrate calendar. Looks like: abc123@group.calendar.google.com"
+msgstr "Zu finden in Google Kalender unter Einstellungen → Kalender integrieren. Sieht so aus: abc123@group.calendar.google.com"
+
+msgid "Future (months)"
+msgstr "Zukunft (Monate)"
+
+msgid "Go to console.cloud.google.com, create a project, and enable the Google Calendar API."
+msgstr "Öffne console.cloud.google.com, lege ein Projekt an und aktiviere die Google Calendar API."
+
+msgid "Google API Key"
+msgstr "Google-API-Schlüssel"
+
+msgid "Google Calendar ID"
+msgstr "Google-Kalender-ID"
+
+msgid "Hourly"
+msgstr "Stündlich"
+
+msgid "Imported events from this calendar are automatically tagged with the selected types."
+msgstr "Importierte Anlässe aus diesem Kalender erhalten automatisch die gewählten Gruppen."
+
+msgid "In Credentials, create an API key. Restrict it to the Calendar API and your domain."
+msgstr "Erstelle unter „Anmeldedaten“ einen API-Schlüssel und beschränke ihn auf die Calendar API und deine Domain."
+
+msgid "In Google Calendar Settings → Access permissions, enable \"Make available to public\"."
+msgstr "Aktiviere in Google Kalender unter Einstellungen → Zugriffsberechtigungen „Öffentlich freigeben“."
+
+msgid "Last Sync"
+msgstr "Letzte Synchronisierung"
+
+msgid "Leave blank to use the global API key. Useful if this calendar uses a different project."
+msgstr "Leer lassen, um den allgemeinen API-Schlüssel zu verwenden. Nützlich, wenn dieser Kalender zu einem anderen Projekt gehört."
+
+msgid "Make your calendar public"
+msgstr "Kalender öffentlich machen"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Never"
+msgstr "Nie"
+
+msgid "Next sync: %s"
+msgstr "Nächste Synchronisierung: %s"
+
+msgid "No calendars connected yet."
+msgstr "Noch keine Kalender verbunden."
+
+msgid "No event types created yet."
+msgstr "Noch keine Gruppen angelegt."
+
+msgid "No event types yet — create one above first."
+msgstr "Noch keine Gruppen – lege zuerst oben eine an."
+
+msgid "Past (months)"
+msgstr "Vergangenheit (Monate)"
+
+msgid "Save Calendar"
+msgstr "Kalender speichern"
+
+msgid "Save Settings"
+msgstr "Einstellungen speichern"
+
+msgid "Settings saved."
+msgstr "Einstellungen gespeichert."
+
+msgid "Setup Guide"
+msgstr "Anleitung"
+
+msgid "Sync"
+msgstr "Synchronisieren"
+
+msgid "Sync All Now"
+msgstr "Alle jetzt synchronisieren"
+
+msgid "Sync Interval"
+msgstr "Intervall"
+
+msgid "Sync Settings"
+msgstr "Synchronisierung"
+
+msgid "Twice Daily"
+msgstr "Zweimal täglich"
+
+msgid "Use theme color (Astra)"
+msgstr "Theme-Farbe verwenden (Astra)"
+
+msgid "Used for all calendars unless overridden per-calendar. Restrict it in Google Cloud Console."
+msgstr "Gilt für alle Kalender, sofern ein Kalender keinen eigenen hat. Beschränke ihn in der Google Cloud Console."
+
+msgid "e.g. Club Main Calendar"
+msgstr "z. B. Vereinskalender"
+
+msgid "e.g. Training, Meeting, Tournament"
+msgstr "z. B. Jugend, Aktive, Männerriege"
+
+msgid "Compact list for sidebars"
+msgstr "Kompakte Liste für Seitenleisten"
+
+msgid "Email subscription form"
+msgstr "Formular für E-Mail-Abo"
+
+msgid "Frontend event submission"
+msgstr "Anlässe auf der Website einreichen"
+
+msgid "Full events hub: search + view switch + subscribe"
+msgstr "Komplette Anlass-Übersicht: Suche, Ansichten und Abo"
+
+msgid "Full-year agenda by month"
+msgstr "Jahresagenda nach Monaten"
+
+msgid "Google"
+msgstr "Google"
+
+msgid "ICS Feed"
+msgstr "ICS-Feed"
+
+msgid "Manage Calendars"
+msgstr "Kalender verwalten"
+
+msgid "Manual"
+msgstr "Manuell"
+
+msgid "Monthly calendar grid + event list"
+msgstr "Monatskalender mit Anlassliste"
+
+msgid "No upcoming events. Create your first event!"
+msgstr "Keine bevorstehenden Anlässe. Erstelle deinen ersten Anlass!"
+
+msgid "Published Events"
+msgstr "Veröffentlichte Anlässe"
+
+msgid "Quick Actions"
+msgstr "Schnellzugriff"
+
+msgid "Responsive card grid"
+msgstr "Karten-Raster"
+
+msgid "Share buttons (WhatsApp, FB, mail, copy)"
+msgstr "Teilen-Knöpfe (WhatsApp, Facebook, E-Mail, Link kopieren)"
+
+msgid "Shortcodes & Blocks"
+msgstr "Shortcodes und Blöcke"
+
+msgid "Sync Now"
+msgstr "Jetzt synchronisieren"
+
+msgid "Table"
+msgstr "Tabelle"
+
+msgid "Tiles preview, filterable by type"
+msgstr "Kachel-Vorschau, nach Gruppe filterbar"
+
+msgid "Time"
+msgstr "Zeit"
+
+msgid "Type"
+msgstr "Gruppe"
+
+msgid "Upcoming Events"
+msgstr "Bevorstehende Anlässe"
+
+msgid "User event dashboard"
+msgstr "Eigene Anlässe der Mitglieder"
+
+msgid "Vertical timeline with month groups"
+msgstr "Zeitleiste nach Monaten"
+
+msgid "View Events Page"
+msgstr "Anlass-Seite ansehen"
+
+msgid "View all events"
+msgstr "Alle Anlässe ansehen"
+
+msgid "Administrator"
+msgstr "Administrator"
+
+msgid "All Events Feed URL"
+msgstr "Feed-Adresse aller Anlässe"
+
+msgid "Allows external calendar apps (Google Calendar, Apple Calendar, Outlook) to subscribe."
+msgstr "Damit können Kalender-Apps (Google Kalender, Apple Kalender, Outlook) die Anlässe abonnieren."
+
+msgid "Allows logged-in users to submit events from the frontend."
+msgstr "Angemeldete Mitglieder können Anlässe auf der Website einreichen."
+
+msgid "Author"
+msgstr "Autor"
+
+msgid "Auto-Publish Role"
+msgstr "Rolle für direkte Veröffentlichung"
+
+msgid "Contributor"
+msgstr "Mitarbeiter"
+
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "Editor"
+msgstr "Redakteur"
+
+msgid "Email Subscriptions"
+msgstr "E-Mail-Abos"
+
+msgid "Enable event subscription system"
+msgstr "E-Mail-Abo für neue Anlässe aktivieren"
+
+msgid "Enable frontend event submission"
+msgstr "Einreichen auf der Website aktivieren"
+
+msgid "Enable public ICS feed"
+msgstr "Öffentlichen ICS-Feed aktivieren"
+
+msgid "Events Page"
+msgstr "Anlass-Seite"
+
+msgid "Events Page & Display"
+msgstr "Anlass-Seite und Darstellung"
+
+msgid "From Email"
+msgstr "Absender-E-Mail"
+
+msgid "From Name"
+msgstr "Absendername"
+
+msgid "Hide the built-in events archive"
+msgstr "Eingebautes Anlass-Archiv ausblenden"
+
+msgid "ICS / Calendar Feed"
+msgstr "ICS- / Kalender-Feed"
+
+msgid "Minimum Role to Submit"
+msgstr "Mindestrolle zum Einreichen"
+
+msgid "Pick an existing page (e.g. your \"Events\" page that already lists all events with a shortcode). Event links and the \"All Events\" back-link will point here instead of the built-in /events archive."
+msgstr "Wähle eine bestehende Seite (z. B. deine Seite „Anlässe“, die alle Anlässe per Shortcode zeigt). Links zu Anlässen und „Alle Anlässe“ führen dann dorthin statt zum eingebauten Archiv /events."
+
+msgid "Redirects the /events archive to the selected Events Page above, so there is only one events index. (Requires an Events Page to be selected.)"
+msgstr "Leitet das Archiv /events auf die oben gewählte Anlass-Seite um, damit es nur eine Übersicht gibt. (Dafür muss eine Anlass-Seite gewählt sein.)"
+
+msgid "Self-Service / Frontend Submission"
+msgstr "Einreichen durch Mitglieder"
+
+msgid "Shortcodes:"
+msgstr "Shortcodes:"
+
+msgid "Subscriber"
+msgstr "Abonnent"
+
+msgid "Use the shortcode"
+msgstr "Verwende den Shortcode"
+
+msgid "Users at or above this role will have events published immediately. Lower roles go to \"Pending Review\"."
+msgstr "Ab dieser Rolle werden Anlässe sofort veröffentlicht. Bei tieferen Rollen gehen sie zuerst zur Prüfung."
+
+msgid "submission form"
+msgstr "Formular zum Einreichen"
+
+msgid "to add a subscription form to any page."
+msgstr "um ein Abo-Formular auf einer beliebigen Seite einzufügen."
+
+msgid "user's event list"
+msgstr "eigene Anlässe"
+
+msgid "— Use built-in events archive —"
+msgstr "— Eingebautes Anlass-Archiv verwenden —"
+
+msgid "%d confirmed subscribers"
+msgstr "%d bestätigte Abonnenten"
+
+msgid "Add the subscription form to a page with"
+msgstr "Füge das Abo-Formular auf einer Seite ein mit"
+
+msgid "Add the subscription form to any page or post using:"
+msgstr "Füge das Abo-Formular auf einer Seite oder in einem Beitrag ein mit:"
+
+msgid "Confirmed"
+msgstr "Bestätigt"
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "Email Subscribers"
+msgstr "E-Mail-Abonnenten"
+
+msgid "No subscribers yet."
+msgstr "Noch keine Abonnenten."
+
+msgid "Or place it in a template with PHP:"
+msgstr "Oder in einem Template mit PHP:"
+
+msgid "Subscribed"
+msgstr "Abonniert"
+
+msgid "Subscription Form"
+msgstr "Abo-Formular"
+
+msgid "WP Club Events Simple could not start and has been paused for this request; the rest of the site is unaffected. With WP_DEBUG enabled, the PHP error log shows why."
+msgstr "WP Club Events Simple konnte nicht starten und ist für diesen Aufruf pausiert; der Rest der Website läuft normal. Mit aktiviertem WP_DEBUG zeigt das PHP-Fehlerprotokoll den Grund."
+
+msgid "WP Club Events Simple has not been loaded: another active plugin already defines %s. Deactivate that plugin to use WP Club Events Simple."
+msgstr "WP Club Events Simple wurde nicht geladen: Ein anderes aktives Plugin definiert bereits %s. Deaktiviere dieses Plugin, um WP Club Events Simple zu nutzen."
+
+msgid "WP Club Events Simple is active twice (two copies of the plugin are installed). Only the first copy is running; deactivate and delete the other one."
+msgstr "WP Club Events Simple ist doppelt aktiv (zwei Kopien installiert). Nur die erste läuft; deaktiviere und lösche die andere."
+
+msgid "WP Club Events Simple needs PHP 7.4 or later (this site runs %s) and has not been loaded."
+msgstr "WP Club Events Simple braucht PHP 7.4 oder neuer (diese Website läuft mit %s) und wurde nicht geladen."
+
+msgid "WP Club Events Simple needs WordPress 6.5 or later (this site runs %s) and has not been loaded."
+msgstr "WP Club Events Simple braucht WordPress 6.5 oder neuer (diese Website läuft mit %s) und wurde nicht geladen."
+
+msgid "Club Events could not display this element. Details are in the PHP error log (with WP_DEBUG enabled)."
+msgstr "Dieses Element konnte nicht angezeigt werden. Details stehen im PHP-Fehlerprotokoll (mit aktiviertem WP_DEBUG)."
+
+msgid "All-day event."
+msgstr "Ganztägiger Anlass."
+
+msgid "An event needs a title and a start date."
+msgstr "Ein Anlass braucht einen Titel und ein Startdatum."
+
+msgid "Change fields of a club event. Only the fields given are changed."
+msgstr "Ändert Felder eines Anlasses. Nur die angegebenen Felder werden geändert."
+
+msgid "Colour of events of this type (hex)."
+msgstr "Farbe der Anlässe dieser Gruppe (Hex)."
+
+msgid "Create a club event. Needs a title and a start; saved as draft unless status is given."
+msgstr "Erstellt einen Anlass. Braucht Titel und Start; wird als Entwurf gespeichert, sofern kein Status angegeben ist."
+
+msgid "Create event"
+msgstr "Anlass erstellen"
+
+msgid "Delete event"
+msgstr "Anlass löschen"
+
+msgid "Delete permanently instead of moving to the trash."
+msgstr "Endgültig löschen statt in den Papierkorb verschieben."
+
+msgid "Description (HTML or blocks)."
+msgstr "Beschreibung (HTML oder Blöcke)."
+
+msgid "End of range (site time)."
+msgstr "Ende des Zeitraums (Zeit der Website)."
+
+msgid "End, same formats. A plain date means the end of that day. Empty removes it."
+msgstr "Ende, gleiche Formate. Ein Datum ohne Zeit bedeutet das Ende dieses Tages. Leer entfernt es."
+
+msgid "End, site-local time (Y-m-d H:i:s). A plain date means the end of that day."
+msgstr "Ende, Zeit der Website (Y-m-d H:i:s). Ein Datum ohne Zeit bedeutet das Ende dieses Tages."
+
+msgid "Event ID."
+msgstr "ID des Anlasses."
+
+msgid "Event categories (IDs, slugs or names). Replaces the current ones."
+msgstr "Kategorien (IDs, Slugs oder Namen). Ersetzt die bisherigen."
+
+msgid "Event category slug."
+msgstr "Slug der Kategorie."
+
+msgid "Event colour (hex). Empty uses the event type colour."
+msgstr "Farbe des Anlasses (Hex). Leer verwendet die Farbe der Gruppe."
+
+msgid "Event title."
+msgstr "Titel des Anlasses."
+
+msgid "Event type slug."
+msgstr "Slug der Gruppe."
+
+msgid "Event types (IDs, slugs or names). Replaces the current ones."
+msgstr "Gruppen (IDs, Slugs oder Namen). Ersetzt die bisherigen."
+
+msgid "External link (registration, details)."
+msgstr "Externer Link (Anmeldung, Details)."
+
+msgid "Get event"
+msgstr "Anlass abrufen"
+
+msgid "Get one club event with all fields, including its description and edit link."
+msgstr "Ruft einen Anlass mit allen Feldern ab, inklusive Beschreibung und Bearbeiten-Link."
+
+msgid "Hex colour; empty uses the event type colour."
+msgstr "Hex-Farbe; leer verwendet die Farbe der Gruppe."
+
+msgid "Invalid status."
+msgstr "Ungültiger Status."
+
+msgid "List club events, by default upcoming ones (still running or in the future), sorted by start date. Filter by date range, category or event type."
+msgstr "Listet Anlässe auf, standardmäßig die bevorstehenden (laufende und künftige), nach Startdatum sortiert. Filterbar nach Zeitraum, Kategorie oder Gruppe."
+
+msgid "List event categories and types"
+msgstr "Kategorien und Gruppen auflisten"
+
+msgid "List events"
+msgstr "Anlässe auflisten"
+
+msgid "List the terms of an event taxonomy: event_category, event_type (with colour) or event_tag."
+msgstr "Listet die Begriffe einer Taxonomie auf: event_category, event_type (mit Farbe) oder event_tag."
+
+msgid "Location name."
+msgstr "Name des Orts."
+
+msgid "Map or venue link."
+msgstr "Link zu Karte oder Ort."
+
+msgid "Move a club event to the trash (restorable), or delete it permanently with force."
+msgstr "Verschiebt einen Anlass in den Papierkorb (wiederherstellbar) oder löscht ihn mit force endgültig."
+
+msgid "Only events that have not ended. Ignored when from/to is given."
+msgstr "Nur Anlässe, die noch nicht vorbei sind. Wird ignoriert, wenn from/to angegeben ist."
+
+msgid "Post status. New events default to draft."
+msgstr "Status. Neue Anlässe sind standardmäßig Entwürfe."
+
+msgid "Read and manage club events, categories and event types."
+msgstr "Anlässe, Kategorien und Gruppen lesen und verwalten."
+
+msgid "Registration or details link."
+msgstr "Link zur Anmeldung oder zu Details."
+
+msgid "Short summary."
+msgstr "Kurze Zusammenfassung."
+
+msgid "Start of range (site time, e.g. 2026-01-01)."
+msgstr "Beginn des Zeitraums (Zeit der Website, z. B. 2026-01-01)."
+
+msgid "Start, site-local time (Y-m-d H:i:s). ISO 8601 with offset and plain dates are accepted."
+msgstr "Start, Zeit der Website (Y-m-d H:i:s). ISO 8601 mit Zeitzone und reine Daten werden akzeptiert."
+
+msgid "Start: \"2026-06-26\", \"2026-06-26 19:30\" (site time) or ISO 8601 with offset."
+msgstr "Start: „2026-06-26“, „2026-06-26 19:30“ (Zeit der Website) oder ISO 8601 mit Zeitzone."
+
+msgid "The start date could not be read."
+msgstr "Das Startdatum konnte nicht gelesen werden."
+
+msgid "Unknown term: %s"
+msgstr "Unbekannter Begriff: %s"
+
+msgid "Update event"
+msgstr "Anlass aktualisieren"
+
+msgid "Calendar with subscribe form"
+msgstr "Kalender mit Abo-Formular"
+
+msgid "Events page"
+msgstr "Anlass-Seite"
+
+msgid "Everything coming up at the club — search, filter by category and add events straight to your calendar."
+msgstr "Alles, was im Verein ansteht – suchen, nach Kategorie filtern und Anlässe direkt in deinen Kalender übernehmen."
+
+msgid "Heading, intro and the complete Events Hub with search, views and calendar subscription."
+msgstr "Titel, Einleitung und die komplette Anlass-Übersicht mit Suche, Ansichten und Kalender-Abo."
+
+msgid "Monthly calendar next to the email subscription form."
+msgstr "Monatskalender neben dem Formular für das E-Mail-Abo."
+
+msgid "Three event tiles with a heading and a link to all events — for the home page."
+msgstr "Drei Anlass-Kacheln mit Titel und Link zu allen Anlässen – für die Startseite."
+
+msgid "Upcoming events teaser"
+msgstr "Vorschau bevorstehender Anlässe"
+
+msgid "Accent"
+msgstr "Akzent"
+
+msgid "Accent colour"
+msgstr "Akzentfarbe"
+
+msgid "Borders"
+msgstr "Rahmen"
+
+msgid "Button Labels"
+msgstr "Knopf-Beschriftungen"
+
+msgid "Button corner radius"
+msgstr "Eckenradius der Knöpfe"
+
+msgid "Buttons"
+msgstr "Knöpfe"
+
+msgid "Call to Action Label"
+msgstr "Beschriftung des Aufrufs"
+
+msgid "Call to action label"
+msgstr "Beschriftung des Aufrufs"
+
+msgid "Card background"
+msgstr "Hintergrund der Karten"
+
+msgid "Card corner radius"
+msgstr "Eckenradius der Karten"
+
+msgid "Centred (alternating)"
+msgstr "Zentriert (abwechselnd)"
+
+msgid "Colours"
+msgstr "Farben"
+
+msgid "Columns"
+msgstr "Spalten"
+
+msgid "Comma-separated, in order: tiles, list, timeline, calendar."
+msgstr "Kommagetrennt, in dieser Reihenfolge: tiles, list, timeline, calendar."
+
+msgid "Content"
+msgstr "Inhalt"
+
+msgid "Default (left rail)"
+msgstr "Standard (Linie links)"
+
+msgid "Default View"
+msgstr "Standardansicht"
+
+msgid "Default view"
+msgstr "Standardansicht"
+
+msgid "Display"
+msgstr "Anzeige"
+
+msgid "Enabled Views"
+msgstr "Verfügbare Ansichten"
+
+msgid "Enabled views"
+msgstr "Verfügbare Ansichten"
+
+msgid "Event Share Actions"
+msgstr "Anlass teilen"
+
+msgid "Event Submit Form"
+msgstr "Formular zum Einreichen"
+
+msgid "Event Submit Form — requires login on frontend."
+msgstr "Formular zum Einreichen – auf der Website ist eine Anmeldung nötig."
+
+msgid "Event Tiles"
+msgstr "Anlass-Kacheln"
+
+msgid "Event Tiles — preview in frontend."
+msgstr "Anlass-Kacheln – Vorschau auf der Website."
+
+msgid "Event type"
+msgstr "Gruppe"
+
+msgid "Events Calendar"
+msgstr "Anlass-Kalender"
+
+msgid "Events Calendar — preview in frontend."
+msgstr "Anlass-Kalender – Vorschau auf der Website."
+
+msgid "Events Cards"
+msgstr "Anlass-Karten"
+
+msgid "Events Hub"
+msgstr "Anlass-Übersicht"
+
+msgid "Events Hub — preview in frontend."
+msgstr "Anlass-Übersicht – Vorschau auf der Website."
+
+msgid "Events List"
+msgstr "Anlass-Liste"
+
+msgid "Events List — preview in frontend."
+msgstr "Anlass-Liste – Vorschau auf der Website."
+
+msgid "Events Subscribe Form"
+msgstr "Anlass-Abo"
+
+msgid "Events Timeline"
+msgstr "Anlass-Zeitleiste"
+
+msgid "Events Timeline — preview in frontend."
+msgstr "Anlass-Zeitleiste – Vorschau auf der Website."
+
+msgid "Blog-card style previews of the next events."
+msgstr "Vorschau der nächsten Anlässe als Karten."
+
+msgid "Email subscription form for event notifications."
+msgstr "Formular für E-Mail-Benachrichtigungen zu neuen Anlässen."
+
+msgid "Empty uses the default text."
+msgstr "Leer verwendet den Standardtext."
+
+msgid "Empty uses the default title."
+msgstr "Leer verwendet den Standardtitel."
+
+msgid "Falls back to the first enabled view."
+msgstr "Sonst wird die erste verfügbare Ansicht verwendet."
+
+msgid "Filter Bar Shows"
+msgstr "Filter zeigt"
+
+msgid "Filter bar shows"
+msgstr "Filter zeigt"
+
+msgid "Filter by event category. Leave on \"All\" for every category."
+msgstr "Nach Kategorie filtern. „Alle“ zeigt jede Kategorie."
+
+msgid "Filter by event type. Leave on \"All\" for every type."
+msgstr "Nach Gruppe filtern. „Alle“ zeigt jede Gruppe."
+
+msgid "First enabled view"
+msgstr "Erste verfügbare Ansicht"
+
+msgid "Frontend form for logged-in users to submit events."
+msgstr "Formular, mit dem angemeldete Mitglieder Anlässe einreichen."
+
+msgid "Heading"
+msgstr "Titel"
+
+msgid "ICS URL"
+msgstr "ICS-Adresse"
+
+msgid "Icons only"
+msgstr "Nur Symbole"
+
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Leave empty for the default \"Read more\" (translated)."
+msgstr "Leer lassen für den Standardtext „Weiterlesen“."
+
+msgid "Leave empty to share the current event or page."
+msgstr "Leer lassen, um den aktuellen Anlass oder die aktuelle Seite zu teilen."
+
+msgid "Leave empty to use the current event or site title."
+msgstr "Leer lassen, um den Titel des Anlasses oder der Website zu verwenden."
+
+msgid "Leave empty to use the current event's .ics file."
+msgstr "Leer lassen, um die .ics-Datei des aktuellen Anlasses zu verwenden."
+
+msgid "Max Events"
+msgstr "Anzahl Anlässe"
+
+msgid "Max events"
+msgstr "Anzahl Anlässe"
+
+msgid "My Events — requires login on frontend."
+msgstr "Meine Anlässe – auf der Website ist eine Anmeldung nötig."
+
+msgid "Query"
+msgstr "Auswahl"
+
+msgid "Search, view switcher (tiles / list / timeline / calendar) and ICS subscribe — the complete events page."
+msgstr "Suche, Ansichten (Kacheln / Liste / Zeitleiste / Kalender) und ICS-Abo – die komplette Anlass-Seite."
+
+msgid "Secondary text"
+msgstr "Nebentext"
+
+msgid "Shape"
+msgstr "Form"
+
+msgid "Share Target"
+msgstr "Zu teilende Adresse"
+
+msgid "Share target"
+msgstr "Zu teilende Adresse"
+
+msgid "Share and \"Add to calendar\" buttons for the current event."
+msgstr "Knöpfe „Teilen“ und „Zum Kalender hinzufügen“ für den aktuellen Anlass."
+
+msgid "Show \"Add to Calendar\" Button"
+msgstr "Knopf „Zum Kalender hinzufügen“ zeigen"
+
+msgid "Show \"Add to calendar\" button"
+msgstr "Knopf „Zum Kalender hinzufügen“ zeigen"
+
+msgid "Show Event Type Badges"
+msgstr "Gruppe als Etikett zeigen"
+
+msgid "Show event type badges"
+msgstr "Gruppe als Etikett zeigen"
+
+msgid "Show Excerpt"
+msgstr "Kurztext zeigen"
+
+msgid "Show excerpt"
+msgstr "Kurztext zeigen"
+
+msgid "Show Filter Bar"
+msgstr "Filter zeigen"
+
+msgid "Show filter bar"
+msgstr "Filter zeigen"
+
+msgid "Show Image"
+msgstr "Bild zeigen"
+
+msgid "Show image"
+msgstr "Bild zeigen"
+
+msgid "Show Location"
+msgstr "Ort zeigen"
+
+msgid "Show location"
+msgstr "Ort zeigen"
+
+msgid "Show Past Events"
+msgstr "Vergangene Anlässe zeigen"
+
+msgid "Show past events"
+msgstr "Vergangene Anlässe zeigen"
+
+msgid "Show Search Box"
+msgstr "Suchfeld zeigen"
+
+msgid "Show search box"
+msgstr "Suchfeld zeigen"
+
+msgid "Show Share Button"
+msgstr "Knopf „Teilen“ zeigen"
+
+msgid "Show share button"
+msgstr "Knopf „Teilen“ zeigen"
+
+msgid "Show Subscribe (ICS) Button"
+msgstr "Knopf „Abonnieren (ICS)“ zeigen"
+
+msgid "Show Subscribe (ICS) button"
+msgstr "Knopf „Abonnieren (ICS)“ zeigen"
+
+msgid "Show Time"
+msgstr "Zeit zeigen"
+
+msgid "Show time"
+msgstr "Zeit zeigen"
+
+msgid "Show a full-year event agenda grouped by month."
+msgstr "Zeigt eine Jahresagenda, nach Monaten gruppiert."
+
+msgid "Show a monthly calendar grid of club events."
+msgstr "Zeigt die Anlässe in einem Monatskalender."
+
+msgid "Show button labels"
+msgstr "Beschriftung der Knöpfe zeigen"
+
+msgid "Show club events in a responsive card grid."
+msgstr "Zeigt die Anlässe in einem Karten-Raster."
+
+msgid "Show labels"
+msgstr "Beschriftungen zeigen"
+
+msgid "Show logged-in user's submitted events with status."
+msgstr "Zeigt die eingereichten Anlässe des angemeldeten Mitglieds mit Status."
+
+msgid "Show only events in this category."
+msgstr "Nur Anlässe dieser Kategorie zeigen."
+
+msgid "Show only events of this type."
+msgstr "Nur Anlässe dieser Gruppe zeigen."
+
+msgid "Show title and text"
+msgstr "Titel und Text zeigen"
+
+msgid "Show upcoming club events in a vertical timeline."
+msgstr "Zeigt die bevorstehenden Anlässe in einer Zeitleiste."
+
+msgid "Show upcoming events in a compact list."
+msgstr "Zeigt die bevorstehenden Anlässe in einer kompakten Liste."
+
+msgid "Subtle background"
+msgstr "Dezenter Hintergrund"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Tile Display"
+msgstr "Kachel-Darstellung"
+
+msgid "Tile columns"
+msgstr "Spalten der Kacheln"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Titles"
+msgstr "Titel"
+
+msgid "Typography"
+msgstr "Typografie"
+
+msgid "URL"
+msgstr "Adresse"
+
+msgid "Views"
+msgstr "Ansichten"
+
+msgid "Year (0 = current)"
+msgstr "Jahr (0 = aktuelles)"
+
+msgid "Yearly Agenda"
+msgstr "Jahresagenda"
+
+msgid "Yearly Agenda — preview in frontend."
+msgstr "Jahresagenda – Vorschau auf der Website."
+
+msgid "calendar"
+msgstr "kalender"
+
+msgid "cards"
+msgstr "karten"
+
+msgid "events"
+msgstr "anlässe"
+
+msgid "hub"
+msgstr "übersicht"
+
+msgid "ics"
+msgstr "ics"
+
+msgid "share"
+msgstr "teilen"
+
+msgid "tiles"
+msgstr "kacheln"

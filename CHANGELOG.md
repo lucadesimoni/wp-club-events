@@ -3,6 +3,23 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] — 2026-11-29
+
+### Added
+- **Complete German translation.** All 469 strings (admin screens, block
+  editor, Elementor widgets, abilities/data API, patterns, loader notices)
+  are translated; before only the 154 visitor-facing ones were.
+- **German variants follow WordPress conventions.** `de_DE`, `de_AT` and
+  `de_CH_informal` address the reader with "du", `de_DE_formal` and
+  `de_CH` with "Sie" (`FORMAL` overrides in `tools/i18n/de_more.py`);
+  Swiss locales replace "ß" with "ss"; non-Swiss locales use „…“.
+- **Block editor translations.** `build-de.py` writes
+  `wp-club-events-simple-<locale>-<md5(blocks/index.js)>.json`, which
+  `wp_set_script_translations()` loads.
+- **`tests/i18n.php`** fails the release when a string has no German
+  translation, an editor string is missing from the JSON, a formal locale
+  uses "du", a Swiss locale uses "ß", or a placeholder is lost.
+
 ## [2.0.0] — 2026-11-29
 
 ### Changed

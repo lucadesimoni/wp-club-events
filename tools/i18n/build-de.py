@@ -193,8 +193,39 @@ def esc(text):
     return text.replace("\\", "\\\\").replace('"', '\\"')
 
 
+from de_more import MORE, FORMAL  # noqa: E402  (same folder)
+
+ALL = {**STRINGS, **MORE}
+FORMAL_LOCALES = {"de_DE_formal", "de_CH"}
+SWISS_LOCALES = {"de_CH", "de_CH_informal"}
+# Words the Swiss-first catalog writes with "ss" that take "ß" elsewhere.
+ESZETT = {"mässig": "mäßig", "Mässig": "Mäßig", "schliesslich": "schließlich",
+          "grossartig": "großartig", "Grösse": "Größe", "grosse": "große", "gross": "groß"}
+
+
+def localise(locale, msgid, text):
+    if locale in FORMAL_LOCALES and msgid in FORMAL:
+        text = FORMAL[msgid]
+    if locale in SWISS_LOCALES:
+        return text.replace("ß", "ss")
+    for ch, de in ESZETT.items():
+        text = text.replace(ch, de)
+    return text.replace("«", "„").replace("»", "“")
+
+
+def js_strings():
+    """msgids used by the block editor script (blocks/index.js)."""
+    import re
+    src = (ROOT / "wp-club-events-simple" / "blocks" / "index.js").read_text(encoding="utf-8")
+    return set(m.group(2).replace("\\'", "'") for m in re.finditer(r"__\(\s*(['\"])((?:\\.|(?!\1).)*)\1\s*,\s*['\"]wp-club-events-simple['\"]", src))
+
+
 def main():
+    import hashlib
+    import json
     LANG.mkdir(parents=True, exist_ok=True)
+    js_ids = js_strings()
+    js_hash = hashlib.md5(b"blocks/index.js").hexdigest()
     for locale in LOCALES:
         lines = [
             'msgid ""',
@@ -208,11 +239,21 @@ def main():
             '"X-Domain: wp-club-events-simple\\n"',
             "",
         ]
-        for msgid, msgstr in STRINGS.items():
-            lines += [f'msgid "{esc(msgid)}"', f'msgstr "{esc(msgstr)}"', ""]
+        messages = {}
+        for msgid, msgstr in ALL.items():
+            text = localise(locale, msgid, msgstr)
+            lines += [f'msgid "{esc(msgid)}"', f'msgstr "{esc(text)}"', ""]
+            if msgid in js_ids:
+                messages[msgid] = [text]
         po = LANG / f"wp-club-events-simple-{locale}.po"
         po.write_text("\n".join(lines), encoding="utf-8")
         subprocess.run(["php", str(ROOT / "tools/i18n/po2mo.php"), str(po)], check=True)
+        # Block editor: WordPress loads <domain>-<locale>-<md5 of script path>.json.
+        messages[""] = {"domain": "messages", "lang": locale, "plural-forms": "nplurals=2; plural=(n != 1);"}
+        data = {"translation-revision-date": "", "generator": "build-de.py", "domain": "messages",
+                "locale_data": {"messages": messages}}
+        (LANG / f"wp-club-events-simple-{locale}-{js_hash}.json").write_text(
+            json.dumps(data, ensure_ascii=False, sort_keys=True), encoding="utf-8")
 
 
 if __name__ == "__main__":
