@@ -2,7 +2,7 @@ name: Release
 
 # Publishing a release is a tag push: `git tag -a vX.Y.Z && git push origin vX.Y.Z`.
 # This workflow verifies the tag against the plugin version, runs the test
-# suites, builds the installable club-events.zip, and publishes the GitHub
+# suites, builds the installable wp-club-events-simple.zip, and publishes the GitHub
 # Release with the matching CHANGELOG.md section as its notes.
 
 on:
@@ -61,9 +61,9 @@ jobs:
       - name: Verify the tag matches the plugin version
         run: |
           VERSION="${{ steps.version.outputs.version }}"
-          HEADER=$(grep -oP '^\s*\*\s*Version:\s*\K[0-9.]+' club-events/club-events.php)
-          CONST=$(grep -oP "define\(\s*'CE_VERSION',\s*'\K[0-9.]+" club-events/club-events.php)
-          STABLE=$(grep -oP '^Stable tag:\s*\K[0-9.]+' club-events/readme.txt)
+          HEADER=$(grep -oP '^\s*\*\s*Version:\s*\K[0-9.]+' wp-club-events-simple/wp-club-events-simple.php)
+          CONST=$(grep -oP "define\(\s*'CE_VERSION',\s*'\K[0-9.]+" wp-club-events-simple/wp-club-events-simple.php)
+          STABLE=$(grep -oP '^Stable tag:\s*\K[0-9.]+' wp-club-events-simple/readme.txt)
           echo "tag=$VERSION header=$HEADER const=$CONST stable=$STABLE"
           for v in "$HEADER" "$CONST" "$STABLE"; do
             if [ "$v" != "$VERSION" ]; then
@@ -73,7 +73,7 @@ jobs:
           done
 
       - name: Lint every PHP file
-        run: find club-events -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find wp-club-events-simple -name '*.php' -print0 | xargs -0 -n1 php -l
 
       - name: WordPress coding standards (security, SQL, i18n, PHP 7.4+)
         run: |
@@ -83,18 +83,18 @@ jobs:
 
       - name: Run the test suites
         run: |
-          php club-events/tests/widgets-parity.php
-          php club-events/tests/theme-integration.php
-          php club-events/tests/directory-readiness.php
-          php club-events/tests/robustness.php
-          php club-events/tests/dates.php
+          php wp-club-events-simple/tests/widgets-parity.php
+          php wp-club-events-simple/tests/theme-integration.php
+          php wp-club-events-simple/tests/directory-readiness.php
+          php wp-club-events-simple/tests/robustness.php
+          php wp-club-events-simple/tests/dates.php
 
-      - name: Build club-events.zip
+      - name: Build wp-club-events-simple.zip
         run: |
-          zip -r club-events.zip club-events \
-            -x 'club-events/tests/*' \
+          zip -r wp-club-events-simple.zip wp-club-events-simple \
+            -x 'wp-club-events-simple/tests/*' \
             -x '*/.DS_Store'
-          unzip -l club-events.zip | tail -1
+          unzip -l wp-club-events-simple.zip | tail -1
 
       - name: Extract the release notes for this version
         run: |
@@ -117,10 +117,10 @@ jobs:
           TAG="${{ steps.version.outputs.tag }}"
           VERSION="${{ steps.version.outputs.version }}"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" club-events.zip --clobber
+            gh release upload "$TAG" wp-club-events-simple.zip --clobber
             gh release edit "$TAG" --title "WP Club Events Simple $VERSION" --notes-file RELEASE_NOTES.md
           else
-            gh release create "$TAG" club-events.zip \
+            gh release create "$TAG" wp-club-events-simple.zip \
               --title "WP Club Events Simple $VERSION" \
               --notes-file RELEASE_NOTES.md
           fi

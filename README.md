@@ -34,17 +34,22 @@ automatically to the **Astra** theme (including Astra Pro).
 
 ## Requirements
 
-- WordPress 5.8+
+- WordPress 6.5+
 - PHP 7.4+
 
 ## Installation
 
-1. Download the latest `club-events.zip` from the
+1. Download the latest `wp-club-events-simple.zip` from the
    [Releases](https://github.com/lucadesimoni/wp_club_events/releases) page.
 2. In WordPress: **Plugins → Add New → Upload Plugin**, choose the zip, install,
    and activate.
 3. Open **Club Events** in the admin menu to add events, event types, and
    calendars.
+
+**Coming from the old `club-events` package (up to 1.9)?** Install and
+activate `wp-club-events-simple.zip` as above. It switches the old copy off
+by itself; then delete "Club Events" (the old copy) from the plugin list.
+Events, settings and subscribers are shared and stay as they are.
 
 ## Quick start
 
@@ -104,8 +109,8 @@ editor controls.
 ## Development
 
 ```
-club-events/
-├─ club-events.php         # plugin bootstrap + version
+wp-club-events-simple/
+├─ wp-club-events-simple.php         # plugin bootstrap + version
 ├─ includes/               # CPT, taxonomies, shortcodes, REST, ICS, Google sync, Astra bridge
 ├─ admin/                  # admin pages and views
 ├─ public/css|js/          # frontend + admin assets
@@ -116,13 +121,13 @@ club-events/
 Run the test suites (no WordPress required):
 
 ```bash
-php club-events/tests/widgets-parity.php   # shortcode / block / Elementor parity
+php wp-club-events-simple/tests/widgets-parity.php   # shortcode / block / Elementor parity
 ```
 
 The parity test fails the moment the three editor surfaces drift apart — a
 block registered on only one side, a block attribute that isn't a valid
 shortcode attribute, an Elementor widget passing an unknown attribute, or a
-version number that disagrees between `club-events.php`, `readme.txt`, and
+version number that disagrees between `wp-club-events-simple.php`, `readme.txt`, and
 `CHANGELOG.md`.
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.

@@ -13,7 +13,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LANG = ROOT / "club-events" / "languages"
+LANG = ROOT / "wp-club-events-simple" / "languages"
 LOCALES = ["de_DE", "de_DE_formal", "de_CH", "de_CH_informal", "de_AT"]
 
 STRINGS = {
@@ -180,6 +180,12 @@ STRINGS = {
     "Only certain categories (optional)": "Nur bestimmte Kategorien (optional)",
     "Without a selection you receive all events.": "Ohne Auswahl erhältst du alle Anlässe.",
     "You can unsubscribe at any time with the link in every e-mail.": "Abmelden kannst du dich jederzeit über den Link in jeder E-Mail.",
+    # Added in 2.0.0.
+    "No events match this selection.": "Keine Anlässe für diese Auswahl.",
+    "WP Club Events Simple replaces the previous \"Club Events\" package. The old copy has been switched off; your events, settings and subscribers stay as they are. You can delete the old plugin from the plugin list.": "WP Club Events Simple ersetzt das bisherige Paket «Club Events». Die alte Kopie wurde ausgeschaltet; Anlässe, Einstellungen und Abonnenten bleiben unverändert. Das alte Plugin kannst du in der Plugin-Liste löschen.",
+    "Uninstall": "Deinstallation",
+    "Delete all data when the plugin is deleted": "Beim Löschen des Plugins alle Daten entfernen",
+    "Off by default: events, subscribers and settings stay when the plugin is deleted, for example to reinstall it. Turn this on only to remove everything for good.": "Standardmässig aus: Anlässe, Abonnenten und Einstellungen bleiben erhalten, wenn das Plugin gelöscht wird, zum Beispiel für eine Neuinstallation. Nur einschalten, um alles endgültig zu entfernen.",
 }
 
 
@@ -199,12 +205,12 @@ def main():
             '"Content-Type: text/plain; charset=UTF-8\\n"',
             '"Content-Transfer-Encoding: 8bit\\n"',
             '"Plural-Forms: nplurals=2; plural=(n != 1);\\n"',
-            '"X-Domain: club-events\\n"',
+            '"X-Domain: wp-club-events-simple\\n"',
             "",
         ]
         for msgid, msgstr in STRINGS.items():
             lines += [f'msgid "{esc(msgid)}"', f'msgstr "{esc(msgstr)}"', ""]
-        po = LANG / f"club-events-{locale}.po"
+        po = LANG / f"wp-club-events-simple-{locale}.po"
         po.write_text("\n".join(lines), encoding="utf-8")
         subprocess.run(["php", str(ROOT / "tools/i18n/po2mo.php"), str(po)], check=True)
 
