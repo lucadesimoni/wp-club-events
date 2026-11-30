@@ -3,6 +3,16 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.2] — 2026-11-30
+
+### Fixed
+- **Events in site search and theme archives.** Their preview was empty
+  (imported events often have no text) and the date shown was the day the
+  event was imported. The excerpt now reads "date · time · place", followed
+  by the event's own summary if it has one, and `get_the_date()` returns the
+  event date for events on the front end. Admin, REST and feeds keep the
+  real post data.
+
 ## [2.1.1] — 2026-11-29
 
 ### Changed
