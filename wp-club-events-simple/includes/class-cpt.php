@@ -15,6 +15,65 @@ class CE_CPT {
         add_filter( 'template_include', CE_Safe::filter( 'template_include', [ $this, 'load_template' ] ) );
         add_action( 'wp_head', CE_Safe::action( 'wp_head', [ $this, 'output_event_schema' ] ), 20 );
         add_action( 'template_redirect', CE_Safe::action( 'template_redirect', [ $this, 'maybe_redirect_archive' ] ) );
+        add_filter( 'get_the_excerpt', CE_Safe::filter( 'get_the_excerpt', [ $this, 'event_excerpt' ] ), 20, 2 );
+        add_filter( 'get_the_date', CE_Safe::filter( 'get_the_date', [ $this, 'event_date' ] ), 10, 3 );
+    }
+
+    /**
+     * Whether a front-end listing (search results, archives, theme loops)
+     * is asking about an event. The admin, REST and feeds keep the real
+     * post data.
+     */
+    private static function is_frontend_event( $post ) {
+        $post = get_post( $post );
+        return $post && 'club_event' === $post->post_type && ! is_admin() && ! wp_doing_ajax() && ! is_feed()
+            && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
+    }
+
+    /**
+     * Short preview for an event in search results and archives: when and
+     * where it takes place, followed by its own summary if it has one.
+     * Imported events often have no text, which left the preview empty.
+     */
+    public function event_excerpt( $excerpt, $post = null ) {
+        if ( ! self::is_frontend_event( $post ) ) {
+            return $excerpt;
+        }
+        $post  = get_post( $post );
+        $start = get_post_meta( $post->ID, '_ce_start_date', true );
+        $end   = get_post_meta( $post->ID, '_ce_end_date', true );
+        $parts = array_filter(
+            [
+                $start ? self::date_range( strtotime( $start ), $end ? strtotime( $end ) : 0, get_post_meta( $post->ID, '_ce_all_day', true ) ) : '',
+                (string) get_post_meta( $post->ID, '_ce_location', true ),
+            ]
+        );
+        $when  = implode( ' · ', $parts );
+        $text  = trim( wp_strip_all_tags( (string) $excerpt ) );
+        if ( $text === trim( $post->post_title ) ) {
+            $text = '';
+        }
+        if ( '' === $when ) {
+            return $excerpt;
+        }
+        return '' === $text ? $when : $when . ' – ' . $text;
+    }
+
+    /**
+     * An event's date is the day it takes place, not the day it was
+     * imported. Themes print get_the_date() in listings (e.g. Astra's
+     * search results), which otherwise showed the publish date.
+     */
+    public function event_date( $date, $format = '', $post = null ) {
+        if ( ! self::is_frontend_event( $post ) ) {
+            return $date;
+        }
+        $post  = get_post( $post );
+        $start = get_post_meta( $post->ID, '_ce_start_date', true );
+        if ( ! $start || false === strtotime( $start ) ) {
+            return $date;
+        }
+        return date_i18n( $format ? $format : get_option( 'date_format' ), strtotime( $start ) );
     }
 
     /**
