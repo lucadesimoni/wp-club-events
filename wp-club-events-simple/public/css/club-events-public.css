@@ -124,11 +124,14 @@
   text-align: center;
   display: none;
 }
+/* Day and weekday beside each card: the month label alone did not say
+   when an event takes place. */
+.ce-timeline:not(.ce-timeline--center) .ce-timeline-date { display: block; padding-top: 14px; }
 .ce-timeline-date .ce-day {
   display: block;
   font-size: 22px;
   font-weight: 700;
-  color: var(--ce-text);
+  color: var(--ce-color, var(--ce-primary));
   line-height: 1;
 }
 .ce-timeline-date .ce-weekday {
@@ -1840,3 +1843,22 @@ body.ce-archive-page .ast-container {
 }
 .ce-block.alignwide > .ce-timeline-wrap,
 .ce-block.alignfull > .ce-timeline-wrap { margin-left: auto; margin-right: auto; }
+
+/* Compact timeline on phones: no rail or dot, the date beside a lighter
+   card, smaller badges and buttons. */
+@media (max-width: 600px) {
+  .ce-timeline:not(.ce-timeline--center) .ce-timeline-item::before,
+  .ce-timeline:not(.ce-timeline--center) .ce-timeline-dot { display: none; }
+  .ce-timeline:not(.ce-timeline--center) .ce-month-label { margin-left: 0; }
+  .ce-timeline:not(.ce-timeline--center) .ce-timeline-content { gap: 12px; }
+  .ce-timeline .ce-timeline-item { margin-bottom: 12px; }
+  .ce-timeline .ce-timeline-body { padding: 12px 14px; }
+  .ce-timeline .ce-event-title { font-size: 1.05rem; margin-bottom: 6px; }
+  .ce-timeline .ce-event-meta { gap: 6px; font-size: 13px; }
+  .ce-timeline .ce-event-meta .ce-category-badge,
+  .ce-timeline .ce-event-meta .ce-type-badge { padding: 2px 8px; font-size: 12px; }
+  .ce-timeline .ce-event-actions { margin-top: 10px; gap: 6px; }
+  .ce-timeline .ce-event-actions .ce-btn { min-height: 38px; }
+  .ce-timeline .ce-event-actions .ce-btn-primary { flex: 0 0 auto; padding: 0 18px; }
+  .ce-timeline .ce-event-actions .ce-btn-icon { flex: 0 0 38px; width: 38px; }
+}

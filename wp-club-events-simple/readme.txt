@@ -4,7 +4,7 @@ Tags: events, calendar, google calendar, ics, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.5
+Stable tag: 2.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,12 @@ only the event's title and URL.
 * `[club_events_my_events]` — user event dashboard.
 
 == Changelog ==
+
+= 2.1.6 =
+* The timeline shows the day and weekday beside each event (before, only
+  the month heading said when it takes place).
+* Compact timeline on phones: no rail or dot, a lighter card, smaller
+  badges and buttons.
 
 = 2.1.5 =
 * Tiles for events without a photo drop the date placeholder block (it
@@ -320,6 +326,9 @@ only the event's title and URL.
   embeds, ICS export, and email subscriptions.
 
 == Upgrade Notice ==
+
+= 2.1.6 =
+Timeline shows each event's day and is compact on phones.
 
 = 2.1.5 =
 Lighter event tiles for events without a photo.

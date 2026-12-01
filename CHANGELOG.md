@@ -3,6 +3,16 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.6] — 2026-12-01
+
+### Changed
+- **Timeline shows the day.** `.ce-timeline-date` (day in the group colour
+  and weekday) is now visible beside each card in the list timeline; it was
+  rendered but hidden, so only the month heading said when an event takes
+  place. The centred timeline is unchanged.
+- **Compact timeline on phones** (≤ 600 px): no rail or dot, tighter card
+  padding, smaller title, badges and buttons (38 px instead of 48 px).
+
 ## [2.1.5] — 2026-12-01
 
 ### Changed
