@@ -3,6 +3,17 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.4] — 2026-12-01
+
+### Changed
+- **Event page follows the theme's spacing and text size.** The plain
+  header, the body grid, the details card and the gaps between cards use
+  the theme.json spacing presets (`--wp--preset--spacing--*`) and
+  `--wp--style--block-gap`, which Astra and block themes provide; the
+  previous pixel values remain as fallbacks. The description and the date
+  line use the body font size and line height. Group colours stay a plugin
+  setting, since they tell the groups apart.
+
 ## [2.1.3] — 2026-12-01
 
 ### Changed
