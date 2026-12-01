@@ -876,21 +876,20 @@ class CE_Shortcodes {
 
         ob_start();
         ?>
-        <div class="ce-tile-card" data-search="<?php echo esc_attr( $search ); ?>" data-category="<?php echo esc_attr( $cat_slugs ); ?>"
+        <?php
+        // An event without a photo gets no placeholder block (it repeated the
+        // date): the card shows a thin top line and the date in the group colour.
+        $tile_class = 'ce-tile-card';
+        if ( ! empty( $o['show_image'] ) && ! $event['thumbnail'] ) {
+            $tile_class .= ' ce-tile-card--no-image';
+        }
+        ?>
+        <div class="<?php echo esc_attr( $tile_class ); ?>" data-search="<?php echo esc_attr( $search ); ?>" data-category="<?php echo esc_attr( $cat_slugs ); ?>"
            style="--ce-color:<?php echo esc_attr( $event['color'] ); ?>">
 
             <?php if ( ! empty( $o['show_image'] ) && $event['thumbnail'] ) : ?>
             <div class="ce-tile-card-img">
                 <img src="<?php echo esc_url( $event['thumbnail'] ); ?>" alt="<?php echo esc_attr( $event['title'] ); ?>" loading="lazy">
-            </div>
-            <?php elseif ( ! empty( $o['show_image'] ) ) : ?>
-            <div class="ce-tile-card-img ce-tile-card-img--placeholder">
-                <div class="ce-tile-card-placeholder" aria-hidden="true">
-                    <?php if ( $start_ts ) : ?>
-                    <span class="ce-tile-ph-day"><?php echo esc_html( date_i18n( 'j', $start_ts ) ); ?></span>
-                    <span class="ce-tile-ph-month"><?php echo esc_html( date_i18n( 'M', $start_ts ) ); ?></span>
-                    <?php endif; ?>
-                </div>
             </div>
             <?php endif; ?>
 

@@ -3,6 +3,14 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.5] — 2026-12-01
+
+### Changed
+- **Lighter tiles without a photo.** `[club_events_tiles]` no longer renders
+  the date placeholder block for events without a featured image (the date
+  appeared twice). The card gets `ce-tile-card--no-image`: a 3px top line
+  and the date in the group colour.
+
 ## [2.1.4] — 2026-12-01
 
 ### Changed

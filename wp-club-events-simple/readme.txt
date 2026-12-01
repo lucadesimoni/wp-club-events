@@ -4,7 +4,7 @@ Tags: events, calendar, google calendar, ics, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.4
+Stable tag: 2.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,11 @@ only the event's title and URL.
 * `[club_events_my_events]` — user event dashboard.
 
 == Changelog ==
+
+= 2.1.5 =
+* Tiles for events without a photo drop the date placeholder block (it
+  showed the date twice): a thin top line and the date in the group colour
+  mark the event instead.
 
 = 2.1.4 =
 * The event page uses the theme's spacing scale and body text size
@@ -315,6 +320,9 @@ only the event's title and URL.
   embeds, ICS export, and email subscriptions.
 
 == Upgrade Notice ==
+
+= 2.1.5 =
+Lighter event tiles for events without a photo.
 
 = 2.1.4 =
 Event page spacing and text size follow the theme.
