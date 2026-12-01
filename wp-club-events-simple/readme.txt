@@ -4,7 +4,7 @@ Tags: events, calendar, google calendar, ics, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,13 @@ only the event's title and URL.
 * `[club_events_my_events]` — user event dashboard.
 
 == Changelog ==
+
+= 2.1.3 =
+* Events without a photo get a plain header like a page title: group
+  badge in its colour, the title in the heading colour and date and place
+  as one quiet line, instead of a block filled with the group colour.
+  Without a description, the date line is left out because the details
+  card follows directly.
 
 = 2.1.2 =
 * Events in search results and theme archives show when and where they
@@ -303,6 +310,9 @@ only the event's title and URL.
   embeds, ICS export, and email subscriptions.
 
 == Upgrade Notice ==
+
+= 2.1.3 =
+Lighter event page for events without a photo.
 
 = 2.1.2 =
 Events in site search show their date, time and place instead of an empty preview.
