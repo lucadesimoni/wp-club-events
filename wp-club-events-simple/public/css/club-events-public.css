@@ -624,8 +624,10 @@
 /* No photo: a plain page-title header instead of a coloured block. The
    group colour stays on its badge; date and place read as one quiet line,
    and are left out when the details card follows directly (no text). */
-.ce-event-hero--plain { background: none; min-height: 0; overflow: visible; margin-bottom: 24px; }
-.ce-event-hero--plain .ce-event-hero-content { padding: 48px 0 0; }
+/* Spacing follows the theme's spacing scale (theme.json presets, which
+   Astra provides); the values after the comma are fallbacks. */
+.ce-event-hero--plain { background: none; min-height: 0; overflow: visible; margin-bottom: var(--wp--style--block-gap, 24px); }
+.ce-event-hero--plain .ce-event-hero-content { padding: var(--wp--preset--spacing--70, 3.38rem) 0 0; }
 .ce-event-hero--plain .ce-event-hero-inner { max-width: 760px; }
 .ce-event-hero--plain .ce-event-cats .ce-category-badge {
   background: transparent;
@@ -637,15 +639,16 @@
   color: #fff;
   border-color: var(--ce-color);
 }
-.ce-event-hero.ce-event-hero--plain .ce-event-title { color: var(--ce-heading-color, var(--ce-text)) !important; margin-bottom: 12px; }
-.ce-event-hero--plain .ce-event-meta-bar { gap: 8px 20px; }
+.ce-event-hero--plain .ce-event-cats { gap: var(--wp--preset--spacing--20, .44rem); margin-bottom: var(--wp--preset--spacing--40, 1rem); }
+.ce-event-hero.ce-event-hero--plain .ce-event-title { color: var(--ce-heading-color, var(--ce-text)) !important; margin-bottom: var(--wp--preset--spacing--30, .67rem); }
+.ce-event-hero--plain .ce-event-meta-bar { gap: var(--wp--preset--spacing--20, .44rem) var(--wp--preset--spacing--50, 1.5rem); }
 .ce-event-hero--plain .ce-meta-pill {
   background: none;
   backdrop-filter: none;
   padding: 0;
   border-radius: 0;
   color: var(--ce-text-muted);
-  font-size: 16px;
+  font-size: inherit;
   font-weight: 400;
 }
 .ce-event-hero--plain .ce-meta-pill svg { color: var(--ce-color); }
@@ -656,30 +659,30 @@
 .ce-event-body-wrap {
   display: grid;
   grid-template-columns: 1fr 300px;
-  gap: 40px;
+  gap: var(--wp--preset--spacing--60, 2.25rem);
   align-items: start;
-  margin-bottom: 40px;
+  margin-bottom: var(--wp--preset--spacing--70, 3.38rem);
 }
 /* No description: details and subscription side by side, no empty column. */
 .ce-event-body-wrap--solo { grid-template-columns: 1fr; }
 .ce-event-body-wrap--solo .ce-event-sidebar {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  gap: 20px;
+  gap: var(--wp--style--block-gap, 24px);
   align-items: start;
 }
 .ce-event-body-wrap--solo .ce-sidebar-card { margin-bottom: 0; }
 .ce-event-cats .ce-group-badge { background: #fff; color: var(--ce-color); border-color: #fff; }
-.ce-event-content { min-width: 0; font-size: 16px; line-height: 1.75; }
+.ce-event-content { min-width: 0; font-size: inherit; line-height: inherit; }
 
 .ce-event-sidebar { }
 .ce-sidebar-card {
   background: var(--ce-white);
   border: 1px solid var(--ce-border);
   border-radius: var(--ce-radius);
-  padding: 20px;
+  padding: var(--wp--preset--spacing--50, 20px);
   box-shadow: var(--ce-shadow);
-  margin-bottom: 20px;
+  margin-bottom: var(--wp--style--block-gap, 20px);
 }
 .ce-sidebar-card h3,
 .ce-sidebar-card .ce-sidebar-title {
@@ -1477,7 +1480,7 @@ a.ce-btn, .ce-hub-subscribe, .ce-ics-link, .ce-view-btn, .ce-tile-card-cta,
   .ce-event-hero-content { padding: 28px 20px 20px; }
   .ce-event-hero .ce-event-title { font-size: 1.5rem; }
   .ce-event-hero.ce-event-hero--plain { min-height: 0; }
-  .ce-event-hero--plain .ce-event-hero-content { padding-top: 32px; padding-bottom: 0; }
+  .ce-event-hero--plain .ce-event-hero-content { padding-top: var(--wp--preset--spacing--60, 2.25rem); padding-bottom: 0; }
   .ce-cal-event-title { display: none; }
   .ce-cal-day { min-height: 56px; }
   .ce-archive-header { flex-direction: column; align-items: flex-start; }
