@@ -621,6 +621,38 @@
 .ce-meta-pill svg { stroke: currentColor; stroke-width: 1.5; fill: none; flex-shrink: 0; }
 .ce-meta-pill a { color: #fff; text-decoration: underline; }
 
+/* No photo: a plain page-title header instead of a coloured block. The
+   group colour stays on its badge; date and place read as one quiet line,
+   and are left out when the details card follows directly (no text). */
+.ce-event-hero--plain { background: none; min-height: 0; overflow: visible; margin-bottom: 24px; }
+.ce-event-hero--plain .ce-event-hero-content { padding: 48px 0 0; }
+.ce-event-hero--plain .ce-event-hero-inner { max-width: 760px; }
+.ce-event-hero--plain .ce-event-cats .ce-category-badge {
+  background: transparent;
+  color: var(--ce-text-muted);
+  border: 1px solid var(--ce-border);
+}
+.ce-event-hero--plain .ce-event-cats .ce-group-badge {
+  background: var(--ce-color);
+  color: #fff;
+  border-color: var(--ce-color);
+}
+.ce-event-hero.ce-event-hero--plain .ce-event-title { color: var(--ce-heading-color, var(--ce-text)) !important; margin-bottom: 12px; }
+.ce-event-hero--plain .ce-event-meta-bar { gap: 8px 20px; }
+.ce-event-hero--plain .ce-meta-pill {
+  background: none;
+  backdrop-filter: none;
+  padding: 0;
+  border-radius: 0;
+  color: var(--ce-text-muted);
+  font-size: 16px;
+  font-weight: 400;
+}
+.ce-event-hero--plain .ce-meta-pill svg { color: var(--ce-color); }
+.ce-event-hero--plain .ce-meta-pill a { color: inherit; }
+.ce-event-hero--plain.ce-event-hero--solo .ce-event-meta-bar { display: none; }
+.ce-event-hero--plain.ce-event-hero--solo .ce-event-title { margin-bottom: 0; }
+
 .ce-event-body-wrap {
   display: grid;
   grid-template-columns: 1fr 300px;
@@ -1444,6 +1476,8 @@ a.ce-btn, .ce-hub-subscribe, .ce-ics-link, .ce-view-btn, .ce-tile-card-cta,
   .ce-event-hero { min-height: 180px; }
   .ce-event-hero-content { padding: 28px 20px 20px; }
   .ce-event-hero .ce-event-title { font-size: 1.5rem; }
+  .ce-event-hero.ce-event-hero--plain { min-height: 0; }
+  .ce-event-hero--plain .ce-event-hero-content { padding-top: 32px; padding-bottom: 0; }
   .ce-cal-event-title { display: none; }
   .ce-cal-day { min-height: 56px; }
   .ce-archive-header { flex-direction: column; align-items: flex-start; }

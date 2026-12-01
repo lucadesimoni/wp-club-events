@@ -3,6 +3,17 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.3] — 2026-12-01
+
+### Changed
+- **Lighter event page without a photo.** The hero gets
+  `ce-event-hero--plain` when the event has no featured image: no coloured
+  fill, the title in the heading colour, the group badge filled with its
+  colour and other badges outlined, date and place as one muted line with
+  coloured icons. With no description (`ce-event-hero--solo`) that line is
+  left out, since the details card follows directly. Events with a photo
+  keep the image hero.
+
 ## [2.1.2] — 2026-11-30
 
 ### Fixed

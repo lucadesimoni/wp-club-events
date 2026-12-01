@@ -53,7 +53,18 @@ if ( $is_astra ) {
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'ce-single-event' ); ?>>
 
     <?php /* ── Hero — full-bleed via CSS when inside Astra container ── */ ?>
-    <div class="ce-event-hero" style="--ce-color:<?php echo esc_attr( $color ); ?>">
+    <?php
+    // Without a photo the header is plain (white, like a page title); the
+    // coloured fill is reserved for events that have an image to carry it.
+    $ce_hero_class = 'ce-event-hero';
+    if ( ! has_post_thumbnail() ) {
+        $ce_hero_class .= ' ce-event-hero--plain';
+    }
+    if ( ! $has_text ) {
+        $ce_hero_class .= ' ce-event-hero--solo';
+    }
+    ?>
+    <div class="<?php echo esc_attr( $ce_hero_class ); ?>" style="--ce-color:<?php echo esc_attr( $color ); ?>">
         <?php if ( has_post_thumbnail() ) : ?>
         <div class="ce-event-hero-img"><?php the_post_thumbnail( 'full' ); ?></div>
         <?php endif; ?>
