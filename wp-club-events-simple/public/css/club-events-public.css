@@ -1063,33 +1063,9 @@
   transition: transform .5s ease;
 }
 .ce-tile-card:hover .ce-tile-card-img img { transform: scale(1.05); }
-.ce-tile-card-img--placeholder { }
-.ce-tile-card-placeholder {
-  width: 100%;
-  aspect-ratio: 16/7;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 2px;
-  padding: 20px 28px;
-  box-sizing: border-box;
-  background: color-mix(in srgb, var(--ce-color, var(--ce-primary)) 8%, var(--ce-white));
-  color: var(--ce-color, var(--ce-primary));
-}
-.ce-tile-ph-day {
-  font-family: var(--ce-heading-font-family, inherit);
-  font-size: 44px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.03em;
-}
-.ce-tile-ph-month {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
+/* No photo: a thin top line and the date in the group colour */
+.ce-tile-card.ce-tile-card--no-image { border-top: 3px solid var(--ce-color, var(--ce-primary)); }
+.ce-tile-card--no-image .ce-tile-card-date { color: var(--ce-color, var(--ce-primary)); font-weight: 600; }
 
 /* Body */
 .ce-tile-card-body {
@@ -1540,7 +1516,6 @@ a.ce-btn, .ce-hub-subscribe, .ce-ics-link, .ce-view-btn, .ce-tile-card-cta,
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
   .ce-timeline .ce-event-title { font-size: 1.15rem; line-height: 1.3; }
-  .ce-tile-card-placeholder { aspect-ratio: auto; padding: 18px 20px; }
   .ce-actions--compact .ce-action-btn { width: 40px; height: 40px; }
   .ce-share-pop { min-width: 180px; }
   .ce-share-pop-item { padding: 12px 14px; }
