@@ -4,7 +4,7 @@ Tags: events, calendar, google calendar, ics, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.6
+Stable tag: 2.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,11 @@ only the event's title and URL.
 * `[club_events_my_events]` — user event dashboard.
 
 == Changelog ==
+
+= 2.1.7 =
+* Lighter actions: in the timeline "Details →" is a text link, calendar
+  and share are unframed soft buttons (round icons on phones). The
+  calendar/share buttons elsewhere lose their frame too.
 
 = 2.1.6 =
 * The timeline shows the day and weekday beside each event (before, only
@@ -326,6 +331,9 @@ only the event's title and URL.
   embeds, ICS export, and email subscriptions.
 
 == Upgrade Notice ==
+
+= 2.1.7 =
+Lighter event buttons: no solid Details button, no framed icons.
 
 = 2.1.6 =
 Timeline shows each event's day and is compact on phones.

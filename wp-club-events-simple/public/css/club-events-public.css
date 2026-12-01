@@ -1844,6 +1844,38 @@ body.ce-archive-page .ast-container {
 .ce-block.alignwide > .ce-timeline-wrap,
 .ce-block.alignfull > .ce-timeline-wrap { margin-left: auto; margin-right: auto; }
 
+/* Light actions: "Details →" reads as a link, calendar and share are
+   unframed soft buttons, so a card is not dominated by its buttons. */
+.ce-timeline .ce-event-actions { align-items: center; gap: 6px; margin-top: 10px; }
+.ce-timeline .ce-event-actions .ce-btn { min-height: 36px; }
+.ce-timeline .ce-event-actions .ce-btn-primary,
+.ce-timeline .ce-event-actions .ce-btn-primary:hover,
+.ce-timeline .ce-event-actions .ce-btn-primary:focus-visible {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ce-primary) !important;
+  padding: 0 !important;
+  margin-right: auto;
+  flex: 0 0 auto;
+  justify-content: flex-start;
+}
+.ce-timeline .ce-event-actions .ce-btn-icon svg { width: 16px; height: 16px; }
+.ce-timeline .ce-event-actions .ce-btn-primary::after { content: "\2192"; }
+.ce-timeline .ce-event-actions .ce-btn-primary:hover { text-decoration: underline; }
+.ce-timeline .ce-event-actions .ce-btn-outline,
+.ce-action-btn {
+  border-color: transparent;
+  background: var(--ce-bg);
+}
+.ce-timeline .ce-event-actions .ce-btn-outline { border-radius: 999px; padding: 0 14px !important; }
+.ce-timeline .ce-event-actions .ce-btn-outline:hover,
+.ce-action-btn:hover {
+  border-color: transparent;
+  background: var(--ce-primary-lt);
+  color: var(--ce-primary) !important;
+}
+
 /* Compact timeline on phones: no rail or dot, the date beside a lighter
    card, smaller badges and buttons. */
 @media (max-width: 600px) {
@@ -1857,8 +1889,5 @@ body.ce-archive-page .ast-container {
   .ce-timeline .ce-event-meta { gap: 6px; font-size: 13px; }
   .ce-timeline .ce-event-meta .ce-category-badge,
   .ce-timeline .ce-event-meta .ce-type-badge { padding: 2px 8px; font-size: 12px; }
-  .ce-timeline .ce-event-actions { margin-top: 10px; gap: 6px; }
-  .ce-timeline .ce-event-actions .ce-btn { min-height: 38px; }
-  .ce-timeline .ce-event-actions .ce-btn-primary { flex: 0 0 auto; padding: 0 18px; }
-  .ce-timeline .ce-event-actions .ce-btn-icon { flex: 0 0 38px; width: 38px; }
+  .ce-timeline .ce-event-actions .ce-btn-outline.ce-btn-icon { flex: 0 0 36px; width: 36px; padding: 0 !important; border-radius: 50%; }
 }

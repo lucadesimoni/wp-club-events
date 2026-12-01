@@ -3,6 +3,14 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.7] — 2026-12-01
+
+### Changed
+- **Lighter actions.** In the timeline the solid "Details" button becomes a
+  "Details →" text link and the calendar/share buttons lose their frame
+  (soft background, round icons on phones). `.ce-action-btn` (single event,
+  tiles, cards) is unframed as well.
+
 ## [2.1.6] — 2026-12-01
 
 ### Changed
