@@ -106,6 +106,7 @@ only the event's title and URL.
 * The subscribe form also offers the groups (event types): subscribers
   can choose groups, categories or both. Block options and shortcode
   attributes show_groups / show_categories turn each choice on or off.
+* Tiles and cards: the event photo links to the event page.
 
 = 2.1.7 =
 * Lighter actions: in the timeline "Details →" is a text link, calendar

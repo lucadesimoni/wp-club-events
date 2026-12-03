@@ -14,6 +14,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
   "Choices". Stored in a new `types` column of `ce_subscribers` (added on
   update); the subscribers screen shows both choices. Posted slugs are
   checked against existing terms.
+
+### Changed
+- **Photos open the event.** In tiles and cards the event photo links to the
+  event page like the title (hidden from screen readers and the tab order,
+  so the title stays the one accessible link).
  — 2026-12-01
 
 ### Changed

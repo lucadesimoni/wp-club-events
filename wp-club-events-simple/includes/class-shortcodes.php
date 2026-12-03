@@ -592,9 +592,12 @@ class CE_Shortcodes {
 
                         <?php if ( ! empty( $atts['show_image'] ) && $event['thumbnail'] ) : ?>
                         <div class="ce-card-img">
-                            <img src="<?php echo esc_url( $event['thumbnail'] ); ?>"
-                                 alt="<?php echo esc_attr( $event['title'] ); ?>"
-                                 loading="lazy">
+                            <?php /* The title link is the accessible one; the photo is a mouse/touch shortcut to it. */ ?>
+                            <a href="<?php echo esc_url( $event['url'] ); ?>" class="ce-img-link" tabindex="-1" aria-hidden="true">
+                                <img src="<?php echo esc_url( $event['thumbnail'] ); ?>"
+                                     alt=""
+                                     loading="lazy">
+                            </a>
                             <?php if ( ! empty( $event['categories'] ) ) : ?>
                             <div class="ce-card-cats">
                                 <?php foreach ( $event['categories'] as $cat ) : ?>
@@ -891,7 +894,9 @@ class CE_Shortcodes {
 
             <?php if ( ! empty( $o['show_image'] ) && $event['thumbnail'] ) : ?>
             <div class="ce-tile-card-img">
-                <img src="<?php echo esc_url( $event['thumbnail'] ); ?>" alt="<?php echo esc_attr( $event['title'] ); ?>" loading="lazy">
+                <a href="<?php echo esc_url( $event['url'] ); ?>" class="ce-img-link" tabindex="-1" aria-hidden="true">
+                    <img src="<?php echo esc_url( $event['thumbnail'] ); ?>" alt="" loading="lazy">
+                </a>
             </div>
             <?php endif; ?>
 
