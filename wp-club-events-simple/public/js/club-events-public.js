@@ -308,6 +308,8 @@
       var data = new FormData(form);
       var cats = Array.from(form.querySelectorAll('[name="categories[]"]:checked')).map(function (c) { return c.value; });
       data.set('categories', cats.join(','));
+      var types = Array.from(form.querySelectorAll('[name="types[]"]:checked')).map(function (c) { return c.value; });
+      data.set('types', types.join(','));
       data.set('action', 'ce_subscribe');
       data.set('nonce', form.querySelector('[name="ce_subscribe_nonce_field"]').value);
       post(data).then(function (res) {

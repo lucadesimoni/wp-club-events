@@ -333,4 +333,9 @@ MORE = {
     "ics": "ics",
     "share": "teilen",
     "tiles": "kacheln",
+    # Added in 2.1.8: subscribe to groups
+    "Only certain groups (optional)": "Nur bestimmte Gruppen (optional)",
+    "Choices": "Auswahl",
+    "Let people choose groups": "Gruppen zur Auswahl anbieten",
+    "Let people choose categories": "Kategorien zur Auswahl anbieten",
 }

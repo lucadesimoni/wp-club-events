@@ -3,7 +3,18 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [2.1.7] — 2026-12-01
+## [2.1.8] — 2026-12-03
+
+### Added
+- **Subscribe to groups.** The subscribe form (block and
+  `[club_events_subscribe]`) lists the groups (`event_type`) next to the
+  categories. Choices within one list count as "any of"; when a subscriber
+  picks both groups and categories, an event must match both. New attributes
+  `show_groups` and `show_categories` (default on) and block toggles under
+  "Choices". Stored in a new `types` column of `ce_subscribers` (added on
+  update); the subscribers screen shows both choices. Posted slugs are
+  checked against existing terms.
+ — 2026-12-01
 
 ### Changed
 - **Lighter actions.** In the timeline the solid "Details" button becomes a

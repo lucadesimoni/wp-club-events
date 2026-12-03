@@ -50,7 +50,7 @@
                         <span class="ce-badge ce-badge--yellow"><?php esc_html_e( 'Pending', 'wp-club-events-simple' ); ?></span>
                         <?php endif; ?>
                     </td>
-                    <td><?php echo $sub->categories ? esc_html( $sub->categories ) : '<span class="ce-hint">' . esc_html__( 'All', 'wp-club-events-simple' ) . '</span>'; ?></td>
+                    <td><?php $ce_choice = implode( ', ', array_filter( [ $sub->categories, $sub->types ?? '' ] ) ); echo $ce_choice ? esc_html( str_replace( ',', ', ', $ce_choice ) ) : '<span class="ce-hint">' . esc_html__( 'All', 'wp-club-events-simple' ) . '</span>'; ?></td>
                     <td><?php echo esc_html( date_i18n( get_option( 'date_format' ), strtotime( $sub->created_at ) ) ); ?></td>
                     <td>
                         <button class="button button-small ce-delete-sub-btn" data-id="<?php echo esc_attr( $sub->id ); ?>">
