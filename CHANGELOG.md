@@ -3,6 +3,13 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.13] — 2026-12-06
+
+### Fixed
+- **Event tiles without a photo no longer show a bent top line.** On rounded
+  cards the coloured top border curved into an arc; it is now a short accent
+  bar above the date, still in the group colour.
+
 ## [2.1.12] — 2026-12-06
 
 ### Changed
