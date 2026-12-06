@@ -294,7 +294,10 @@ class CE_Astra_Compat {
     border-color: var(--ce-btn-bg-hover);
     color: var(--ce-btn-color-hover) !important;
 }
-.ce-filter-btn, .ce-view-btn, .ce-ics-link, .ce-cal-nav-btn {
+/* Every button-like control follows Astra's button radius (pill, square, …). */
+.ce-filter-btn, .ce-view-btn, .ce-ics-link, .ce-cal-nav-btn,
+.ce-view-switcher, .ce-view-switch, .ce-view-switch-btn,
+.ce-card-ics, .ce-action-btn, .ce-btn-outline {
     border-radius: var(--ce-btn-radius);
 }
 .ce-filter-btn:hover, .ce-filter-btn.active {
@@ -387,8 +390,14 @@ body.single-club_event.ast-header-above-grid-enabled #content,
 body.single-club_event.ast-header-below-grid-enabled #content { position: relative; z-index: 1; }
 
 /* ── Breadcrumb ───────────────────────────────────────────────────── */
-.ce-breadcrumb-wrap { padding: 10px 0 0; font-size: 13px; }
-.ce-breadcrumb-wrap .astra-breadcrumbs { padding: 0; background: none; }
+.ce-breadcrumb-wrap { margin: 0 0 14px; font-size: 13px; line-height: 1.4; }
+.ce-breadcrumb-wrap .ast-breadcrumbs, .ce-breadcrumb-wrap .astra-breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 0; margin: 0; background: none; color: inherit; opacity: .8; }
+.ce-breadcrumb-wrap a { color: inherit; text-decoration: none; padding: 4px 10px; border-radius: 999px; transition: background-color .2s ease; }
+.ce-breadcrumb-wrap a:hover, .ce-breadcrumb-wrap a:focus-visible { background: rgba(127,127,127,.14); }
+.ce-breadcrumb-wrap .separator { font-size: 0; display: inline-flex; }
+.ce-breadcrumb-wrap .separator::before { content: "\203A"; font-size: 15px; opacity: .6; }
+.ce-breadcrumb-wrap .ast-breadcrumbs > span:last-child:not(.ast-breadcrumbs-link-wrap) { padding: 4px 10px; font-weight: 600; }
+.ce-breadcrumb-wrap .ast-breadcrumbs > span:first-child a { padding-left: 0; }
 CSS;
 
         return str_replace( '%OVERRIDES%', $overrides, $css ) . self::responsive_css();

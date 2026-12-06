@@ -338,4 +338,5 @@ MORE = {
     "Choices": "Auswahl",
     "Let people choose groups": "Gruppen zur Auswahl anbieten",
     "Let people choose categories": "Kategorien zur Auswahl anbieten",
+    "Breadcrumb": "Brotkrumen-Navigation",
 }

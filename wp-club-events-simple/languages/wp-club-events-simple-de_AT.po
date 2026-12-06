@@ -1456,3 +1456,6 @@ msgstr "Gruppen zur Auswahl anbieten"
 
 msgid "Let people choose categories"
 msgstr "Kategorien zur Auswahl anbieten"
+
+msgid "Breadcrumb"
+msgstr "Brotkrumen-Navigation"

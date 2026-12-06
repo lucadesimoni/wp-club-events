@@ -3,7 +3,7 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [2.1.8] — 2026-12-03
+## [2.1.8] — 2026-12-06
 
 ### Added
 - **Subscribe to groups.** The subscribe form (block and
@@ -19,7 +19,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - **Photos open the event.** In tiles and cards the event photo links to the
   event page like the title (hidden from screen readers and the tab order,
   so the title stays the one accessible link).
- — 2026-12-01
+- **Breadcrumbs above the title.** On event pages Astra's breadcrumbs now sit
+  at the top of the header instead of between title and details, with a
+  quieter look (chevrons, rounded hover, current page in bold).
+- **Every button follows Astra's button radius.** Filters, view switcher,
+  "Subscribe (ICS)", card calendar links and the timeline actions all use
+  the radius set in Astra (pill, rounded or square) instead of fixed values.
+
+## [2.1.7] — 2026-12-01
 
 ### Changed
 - **Lighter actions.** In the timeline the solid "Details" button becomes a
