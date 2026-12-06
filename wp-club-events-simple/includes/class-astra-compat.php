@@ -279,6 +279,11 @@ class CE_Astra_Compat {
     font-weight: var(--ce-heading-font-weight);
     color: var(--ce-heading-color);
 }
+/* Small section headings ("Event details", month names) use Astra's heading
+   colour too; field labels such as Date or Location stay muted. */
+.ce-sidebar-card .ce-sidebar-title, .ce-sidebar-card h3, .ce-month-label {
+    color: var(--ce-heading-color);
+}
 .ce-event-hero .ce-event-title { font-size: var(--ce-h1-size); font-weight: var(--ce-heading-font-weight); color: #fff !important; }
 .ce-archive-title              { font-size: var(--ce-h1-size); }
 .ce-subscribe-title            { font-size: var(--ce-h3-size); }
