@@ -189,14 +189,15 @@ if ( $is_astra ) {
                 </div>
             </div>
 
-            <?php if ( get_option( 'ce_subscription_enabled', '1' ) === '1' ) : ?>
-            <div class="ce-sidebar-card ce-sidebar-card--subscribe">
-                <?php echo do_shortcode( '[club_events_subscribe]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shortcode output, escaped by its renderer. ?>
-            </div>
-            <?php endif; ?>
         </aside>
 
     </div>
+
+    <?php if ( get_option( 'ce_subscription_enabled', '1' ) === '1' && get_option( 'ce_subscribe_on_event', '1' ) === '1' ) : ?>
+    <section class="ce-event-subscribe">
+        <?php echo do_shortcode( '[club_events_subscribe]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shortcode output, escaped by its renderer. ?>
+    </section>
+    <?php endif; ?>
 
     <div class="ce-event-footer">
         <a href="<?php echo esc_url( CE_CPT::archive_url() ); ?>" class="ce-back-link">

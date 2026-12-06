@@ -502,6 +502,49 @@
   outline-offset: 1px;
 }
 .ce-cat-fieldset { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
+/* Group/category choice folded away: one line until a visitor wants it. */
+.ce-subscribe-choice {
+  margin: 0 0 18px;
+  border: 1px solid var(--ce-border);
+  border-radius: var(--ce-radius-sm);
+  padding: 0 16px;
+}
+.ce-subscribe-choice > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ce-text);
+}
+.ce-subscribe-choice > summary::-webkit-details-marker { display: none; }
+.ce-subscribe-choice > summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform var(--ce-transition);
+}
+.ce-subscribe-choice[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.ce-subscribe-choice > summary:focus-visible { outline: 2px solid var(--ce-primary); outline-offset: 2px; border-radius: 4px; }
+.ce-subscribe-choice[open] { padding-bottom: 6px; }
+.ce-subscribe-choice .ce-cat-fieldset { margin-bottom: 14px; }
+.ce-subscribe-form .ce-subscribe-choice legend {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ce-text-muted);
+  margin-bottom: 8px;
+}
 .ce-form-hint {
   margin: 0 0 10px;
   font-size: 14px;
@@ -718,6 +761,8 @@
 .ce-detail-row p { margin: 0; font-size: 14px; color: var(--ce-text); }
 .ce-sidebar-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 
+/* Subscription on event pages: its own section below the details. */
+.ce-event-subscribe { margin: 0 0 var(--wp--preset--spacing--70, 3.38rem); }
 .ce-event-footer { padding-top: 20px; border-top: 1px solid var(--ce-border); }
 .ce-back-link {
   color: var(--ce-text-muted);

@@ -68,6 +68,7 @@ class CE_Admin {
         $options = [
             'ce_ics_feed_enabled',
             'ce_subscription_enabled',
+            'ce_subscribe_on_event',
             'ce_subscription_from_name',
             'ce_subscription_from_email',
             'ce_self_service_enabled',
@@ -90,6 +91,7 @@ class CE_Admin {
         $settings = [
             'ce_ics_feed_enabled'        => isset( $_POST['ce_ics_feed_enabled'] ) ? '1' : '0',
             'ce_subscription_enabled'    => isset( $_POST['ce_subscription_enabled'] ) ? '1' : '0',
+            'ce_subscribe_on_event'      => isset( $_POST['ce_subscribe_on_event'] ) ? '1' : '0',
             'ce_subscription_from_name'  => sanitize_text_field( wp_unslash( $_POST['ce_subscription_from_name'] ?? '' ) ),
             'ce_subscription_from_email' => sanitize_email( wp_unslash( $_POST['ce_subscription_from_email'] ?? '' ) ),
             'ce_self_service_enabled'    => isset( $_POST['ce_self_service_enabled'] ) ? '1' : '0',

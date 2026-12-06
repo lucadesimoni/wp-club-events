@@ -8,6 +8,10 @@ instead of «…».
 """
 
 MORE = {
+    "Groups": "Gruppen",
+    "Only certain groups or categories (optional)": "Nur bestimmte Gruppen oder Kategorien (optional)",
+    "Show the subscription form on every event page": "Abo-Formular auf jeder Anlass-Seite anzeigen",
+    "Off: the form only appears where you place the block or [club_events_subscribe], e.g. on the events overview.": "Aus: Das Formular erscheint nur dort, wo du den Block oder [club_events_subscribe] einfügst, z. B. auf der Anlass-Übersicht.",
     # Admin menu and screens
     "Club Events": "Club Events",
     "Settings": "Einstellungen",

@@ -500,6 +500,18 @@ msgstr "Beim Löschen des Plugins alle Daten entfernen"
 msgid "Off by default: events, subscribers and settings stay when the plugin is deleted, for example to reinstall it. Turn this on only to remove everything for good."
 msgstr "Standardmäßig aus: Anlässe, Abonnenten und Einstellungen bleiben erhalten, wenn das Plugin gelöscht wird, zum Beispiel für eine Neuinstallation. Nur einschalten, um alles endgültig zu entfernen."
 
+msgid "Groups"
+msgstr "Gruppen"
+
+msgid "Only certain groups or categories (optional)"
+msgstr "Nur bestimmte Gruppen oder Kategorien (optional)"
+
+msgid "Show the subscription form on every event page"
+msgstr "Abo-Formular auf jeder Anlass-Seite anzeigen"
+
+msgid "Off: the form only appears where you place the block or [club_events_subscribe], e.g. on the events overview."
+msgstr "Aus: Das Formular erscheint nur dort, wo du den Block oder [club_events_subscribe] einfügst, z. B. auf der Anlass-Übersicht."
+
 msgid "Club Events"
 msgstr "Club Events"
 

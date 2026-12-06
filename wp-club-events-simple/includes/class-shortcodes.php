@@ -1374,7 +1374,8 @@ class CE_Shortcodes {
      * Attributes: show_heading (default true) hides the form's own title and
      * text when the page already has a heading; title / description replace
      * the default texts. show_categories / show_groups (default true) offer
-     * the event categories and the groups (event types) to choose from.
+     * the event categories and the groups (event types) to choose from; the
+     * choice is folded away so the form stays short for most visitors.
      * Fields and the button use the theme's form and button styles.
      */
     public function subscribe_form( $atts = [] ) {
@@ -1402,10 +1403,10 @@ class CE_Shortcodes {
 
         $filters = [];
         if ( filter_var( $atts['show_groups'], FILTER_VALIDATE_BOOLEAN ) ) {
-            $filters['types'] = [ 'event_type', __( 'Only certain groups (optional)', 'wp-club-events-simple' ) ];
+            $filters['types'] = [ 'event_type', __( 'Groups', 'wp-club-events-simple' ) ];
         }
         if ( filter_var( $atts['show_categories'], FILTER_VALIDATE_BOOLEAN ) ) {
-            $filters['categories'] = [ 'event_category', __( 'Only certain categories (optional)', 'wp-club-events-simple' ) ];
+            $filters['categories'] = [ 'event_category', __( 'Categories', 'wp-club-events-simple' ) ];
         }
         foreach ( $filters as $field => $filter ) {
             $terms = get_terms( [ 'taxonomy' => $filter[0], 'hide_empty' => false ] );
@@ -1438,6 +1439,10 @@ class CE_Shortcodes {
                     </div>
                 </div>
 
+                <?php if ( $filters ) : ?>
+                <details class="ce-subscribe-choice">
+                <summary><?php esc_html_e( 'Only certain groups or categories (optional)', 'wp-club-events-simple' ); ?></summary>
+                <?php endif; ?>
                 <?php foreach ( $filters as $field => $filter ) : ?>
                 <fieldset class="ce-form-row ce-cat-fieldset ce-filter-<?php echo esc_attr( $field ); ?>">
                     <legend><?php echo esc_html( $filter[1] ); ?></legend>
@@ -1453,6 +1458,7 @@ class CE_Shortcodes {
                 <?php endforeach; ?>
                 <?php if ( $filters ) : ?>
                 <p class="ce-form-hint"><?php esc_html_e( 'Without a selection you receive all events.', 'wp-club-events-simple' ); ?></p>
+                </details>
                 <?php endif; ?>
 
                 <div class="ce-form-row ce-form-actions">
