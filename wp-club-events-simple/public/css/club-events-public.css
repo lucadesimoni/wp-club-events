@@ -1111,8 +1111,17 @@
   transition: transform .5s ease;
 }
 .ce-tile-card:hover .ce-tile-card-img img { transform: scale(1.05); }
-/* No photo: a thin top line and the date in the group colour */
-.ce-tile-card.ce-tile-card--no-image { border-top: 3px solid var(--ce-color, var(--ce-primary)); }
+/* No photo: a short accent bar and the date in the group colour.
+   (A coloured top border would bend into an arc on rounded cards.) */
+.ce-tile-card--no-image .ce-tile-card-body::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ce-color, var(--ce-primary));
+  margin-bottom: 14px;
+}
 .ce-tile-card--no-image .ce-tile-card-date { color: var(--ce-color, var(--ce-primary)); font-weight: 600; }
 
 /* Body */
