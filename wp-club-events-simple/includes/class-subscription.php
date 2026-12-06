@@ -20,8 +20,8 @@ class CE_Subscription {
 
         $email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
         $name  = sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) );
-        $cats  = self::clean_slugs( wp_unslash( $_POST['categories'] ?? '' ), 'event_category' );
-        $types = self::clean_slugs( wp_unslash( $_POST['types'] ?? '' ), 'event_type' );
+        $cats  = self::clean_slugs( sanitize_text_field( wp_unslash( $_POST['categories'] ?? '' ) ), 'event_category' );
+        $types = self::clean_slugs( sanitize_text_field( wp_unslash( $_POST['types'] ?? '' ) ), 'event_type' );
 
         if ( ! is_email( $email ) ) {
             wp_send_json_error( __( 'Please enter a valid email address.', 'wp-club-events-simple' ) );
