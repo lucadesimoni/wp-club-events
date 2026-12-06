@@ -4,7 +4,7 @@ Tags: events, calendar, google calendar, ics, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.9
+Stable tag: 2.1.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,11 @@ only the event's title and URL.
 * `[club_events_my_events]` — user event dashboard.
 
 == Changelog ==
+
+= 2.1.10 =
+* Archive: even spacing between toolbar, filters and events in all views.
+* Filters wrap onto a new line on small screens instead of being cut off.
+* With pill buttons in Astra, cards and calendar days get matching rounded corners.
 
 = 2.1.9 =
 * Event pages: breadcrumbs sit above the title with a quieter look.
@@ -342,6 +347,9 @@ only the event's title and URL.
   embeds, ICS export, and email subscriptions.
 
 == Upgrade Notice ==
+
+= 2.1.10 =
+Even spacing in the event archive; card corners match Astra's buttons.
 
 = 2.1.9 =
 Breadcrumbs above the event title; buttons follow Astra's radius.

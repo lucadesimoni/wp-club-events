@@ -3,6 +3,18 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.10] — 2026-12-06
+
+### Changed
+- **Even spacing in the event archive.** The list, grid and calendar views no
+  longer add a second section gap below the toolbar; header and filters use
+  one consistent 24px rhythm.
+- **Filters wrap on small screens.** Instead of a row that is cut off at the
+  edge, the buttons wrap and the "Category"/"Group" label sits above them.
+- **Card corners match the buttons.** When Astra's buttons are pills (20px
+  radius or more), cards, calendar days and the subscribe box get 24px
+  corners; smaller button radii keep the plugin defaults.
+
 ## [2.1.9] — 2026-12-06
 
 ### Changed

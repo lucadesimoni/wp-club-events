@@ -113,6 +113,7 @@ check( 'button background keeps the palette variable', 'var(--ast-global-color-1
 check( 'button text colour', '#ffffff' === ( $t['--ce-btn-color'] ?? '' ) );
 check( 'invalid colour option is dropped', ! isset( $t['--ce-btn-color-hover'] ) );
 check( 'four-corner button radius', '30px 30px 30px 30px' === ( $t['--ce-btn-radius'] ?? '' ) );
+check( 'pill buttons give rounded cards', '24px' === ( $t['--ce-radius'] ?? '' ) && '14px' === ( $t['--ce-radius-sm'] ?? '' ) );
 check( 'button font size with unit', '1.1rem' === ( $t['--ce-btn-font-size'] ?? '' ) );
 check( 'button text transform', 'uppercase' === ( $t['--ce-btn-text-transform'] ?? '' ) );
 check( 'button letter spacing', '1px' === ( $t['--ce-btn-letter-spacing'] ?? '' ) );
@@ -121,6 +122,7 @@ check( 'button padding', '12px' === ( $t['--ce-btn-padding-v'] ?? '' ) && '26px'
 $GLOBALS['astra_options'] = [ 'button-radius' => 8, 'headings-font-family' => 'inherit', 'text-transform-button' => 'capitalize' ];
 $t = CE_Astra_Compat::tokens();
 check( 'legacy single button radius', '8px' === ( $t['--ce-btn-radius'] ?? '' ) );
+check( 'small button radius keeps the default card radius', ! isset( $t['--ce-radius'] ) && ! isset( $t['--ce-radius-sm'] ) );
 check( '"inherit" heading font is left to the default', ! isset( $t['--ce-heading-font-family'] ) );
 check( 'legacy text-transform option', 'capitalize' === ( $t['--ce-btn-text-transform'] ?? '' ) );
 
