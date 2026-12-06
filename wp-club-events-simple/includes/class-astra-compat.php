@@ -314,6 +314,12 @@ class CE_Astra_Compat {
     border-color: var(--ce-btn-bg-hover);
     color: var(--ce-btn-color-hover) !important;
 }
+/* Subscribe fields match the buttons (pill buttons → pill fields). */
+.ce-subscribe-form input[type="text"], .ce-subscribe-form input[type="email"] {
+    border-radius: var(--ce-btn-radius);
+    padding-left: 18px;
+    padding-right: 18px;
+}
 /* Every button-like control follows Astra's button radius (pill, square, …). */
 .ce-filter-btn, .ce-view-btn, .ce-ics-link, .ce-cal-nav-btn,
 .ce-view-switcher, .ce-view-switch, .ce-view-switch-btn,

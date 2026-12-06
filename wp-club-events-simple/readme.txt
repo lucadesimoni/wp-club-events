@@ -4,7 +4,7 @@ Tags: events, calendar, google calendar, ics, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.10
+Stable tag: 2.1.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,12 @@ only the event's title and URL.
 * `[club_events_my_events]` — user event dashboard.
 
 == Changelog ==
+
+= 2.1.11 =
+* Subscribe form is shorter: the group and category choice is folded away.
+* Event pages show the form as its own section below the details, and a new
+  setting turns it off there.
+* Subscribe fields follow the button radius set in Astra.
 
 = 2.1.10 =
 * Archive: even spacing between toolbar, filters and events in all views.
@@ -347,6 +353,9 @@ only the event's title and URL.
   embeds, ICS export, and email subscriptions.
 
 == Upgrade Notice ==
+
+= 2.1.11 =
+Shorter subscribe form; it can be turned off on event pages.
 
 = 2.1.10 =
 Even spacing in the event archive; card corners match Astra's buttons.

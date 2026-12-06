@@ -3,6 +3,21 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.11] — 2026-12-06
+
+### Added
+- **Setting "Show the subscription form on every event page"** (on by
+  default). Off, the form only appears where the block or shortcode is
+  placed, e.g. on the events overview.
+
+### Changed
+- **Shorter subscribe form.** The group and category choice sits in a
+  folded "Only certain groups or categories (optional)" section.
+- **Own section on event pages.** The form moved out of the sidebar into a
+  section below the event details.
+- **Subscribe fields follow Astra's button radius**, like the theme's other
+  forms.
+
 ## [2.1.10] — 2026-12-06
 
 ### Changed
