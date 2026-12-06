@@ -3,6 +3,13 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.12] — 2026-12-06
+
+### Changed
+- **Small section headings use Astra's heading colour.** "Event details" and
+  the month names were muted grey; they now match the theme's headings.
+  Field labels such as Date, Location, Category and Group stay muted.
+
 ## [2.1.11] — 2026-12-06
 
 ### Added
