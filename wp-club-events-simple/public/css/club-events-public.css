@@ -506,8 +506,8 @@
 .ce-subscribe-choice {
   margin: 0 0 18px;
   border: 1px solid var(--ce-border);
-  border-radius: var(--ce-radius-sm);
-  padding: 0 16px;
+  border-radius: var(--ce-radius);
+  padding: 0 18px;
 }
 .ce-subscribe-choice > summary {
   display: flex;
