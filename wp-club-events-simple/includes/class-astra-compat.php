@@ -121,6 +121,25 @@ class CE_Astra_Compat {
     }
 
     /**
+     * Card corner radius derived from the button radius, so cards, calendar
+     * days and the subscribe box look like they belong with the buttons.
+     * Pill buttons (20px and more) get softly rounded cards; smaller button
+     * radii are left to the plugin's defaults.
+     *
+     * @param string $button_radius The button radius token, e.g. "999px 999px 999px 999px".
+     */
+    private static function card_radius( string $button_radius ): array {
+        $first = strtok( $button_radius, ' ' );
+        if ( false === $first || ! preg_match( '/^(\d+(?:\.\d+)?)px$/', $first, $m ) || (float) $m[1] < 20 ) {
+            return [];
+        }
+        return [
+            '--ce-radius'    => '24px',
+            '--ce-radius-sm' => '14px',
+        ];
+    }
+
+    /**
      * Tokens Astra sets per device: heading sizes, button font size and
      * button padding. Tablet and mobile values are only present when Astra
      * sets them, so they fall back to the larger device like Astra does.
@@ -180,6 +199,7 @@ class CE_Astra_Compat {
         $t['--ce-btn-color']       = CE_Style::sanitize_color( self::opt( 'button-color' ) );
         $t['--ce-btn-color-hover'] = CE_Style::sanitize_color( self::opt( 'button-h-color' ) );
         $t['--ce-btn-radius']      = self::button_radius();
+        $t += self::card_radius( $t['--ce-btn-radius'] );
         $t['--ce-btn-font-family'] = self::font_family( self::opt( 'font-family-button' ) );
         $t['--ce-btn-font-weight'] = self::font_weight( self::opt( 'font-weight-button' ) );
 
@@ -379,6 +399,8 @@ body.single-club_event .entry-header .entry-title { display: none; }
 .ce-block > .ce-timeline-wrap, .ce-block > .ce-cards-wrap, .ce-block > .ce-overview-wrap,
 .ce-block > .ce-yearly-wrap, .ce-block > .ce-submit-wrap, .ce-block > .ce-my-events,
 .ce-block > .ce-event-list, .elementor-widget-container > [class^="ce-"] { padding-top: 0; }
+/* Views inside the archive sit right under the toolbar: no second section gap. */
+.ce-archive-wrap :is(.ce-timeline-wrap, .ce-cards-wrap, .ce-overview-wrap) { padding-top: 0; }
 .ce-archive-wrap, .site-main > .ce-single-event { padding-bottom: var(--ce-section-spacing); }
 
 /* ── Header stacking (event pages only: keeps Astra's header above the
