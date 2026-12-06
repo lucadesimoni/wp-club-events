@@ -500,6 +500,8 @@
       show_heading: { type: 'boolean', default: true },
       title:        { type: 'string',  default: '' },
       description:  { type: 'string',  default: '' },
+      show_categories: { type: 'boolean', default: true },
+      show_groups:     { type: 'boolean', default: true },
     }),
     edit: function (props) {
       var attrs = props.attributes;
@@ -519,6 +521,10 @@
               value: attrs.description,
               onChange: function (v) { props.setAttributes({ description: v }); },
             })
+          ),
+          el(PanelBody, { title: __('Choices', 'wp-club-events-simple'), initialOpen: true },
+            toggle(props, 'show_groups', __('Let people choose groups', 'wp-club-events-simple')),
+            toggle(props, 'show_categories', __('Let people choose categories', 'wp-club-events-simple'))
           )
         ),
         preview('club-events/subscribe', attrs, placeholder('email-alt', __('Events Subscribe Form', 'wp-club-events-simple')))

@@ -193,6 +193,7 @@ class CE_Plugin {
             name varchar(200) DEFAULT '',
             token varchar(64) NOT NULL,
             categories varchar(500) DEFAULT '',
+            types varchar(500) DEFAULT '',
             confirmed tinyint(1) DEFAULT 0,
             created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
             PRIMARY KEY  (id),

@@ -852,6 +852,8 @@
   display: block;
 }
 .ce-card-item:hover .ce-card-img img { transform: scale(1.04); }
+/* The photo links to the event like the title does. */
+.ce-img-link { display: block; height: 100%; color: inherit; }
 
 /* No photo: a calm date tile in the event's colour instead of a stock icon.
    Same look as the tiles view, and the body date badge is not repeated. */
@@ -1868,7 +1870,7 @@ body.ce-archive-page .ast-container {
   border-color: transparent;
   background: var(--ce-bg);
 }
-.ce-timeline .ce-event-actions .ce-btn-outline { border-radius: 999px; padding: 0 14px !important; }
+.ce-timeline .ce-event-actions .ce-btn-outline { border-radius: var(--ce-btn-radius, 999px); padding: 0 14px !important; }
 .ce-timeline .ce-event-actions .ce-btn-outline:hover,
 .ce-action-btn:hover {
   border-color: transparent;

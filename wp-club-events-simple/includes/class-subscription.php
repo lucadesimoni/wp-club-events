@@ -20,7 +20,8 @@ class CE_Subscription {
 
         $email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
         $name  = sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) );
-        $cats  = sanitize_text_field( wp_unslash( $_POST['categories'] ?? '' ) );
+        $cats  = self::clean_slugs( wp_unslash( $_POST['categories'] ?? '' ), 'event_category' );
+        $types = self::clean_slugs( wp_unslash( $_POST['types'] ?? '' ), 'event_type' );
 
         if ( ! is_email( $email ) ) {
             wp_send_json_error( __( 'Please enter a valid email address.', 'wp-club-events-simple' ) );
@@ -42,21 +43,49 @@ class CE_Subscription {
         $token = bin2hex( random_bytes( 32 ) );
 
         if ( $existing ) {
-            $wpdb->update( $table, [ 'token' => $token, 'name' => $name, 'categories' => $cats ], [ 'email' => $email ], [ '%s', '%s', '%s' ], [ '%s' ] );
+            $wpdb->update( $table, [ 'token' => $token, 'name' => $name, 'categories' => $cats, 'types' => $types ], [ 'email' => $email ], [ '%s', '%s', '%s', '%s' ], [ '%s' ] );
         } else {
             $wpdb->insert( $table, [
                 'email'      => $email,
                 'name'       => $name,
                 'token'      => $token,
                 'categories' => $cats,
+                'types'      => $types,
                 'confirmed'  => 0,
                 'created_at' => current_time( 'mysql' ),
-            ], [ '%s', '%s', '%s', '%s', '%d', '%s' ] );
+            ], [ '%s', '%s', '%s', '%s', '%s', '%d', '%s' ] );
         }
 
         $this->send_confirmation_email( $email, $name, $token );
 
         wp_send_json_success( __( 'Please check your email to confirm your subscription.', 'wp-club-events-simple' ) );
+    }
+
+    /**
+     * Comma list of posted term slugs, reduced to terms that exist in $taxonomy.
+     */
+    private static function clean_slugs( $raw, $taxonomy ): string {
+        $slugs = array_unique( array_filter( array_map( 'sanitize_title', explode( ',', (string) $raw ) ) ) );
+        $slugs = array_filter( $slugs, function ( $slug ) use ( $taxonomy ) {
+            return (bool) term_exists( $slug, $taxonomy );
+        } );
+        return implode( ',', $slugs );
+    }
+
+    /**
+     * Whether a subscriber wants this event. Within categories or within
+     * groups any match counts; when both are chosen the event must match each.
+     */
+    public static function wants_event( $sub, array $event_cats, array $event_types ): bool {
+        $cats  = array_filter( array_map( 'trim', explode( ',', (string) $sub->categories ) ) );
+        $types = array_filter( array_map( 'trim', explode( ',', (string) ( $sub->types ?? '' ) ) ) );
+        if ( $cats && ! array_intersect( $cats, $event_cats ) ) {
+            return false;
+        }
+        if ( $types && ! array_intersect( $types, $event_types ) ) {
+            return false;
+        }
+        return true;
     }
 
     private function send_confirmation_email( $email, $name, $token ) {
@@ -177,7 +206,8 @@ class CE_Subscription {
             return;
         }
 
-        $event_cats = wp_list_pluck( $event['categories'], 'slug' );
+        $event_cats  = wp_list_pluck( $event['categories'], 'slug' );
+        $event_types = wp_list_pluck( $event['types'], 'slug' );
         $ics_file   = self::ics_attachment( $post_id );
 
         $details = [
@@ -209,9 +239,8 @@ class CE_Subscription {
         $subject = sprintf( __( 'New event: %s', 'wp-club-events-simple' ), $event['title'] );
 
         foreach ( $subscribers as $sub ) {
-            // Subscribers who chose categories only hear about those.
-            $wanted = array_filter( array_map( 'trim', explode( ',', (string) $sub->categories ) ) );
-            if ( $wanted && ! array_intersect( $wanted, $event_cats ) ) {
+            // Subscribers who chose categories or groups only hear about those.
+            if ( ! self::wants_event( $sub, $event_cats, $event_types ) ) {
                 continue;
             }
 

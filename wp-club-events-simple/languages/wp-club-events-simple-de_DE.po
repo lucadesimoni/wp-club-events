@@ -1444,3 +1444,18 @@ msgstr "teilen"
 
 msgid "tiles"
 msgstr "kacheln"
+
+msgid "Only certain groups (optional)"
+msgstr "Nur bestimmte Gruppen (optional)"
+
+msgid "Choices"
+msgstr "Auswahl"
+
+msgid "Let people choose groups"
+msgstr "Gruppen zur Auswahl anbieten"
+
+msgid "Let people choose categories"
+msgstr "Kategorien zur Auswahl anbieten"
+
+msgid "Breadcrumb"
+msgstr "Brotkrumen-Navigation"

@@ -71,6 +71,11 @@ if ( $is_astra ) {
         <div class="ce-event-hero-content">
             <div class="ce-event-hero-inner">
 
+                <?php /* ── Breadcrumbs: above the title, where people look for them ── */ ?>
+                <?php if ( function_exists( 'astra_breadcrumb' ) ) : ?>
+                <nav class="ce-breadcrumb-wrap" aria-label="<?php esc_attr_e( 'Breadcrumb', 'wp-club-events-simple' ); ?>"><?php astra_breadcrumb(); ?></nav>
+                <?php endif; ?>
+
                 <?php if ( ( ! is_wp_error( $cats ) && $cats ) || ( ! is_wp_error( $groups ) && $groups ) ) : ?>
                 <div class="ce-event-cats">
                     <?php foreach ( ( is_wp_error( $groups ) ? [] : $groups ) as $ce_group ) : ?>
@@ -113,11 +118,6 @@ if ( $is_astra ) {
             </div>
         </div>
     </div>
-
-    <?php /* ── Breadcrumbs ── */ ?>
-    <?php if ( function_exists( 'astra_breadcrumb' ) ) : ?>
-    <div class="ce-breadcrumb-wrap"><?php astra_breadcrumb(); ?></div>
-    <?php endif; ?>
 
     <?php /* ── Two-column body ── */ ?>
     <div class="ce-event-body-wrap<?php echo $has_text ? '' : ' ce-event-body-wrap--solo'; ?>">

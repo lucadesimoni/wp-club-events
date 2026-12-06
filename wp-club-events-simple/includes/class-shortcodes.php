@@ -73,9 +73,11 @@ class CE_Shortcodes {
         register_block_type( 'club-events/subscribe', $this->block_args( [
             'render_callback' => [ $this, 'subscribe_form' ],
             'attributes'      => [
-                'show_heading' => [ 'type' => 'boolean', 'default' => true ],
-                'title'        => [ 'type' => 'string', 'default' => '' ],
-                'description'  => [ 'type' => 'string', 'default' => '' ],
+                'show_heading'    => [ 'type' => 'boolean', 'default' => true ],
+                'title'           => [ 'type' => 'string', 'default' => '' ],
+                'description'     => [ 'type' => 'string', 'default' => '' ],
+                'show_categories' => [ 'type' => 'boolean', 'default' => true ],
+                'show_groups'     => [ 'type' => 'boolean', 'default' => true ],
             ],
         ] ) );
 
@@ -590,9 +592,12 @@ class CE_Shortcodes {
 
                         <?php if ( ! empty( $atts['show_image'] ) && $event['thumbnail'] ) : ?>
                         <div class="ce-card-img">
-                            <img src="<?php echo esc_url( $event['thumbnail'] ); ?>"
-                                 alt="<?php echo esc_attr( $event['title'] ); ?>"
-                                 loading="lazy">
+                            <?php /* The title link is the accessible one; the photo is a mouse/touch shortcut to it. */ ?>
+                            <a href="<?php echo esc_url( $event['url'] ); ?>" class="ce-img-link" tabindex="-1" aria-hidden="true">
+                                <img src="<?php echo esc_url( $event['thumbnail'] ); ?>"
+                                     alt=""
+                                     loading="lazy">
+                            </a>
                             <?php if ( ! empty( $event['categories'] ) ) : ?>
                             <div class="ce-card-cats">
                                 <?php foreach ( $event['categories'] as $cat ) : ?>
@@ -889,7 +894,9 @@ class CE_Shortcodes {
 
             <?php if ( ! empty( $o['show_image'] ) && $event['thumbnail'] ) : ?>
             <div class="ce-tile-card-img">
-                <img src="<?php echo esc_url( $event['thumbnail'] ); ?>" alt="<?php echo esc_attr( $event['title'] ); ?>" loading="lazy">
+                <a href="<?php echo esc_url( $event['url'] ); ?>" class="ce-img-link" tabindex="-1" aria-hidden="true">
+                    <img src="<?php echo esc_url( $event['thumbnail'] ); ?>" alt="" loading="lazy">
+                </a>
             </div>
             <?php endif; ?>
 
@@ -1366,8 +1373,9 @@ class CE_Shortcodes {
      *
      * Attributes: show_heading (default true) hides the form's own title and
      * text when the page already has a heading; title / description replace
-     * the default texts. Fields and the button use the theme's form and
-     * button styles.
+     * the default texts. show_categories / show_groups (default true) offer
+     * the event categories and the groups (event types) to choose from.
+     * Fields and the button use the theme's form and button styles.
      */
     public function subscribe_form( $atts = [] ) {
         if ( get_option( 'ce_subscription_enabled', '1' ) !== '1' ) {
@@ -1375,9 +1383,11 @@ class CE_Shortcodes {
         }
 
         $atts = shortcode_atts( [
-            'show_heading' => true,
-            'title'        => '',
-            'description'  => '',
+            'show_heading'    => true,
+            'title'           => '',
+            'description'     => '',
+            'show_categories' => true,
+            'show_groups'     => true,
         ], (array) $atts, 'club_events_subscribe' );
         $show_heading = filter_var( $atts['show_heading'], FILTER_VALIDATE_BOOLEAN );
         $title        = '' !== trim( (string) $atts['title'] ) ? $atts['title'] : __( 'Stay Updated', 'wp-club-events-simple' );
@@ -1390,7 +1400,21 @@ class CE_Shortcodes {
             return '<div class="ce-subscribe-success" role="status"><p>' . esc_html__( 'You have been unsubscribed.', 'wp-club-events-simple' ) . '</p></div>';
         }
 
-        $categories = get_terms( [ 'taxonomy' => 'event_category', 'hide_empty' => false ] );
+        $filters = [];
+        if ( filter_var( $atts['show_groups'], FILTER_VALIDATE_BOOLEAN ) ) {
+            $filters['types'] = [ 'event_type', __( 'Only certain groups (optional)', 'wp-club-events-simple' ) ];
+        }
+        if ( filter_var( $atts['show_categories'], FILTER_VALIDATE_BOOLEAN ) ) {
+            $filters['categories'] = [ 'event_category', __( 'Only certain categories (optional)', 'wp-club-events-simple' ) ];
+        }
+        foreach ( $filters as $field => $filter ) {
+            $terms = get_terms( [ 'taxonomy' => $filter[0], 'hide_empty' => false ] );
+            if ( is_wp_error( $terms ) || count( $terms ) < 2 ) {
+                unset( $filters[ $field ] );
+            } else {
+                $filters[ $field ][] = $terms;
+            }
+        }
 
         ob_start();
         ?>
@@ -1414,19 +1438,21 @@ class CE_Shortcodes {
                     </div>
                 </div>
 
-                <?php if ( ! is_wp_error( $categories ) && count( $categories ) > 1 ) : ?>
-                <fieldset class="ce-form-row ce-cat-fieldset">
-                    <legend><?php esc_html_e( 'Only certain categories (optional)', 'wp-club-events-simple' ); ?></legend>
-                    <p class="ce-form-hint" id="ce-sub-cat-hint"><?php esc_html_e( 'Without a selection you receive all events.', 'wp-club-events-simple' ); ?></p>
-                    <div class="ce-cat-checkboxes" aria-describedby="ce-sub-cat-hint">
-                        <?php foreach ( $categories as $cat ) : ?>
+                <?php foreach ( $filters as $field => $filter ) : ?>
+                <fieldset class="ce-form-row ce-cat-fieldset ce-filter-<?php echo esc_attr( $field ); ?>">
+                    <legend><?php echo esc_html( $filter[1] ); ?></legend>
+                    <div class="ce-cat-checkboxes">
+                        <?php foreach ( $filter[2] as $term ) : ?>
                         <label class="ce-checkbox-label">
-                            <input type="checkbox" name="categories[]" value="<?php echo esc_attr( $cat->slug ); ?>">
-                            <span><?php echo esc_html( $cat->name ); ?></span>
+                            <input type="checkbox" name="<?php echo esc_attr( $field ); ?>[]" value="<?php echo esc_attr( $term->slug ); ?>">
+                            <span><?php echo esc_html( $term->name ); ?></span>
                         </label>
                         <?php endforeach; ?>
                     </div>
                 </fieldset>
+                <?php endforeach; ?>
+                <?php if ( $filters ) : ?>
+                <p class="ce-form-hint"><?php esc_html_e( 'Without a selection you receive all events.', 'wp-club-events-simple' ); ?></p>
                 <?php endif; ?>
 
                 <div class="ce-form-row ce-form-actions">
