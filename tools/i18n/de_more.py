@@ -345,6 +345,8 @@ MORE = {
     "Let people choose groups": "Gruppen zur Auswahl anbieten",
     "Let people choose categories": "Kategorien zur Auswahl anbieten",
     "Breadcrumb": "Brotkrumen-Navigation",
+    "Sort the Astra live search by type": "Astra-Live-Suche nach Typ ordnen",
+    "The search dropdown shows pages first, then events, then posts, at most 5 of each. Events show their date and group, posts their date. Upcoming events come before past ones.": "Die Suche zeigt zuerst Seiten, dann Anlässe, dann Beiträge, je höchstens 5. Anlässe zeigen Datum und Gruppe, Beiträge ihr Datum. Kommende Anlässe stehen vor vergangenen.",
     "Show the group and category choice as a plain list": "Auswahl von Gruppen und Kategorien als schlichte Liste anzeigen",
     "Plain checkboxes without a frame around each choice, in even columns. Off: each choice is a rounded chip.": "Einfache Checkboxen ohne Rahmen um jede Option, in gleichmäßigen Spalten. Aus: Jede Option ist eine abgerundete Pille.",
 }

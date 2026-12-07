@@ -256,6 +256,7 @@ class CE_Plugin {
             'ce_subscription_enabled'   => '1',
             'ce_subscribe_on_event'     => '1',
             'ce_subscribe_plain_choices'=> '0',
+            'ce_live_search_grouped'    => '1',
             'ce_subscription_from_name' => get_bloginfo( 'name' ),
             'ce_subscription_from_email'=> get_option( 'admin_email' ),
             'ce_future_months'          => '6',
