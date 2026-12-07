@@ -1352,6 +1352,8 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ce-primary) 14%, transparent);
 }
 .ce-hub-tools { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+/* The same search box above a timeline, card grid or calendar. */
+.ce-filter-search { max-width: 420px; margin-bottom: 16px; }
 
 .ce-view-switch {
   display: inline-flex;

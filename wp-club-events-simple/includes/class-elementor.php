@@ -97,6 +97,10 @@ trait CE_Elementor_Controls {
             ] );
         }
 
+        if ( ! empty( $opts['show_search'] ) ) {
+            $this->add_switcher( 'show_search', __( 'Show Search Box', 'wp-club-events-simple' ) );
+        }
+
         if ( ! empty( $opts['show_image'] ) ) {
             $this->add_control( 'show_image', [
                 'label'        => __( 'Show Image', 'wp-club-events-simple' ),
@@ -305,6 +309,7 @@ class CE_Elementor_Timeline extends \Elementor\Widget_Base {
             'limit'       => 20,
             'show_past'   => true,
             'show_filter' => true,
+            'show_search' => true,
             'layout'      => true,
         ] );
 
@@ -313,7 +318,7 @@ class CE_Elementor_Timeline extends \Elementor\Widget_Base {
 
     protected function render() {
         echo $this->build_shortcode( 'club_events_timeline', [ // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shortcode output, escaped by its renderer.
-            'category', 'event_type', 'filter_by', 'limit', 'show_past', 'show_filter', 'layout',
+            'category', 'event_type', 'filter_by', 'limit', 'show_past', 'show_filter', 'show_search', 'layout',
         ] );
     }
 }
@@ -451,6 +456,7 @@ class CE_Elementor_Overview extends \Elementor\Widget_Base {
         $this->add_content_controls( [
             'filter_by'   => true,
             'show_filter' => true,
+            'show_search' => true,
         ] );
 
         $this->add_style_controls();
@@ -458,7 +464,7 @@ class CE_Elementor_Overview extends \Elementor\Widget_Base {
 
     protected function render() {
         echo $this->build_shortcode( 'club_events_overview', [ // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shortcode output, escaped by its renderer.
-            'category', 'event_type', 'filter_by', 'show_filter',
+            'category', 'event_type', 'filter_by', 'show_filter', 'show_search',
         ] );
     }
 }
@@ -482,6 +488,7 @@ class CE_Elementor_Cards extends \Elementor\Widget_Base {
             'columns'     => true,
             'show_past'   => true,
             'show_filter' => true,
+            'show_search' => true,
             'show_image'  => true,
         ] );
 
@@ -491,7 +498,7 @@ class CE_Elementor_Cards extends \Elementor\Widget_Base {
     protected function render() {
         echo $this->build_shortcode( 'club_events_cards', [ // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shortcode output, escaped by its renderer.
             'category', 'event_type', 'filter_by', 'limit', 'columns',
-            'show_past', 'show_filter', 'show_image',
+            'show_past', 'show_filter', 'show_search', 'show_image',
         ] );
     }
 }

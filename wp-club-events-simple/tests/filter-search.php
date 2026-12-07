@@ -1,0 +1,89 @@
+<?php
+/**
+ * Search box of the filterable views — no WordPress required.
+ *
+ * Covers the show_search option of the timeline, cards and calendar: the box
+ * is rendered only when asked for, works with or without the filter chips,
+ * and every event carries the lower-case text the box matches against.
+ *
+ * Run: php wp-club-events-simple/tests/filter-search.php
+ */
+
+define( 'ABSPATH', __DIR__ . '/' );
+
+$root   = dirname( __DIR__ );
+$passed = 0;
+$failed = 0;
+
+function check( string $label, bool $ok, string $detail = '' ): void {
+    global $passed, $failed;
+    if ( $ok ) {
+        $passed++;
+        echo "  PASS  $label\n";
+    } else {
+        $failed++;
+        echo "  FAIL  $label" . ( $detail ? " — $detail" : '' ) . "\n";
+    }
+}
+
+function esc_attr( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES ); }
+function esc_html( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES ); }
+function esc_html__( $s, $d = null ) { return $s; }
+function esc_attr__( $s, $d = null ) { return $s; }
+function __( $s, $d = null ) { return $s; }
+function add_action( ...$a ) {}
+function add_filter( ...$a ) {}
+function add_shortcode( ...$a ) {}
+function get_taxonomy( $t ) { return (object) [ 'labels' => (object) [ 'singular_name' => 'event_type' === $t ? 'Gruppe' : 'Kategorie' ] ]; }
+
+require $root . '/includes/class-shortcodes.php';
+
+$rc   = new ReflectionClass( 'CE_Shortcodes' );
+$call = function ( string $method, ...$args ) use ( $rc ) {
+    $m = $rc->getMethod( $method );
+    $m->setAccessible( true );
+    return $m->invoke( null, ...$args );
+};
+
+$events = [
+    [ 'title' => 'Turnshow', 'location' => 'Turnhalle Oberei',
+      'types' => [ [ 'slug' => 'aktive', 'name' => 'Aktivriege' ] ],
+      'categories' => [ [ 'slug' => 'wettkampf', 'name' => 'Wettkampf' ] ] ],
+    [ 'title' => 'Männerriege Höck', 'location' => '',
+      'types' => [ [ 'slug' => 'maenner', 'name' => 'Männerriege' ] ],
+      'categories' => [ [ 'slug' => 'verein', 'name' => 'Vereinsanlass' ] ] ],
+];
+
+echo "\n=== Search box ===\n";
+$bars = $call( 'filter_bars', [ 'show_filter' => true, 'filter_by' => 'category' ], $events );
+check( 'off by default', false === strpos( $bars, 'ce-filter-search' ) );
+check( 'chips still render', false !== strpos( $bars, 'ce-filter-btn' ) );
+
+$bars = $call( 'filter_bars', [ 'show_filter' => true, 'show_search' => 'true', 'filter_by' => 'category' ], $events );
+check( 'show_search="true" adds the box', false !== strpos( $bars, 'class="ce-hub-search ce-filter-search"' ) );
+check( 'box reuses the hub input', false !== strpos( $bars, 'class="ce-hub-search-input"' ) );
+check( 'box comes before the chips', strpos( $bars, 'ce-filter-search' ) < strpos( $bars, 'ce-filter-btn' ) );
+
+$bars = $call( 'filter_bars', [ 'show_filter' => 'false', 'show_search' => '1', 'filter_by' => 'category' ], $events );
+check( 'box without chips', false !== strpos( $bars, 'ce-filter-search' ) && false === strpos( $bars, 'ce-filter-btn' ) );
+check( 'empty message kept for the box alone', false !== strpos( $bars, 'ce-filter-empty' ) );
+
+foreach ( [ '0', 'false', 'no', '' ] as $off ) {
+    $bars = $call( 'filter_bars', [ 'show_filter' => false, 'show_search' => $off ], $events );
+    check( "show_search=\"$off\" with no chips renders nothing", '' === $bars );
+}
+
+$bars = $call( 'filter_bars', [ 'show_filter' => true, 'show_search' => true, 'filter_by' => 'category' ], [ $events[0] ] );
+check( 'box shown even when one category leaves no chips', false !== strpos( $bars, 'ce-filter-search' ) );
+
+echo "\n=== Searchable text ===\n";
+$data = $call( 'filter_data', $events[1] );
+check( 'events carry data-search', 1 === preg_match( '/data-search="([^"]*)"/', $data, $m ) );
+check( 'text is lower case, umlauts included', false !== strpos( $m[1] ?? '', 'männerriege höck' ), $m[1] ?? '' );
+check( 'groups and categories are searchable', false !== strpos( $m[1] ?? '', 'vereinsanlass' ) );
+$data = $call( 'filter_data', $events[0] );
+check( 'location is searchable', false !== strpos( $data, 'turnhalle oberei' ) );
+check( 'chip attributes unchanged', false !== strpos( $data, 'data-category="wettkampf"' ) && false !== strpos( $data, 'data-type="aktive"' ) );
+
+echo "\n=== Summary ===\n  $passed / " . ( $passed + $failed ) . " passed\n";
+exit( $failed ? 1 : 0 );

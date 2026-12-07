@@ -122,7 +122,16 @@
     return active;
   }
 
-  function matchesFilters(el, active) {
+  // Search box of a filterable view (timeline, cards, calendar).
+  document.addEventListener('input', function (e) {
+    var input = e.target.closest('.ce-filter-search .ce-hub-search-input');
+    if (!input) return;
+    var wrap = input.closest('[data-ce-component]');
+    if (wrap) applyFilters(wrap);
+  });
+
+  function matchesFilters(el, active, q) {
+    if (q && (el.dataset.search || '').indexOf(q) === -1) return false;
     return Object.keys(active).every(function (key) {
       return (el.dataset[key] || '').split(' ').indexOf(active[key]) !== -1;
     });
@@ -130,13 +139,15 @@
 
   function applyFilters(wrap) {
     var active = activeFilters(wrap);
+    var search = wrap.querySelector('.ce-filter-search .ce-hub-search-input');
+    var q = search ? search.value.trim().toLowerCase() : '';
     var type = wrap.dataset.ceComponent;
     var selector = type === 'timeline' ? '.ce-timeline-item'
       : type === 'overview' ? '.ce-cal-event, .ce-list-item'
       : '.ce-card-item';
     var any = false;
     wrap.querySelectorAll(selector).forEach(function (el) {
-      el.hidden = !matchesFilters(el, active);
+      el.hidden = !matchesFilters(el, active, q);
       if (!el.hidden) any = true;
     });
     wrap.querySelectorAll('.ce-month-group').forEach(function (group) {
