@@ -1423,7 +1423,7 @@ class CE_Shortcodes {
         ob_start();
         ?>
         <div class="ce-subscribe-wrap">
-            <form class="ce-subscribe-form" id="ce-subscribe-form">
+            <form class="ce-subscribe-form<?php echo get_option( 'ce_subscribe_plain_choices', '0' ) === '1' ? ' ce-subscribe-form--plain' : ''; ?>" id="ce-subscribe-form">
                 <?php wp_nonce_field( 'ce_subscribe_nonce', 'ce_subscribe_nonce_field' ); ?>
                 <?php if ( $show_heading ) : ?>
                 <h3 class="ce-subscribe-title"><?php echo esc_html( $title ); ?></h3>

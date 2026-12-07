@@ -1477,3 +1477,9 @@ msgstr "Kategorien zur Auswahl anbieten"
 
 msgid "Breadcrumb"
 msgstr "Brotkrumen-Navigation"
+
+msgid "Show the group and category choice as a plain list"
+msgstr "Auswahl von Gruppen und Kategorien als schlichte Liste anzeigen"
+
+msgid "Plain checkboxes without a frame around each choice, in even columns. Off: each choice is a rounded chip."
+msgstr "Einfache Checkboxen ohne Rahmen um jede Option, in gleichmäßigen Spalten. Aus: Jede Option ist eine abgerundete Pille."

@@ -3,6 +3,16 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.15] — 2026-12-07
+
+### Added
+- **Setting "Show the group and category choice as a plain list".** Off by
+  default. On, the subscribe form shows plain checkboxes without a frame
+  around each choice, in even columns that follow the width of the form
+  (one per line on phones and in narrow sidebars). A ticked choice only
+  shows the tick, no coloured chip. Applies to every subscribe form,
+  including the one on event pages.
+
 ## [2.1.14] — 2026-12-07
 
 ### Added

@@ -31,6 +31,7 @@ $options = [
     'ce_self_service_role',
     'ce_subscription_enabled',
     'ce_subscribe_on_event',
+    'ce_subscribe_plain_choices',
     'ce_subscription_from_email',
     'ce_subscription_from_name',
     'ce_sync_interval',
