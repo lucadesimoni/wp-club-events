@@ -43,6 +43,19 @@
                     <?php esc_html_e( 'Redirects the /events archive to the selected Events Page above, so there is only one events index. (Requires an Events Page to be selected.)', 'wp-club-events-simple' ); ?>
                 </p>
             </div>
+
+            <?php if ( class_exists( 'CE_Astra_Compat' ) && CE_Astra_Compat::is_active() ) : ?>
+            <div class="ce-form-row">
+                <label class="ce-checkbox-label">
+                    <input type="checkbox" name="ce_live_search_grouped" value="1"
+                           <?php checked( get_option( 'ce_live_search_grouped', '1' ), '1' ); ?>>
+                    <?php esc_html_e( 'Sort the Astra live search by type', 'wp-club-events-simple' ); ?>
+                </label>
+                <p class="description">
+                    <?php esc_html_e( 'The search dropdown shows pages first, then events, then posts, at most 5 of each. Events show their date and group, posts their date. Upcoming events come before past ones.', 'wp-club-events-simple' ); ?>
+                </p>
+            </div>
+            <?php endif; ?>
         </div>
 
         <div class="ce-card">

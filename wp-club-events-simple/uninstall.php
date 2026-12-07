@@ -24,6 +24,7 @@ $options = [
     'ce_future_months',
     'ce_google_api_key',
     'ce_hide_archive',
+    'ce_live_search_grouped',
     'ce_ics_feed_enabled',
     'ce_past_months',
     'ce_self_service_auto_publish_role',

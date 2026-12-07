@@ -77,6 +77,7 @@ class CE_Admin {
             'ce_self_service_auto_publish_role',
             'ce_events_page',
             'ce_hide_archive',
+            'ce_live_search_grouped',
             'ce_delete_data_on_uninstall',
         ];
         foreach ( $options as $opt ) {
@@ -101,6 +102,7 @@ class CE_Admin {
             'ce_self_service_auto_publish_role' => sanitize_text_field( wp_unslash( $_POST['ce_self_service_auto_publish_role'] ?? 'editor' ) ),
             'ce_events_page'             => (string) max( 0, absint( wp_unslash( $_POST['ce_events_page'] ?? 0 ) ) ),
             'ce_hide_archive'            => isset( $_POST['ce_hide_archive'] ) ? '1' : '0',
+            'ce_live_search_grouped'     => isset( $_POST['ce_live_search_grouped'] ) ? '1' : '0',
             'ce_delete_data_on_uninstall' => isset( $_POST['ce_delete_data_on_uninstall'] ) ? '1' : '0',
         ];
 

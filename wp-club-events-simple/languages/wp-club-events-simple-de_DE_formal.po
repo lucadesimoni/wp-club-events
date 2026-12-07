@@ -1478,6 +1478,12 @@ msgstr "Kategorien zur Auswahl anbieten"
 msgid "Breadcrumb"
 msgstr "Brotkrumen-Navigation"
 
+msgid "Sort the Astra live search by type"
+msgstr "Astra-Live-Suche nach Typ ordnen"
+
+msgid "The search dropdown shows pages first, then events, then posts, at most 5 of each. Events show their date and group, posts their date. Upcoming events come before past ones."
+msgstr "Die Suche zeigt zuerst Seiten, dann Anlässe, dann Beiträge, je höchstens 5. Anlässe zeigen Datum und Gruppe, Beiträge ihr Datum. Kommende Anlässe stehen vor vergangenen."
+
 msgid "Show the group and category choice as a plain list"
 msgstr "Auswahl von Gruppen und Kategorien als schlichte Liste anzeigen"
 

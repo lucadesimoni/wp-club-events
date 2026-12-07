@@ -3,6 +3,19 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.16] — 2026-12-07
+
+### Changed
+- **Astra live search sorted by type, with context.** The search dropdown in
+  the Astra header lists pages first, then events, then posts, at most 5 of
+  each (filters `ce_live_search_type_order`, `ce_live_search_per_type`).
+  Astra's overall number of results still applies and is shared so every
+  type with matches keeps some rows. Upcoming events come first, soonest on
+  top, then past ones. Event rows show their date and group, post rows
+  their date, so a yearly "Christmas party" no longer appears five times
+  without telling which is which. Uses Astra's `astra_live_search_query_args`
+  filter; a new setting turns it off.
+
 ## [2.1.15] — 2026-12-07
 
 ### Added

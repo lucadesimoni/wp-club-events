@@ -47,6 +47,11 @@ class CE_Astra_Compat {
         add_filter( 'astra_metabox_page_types', CE_Safe::filter( 'astra_metabox_page_types', [ $this, 'register_for_metabox' ] ) );
 
         add_action( 'astra_single_post_before_content', CE_Safe::action( 'astra_single_post_before_content', [ $this, 'maybe_suppress_entry_header' ] ) );
+
+        // Astra live search (header search dropdown).
+        add_filter( 'astra_live_search_query_args', CE_Safe::filter( 'astra_live_search_query_args', [ $this, 'live_search_query_args' ] ), 20, 2 );
+        add_filter( 'rest_prepare_club_event', CE_Safe::filter( 'rest_prepare_club_event', [ $this, 'live_search_result_context' ] ), 10, 3 );
+        add_filter( 'rest_prepare_post', CE_Safe::filter( 'rest_prepare_post', [ $this, 'live_search_result_context' ] ), 10, 3 );
     }
 
     // ─── CSS Variable Bridge ──────────────────────────────────────────────
@@ -434,6 +439,197 @@ body.single-club_event.ast-header-below-grid-enabled #content { position: relati
 CSS;
 
         return str_replace( '%OVERRIDES%', $overrides, $css ) . self::responsive_css();
+    }
+
+    // ─── Live Search ──────────────────────────────────────────────────────
+
+    /** Whether grouped live search results are switched on (Settings). */
+    private static function live_search_grouped(): bool {
+        return '1' === get_option( 'ce_live_search_grouped', '1' );
+    }
+
+    /** Whether a REST request comes from Astra's live search dropdown. */
+    private static function is_live_search_request( $request ): bool {
+        return $request instanceof WP_REST_Request
+            && false !== strpos( (string) $request->get_param( 'post_type' ), 'ast_queried' );
+    }
+
+    /**
+     * Group Astra's live search results by type.
+     *
+     * Astra shows one heading per post type, in the order the types first
+     * appear in the results. Ranked together, one type with many matches
+     * (e.g. a yearly event) filled the whole dropdown. Each type now gets
+     * its own search, capped per type, and the results come back in a fixed
+     * order: pages, then events, then posts. Astra's overall number of
+     * results still applies; it is shared fairly so every type with matches
+     * keeps at least some rows. Events list upcoming dates first (soonest
+     * on top), then past ones (most recent first).
+     *
+     * @param array           $args    Query args built by Astra.
+     * @param WP_REST_Request $request Live search request.
+     */
+    public function live_search_query_args( array $args, $request ): array {
+        $search = isset( $args['s'] ) ? trim( (string) $args['s'] ) : '';
+        $types  = array_values( array_filter( (array) ( $args['post_type'] ?? [] ), 'is_string' ) );
+        if ( '' === $search || ! $types || ! self::live_search_grouped() ) {
+            return $args;
+        }
+
+        /**
+         * Order of the result groups in Astra's live search. Types not listed
+         * follow in Astra's own order.
+         *
+         * @param string[] $order Post type slugs.
+         */
+        $order = (array) apply_filters( 'ce_live_search_type_order', [ 'page', 'club_event', 'post' ] );
+        usort(
+            $types,
+            static function ( $a, $b ) use ( $order, $types ) {
+                $ia = array_search( $a, $order, true );
+                $ib = array_search( $b, $order, true );
+                $ia = false === $ia ? count( $order ) + array_search( $a, $types, true ) : $ia;
+                $ib = false === $ib ? count( $order ) + array_search( $b, $types, true ) : $ib;
+                return $ia <=> $ib;
+            }
+        );
+
+        /**
+         * Most results per type in Astra's live search.
+         *
+         * @param int $per_type Default 5.
+         */
+        $per_type = max( 1, (int) apply_filters( 'ce_live_search_per_type', 5 ) );
+        $total    = max( 1, (int) ( $args['posts_per_page'] ?? 10 ) );
+
+        $groups = [];
+        foreach ( $types as $type ) {
+            $groups[ $type ] = 'club_event' === $type
+                ? self::live_search_event_ids( $args, $search, $per_type )
+                : self::live_search_ids( $args, [ 'post_type' => $type, 's' => $search ], $per_type );
+        }
+
+        // Share the overall limit: trim the largest group (the later one on a
+        // tie) one row at a time until the total fits.
+        while ( array_sum( array_map( 'count', $groups ) ) > $total ) {
+            $largest = null;
+            foreach ( $groups as $type => $ids ) {
+                if ( null === $largest || count( $ids ) >= count( $groups[ $largest ] ) ) {
+                    $largest = $type;
+                }
+            }
+            array_pop( $groups[ $largest ] );
+        }
+
+        $ids = array_merge( ...array_values( $groups ) );
+        if ( ! $ids ) {
+            return $args;
+        }
+
+        // The ids carry the order; search ranking already happened per type.
+        unset( $args['s'], $args['order'] );
+        $args['post_type']      = $types;
+        $args['post__in']       = $ids;
+        $args['orderby']        = 'post__in';
+        $args['posts_per_page'] = count( $ids );
+        $args['paged']          = 1;
+        return $args;
+    }
+
+    /** Ids for one live search group, keeping the request's other query vars. */
+    private static function live_search_ids( array $base, array $vars, int $limit ): array {
+        if ( $limit < 1 ) {
+            return [];
+        }
+        unset( $base['post__in'], $base['orderby'], $base['order'], $base['offset'] );
+        $query = new WP_Query(
+            array_merge(
+                $base,
+                [
+                    'posts_per_page'      => $limit,
+                    'paged'               => 1,
+                    'fields'              => 'ids',
+                    'post_status'         => 'publish',
+                    'no_found_rows'       => true,
+                    'ignore_sticky_posts' => true,
+                ],
+                $vars
+            )
+        );
+        return array_map( 'intval', $query->posts );
+    }
+
+    /** Matching events: upcoming first (soonest on top), then past ones. */
+    private static function live_search_event_ids( array $base, string $search, int $limit ): array {
+        $today    = CE_CPT::today() . ' 00:00:00';
+        $upcoming = self::live_search_ids(
+            $base,
+            [
+                'post_type'  => 'club_event',
+                's'          => $search,
+                'meta_key'   => '_ce_start_date',
+                'orderby'    => 'meta_value',
+                'order'      => 'ASC',
+                'meta_query' => [ [ 'key' => '_ce_start_date', 'value' => $today, 'compare' => '>=', 'type' => 'CHAR' ] ],
+            ],
+            $limit
+        );
+        $past = self::live_search_ids(
+            $base,
+            [
+                'post_type'    => 'club_event',
+                's'            => $search,
+                'meta_key'     => '_ce_start_date',
+                'orderby'      => 'meta_value',
+                'order'        => 'DESC',
+                'meta_query'   => [ [ 'key' => '_ce_start_date', 'value' => $today, 'compare' => '<', 'type' => 'CHAR' ] ],
+                'post__not_in' => $upcoming ?: [ 0 ],
+            ],
+            $limit - count( $upcoming )
+        );
+        return array_merge( $upcoming, $past );
+    }
+
+    /**
+     * Give live search rows enough context to tell them apart: events show
+     * their date and group ("Christmas party · 18 December 2026 · Seniors"),
+     * posts their publication date. Only for Astra's live search; every
+     * other REST response keeps the plain title.
+     *
+     * @param WP_REST_Response $response Prepared post.
+     * @param WP_Post          $post     Post.
+     * @param WP_REST_Request  $request  Request.
+     */
+    public function live_search_result_context( $response, $post, $request ) {
+        if ( ! self::live_search_grouped() || ! self::is_live_search_request( $request )
+            || ! $response instanceof WP_REST_Response || ! $post instanceof WP_Post ) {
+            return $response;
+        }
+        $data = $response->get_data();
+        if ( ! isset( $data['title']['rendered'] ) ) {
+            return $response;
+        }
+
+        $parts = [];
+        if ( 'club_event' === $post->post_type ) {
+            $start = (string) get_post_meta( $post->ID, '_ce_start_date', true );
+            if ( '' !== $start && false !== strtotime( $start ) ) {
+                $parts[] = date_i18n( get_option( 'date_format' ), strtotime( $start ) );
+            }
+            $groups = get_the_terms( $post, 'event_type' );
+            if ( is_array( $groups ) && $groups ) {
+                $parts[] = $groups[0]->name;
+            }
+        } elseif ( 'post' === $post->post_type ) {
+            $parts[] = get_the_date( '', $post );
+        }
+
+        $parts = array_filter( $parts );
+        if ( $parts ) {
+            $data['title']['rendered'] .= ' · ' . esc_html( implode( ' · ', $parts ) );
+            $response->set_data( $data );
+        }
+        return $response;
     }
 
     // ─── Body Classes ─────────────────────────────────────────────────────
