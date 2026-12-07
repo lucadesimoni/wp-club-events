@@ -122,6 +122,7 @@ class CE_Shortcodes {
                 'show_share'    => [ 'type' => 'boolean', 'default' => false ],
                 'show_ics'      => [ 'type' => 'boolean', 'default' => false ],
                 'cta'           => [ 'type' => 'string',  'default' => '' ],
+                'mobile_carousel' => [ 'type' => 'boolean', 'default' => false ],
             ],
         ] ) );
 
@@ -809,6 +810,7 @@ class CE_Shortcodes {
             'show_share'    => false,
             'show_ics'      => false,
             'cta'           => '',
+            'mobile_carousel' => false,
         ], $atts, 'club_events_tiles' );
 
         // An empty label (the block/widget default) means the translated default.
@@ -839,7 +841,8 @@ class CE_Shortcodes {
 
         ob_start();
         ?>
-        <div class="ce-tiles-wrap" data-ce-component="tiles" style="--ce-tile-cols:<?php echo esc_attr( $cols ); ?>">
+        <?php $carousel = filter_var( $atts['mobile_carousel'], FILTER_VALIDATE_BOOLEAN ); ?>
+        <div class="ce-tiles-wrap<?php echo $carousel ? ' ce-tiles-wrap--carousel' : ''; ?>" data-ce-component="tiles" style="--ce-tile-cols:<?php echo esc_attr( $cols ); ?>">
             <?php if ( empty( $events ) ) : ?>
             <p class="ce-empty"><?php esc_html_e( 'No upcoming events.', 'wp-club-events-simple' ); ?></p>
             <?php else : ?>

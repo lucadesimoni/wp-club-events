@@ -4,7 +4,7 @@ Tags: events, calendar, google calendar, ics, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.13
+Stable tag: 2.1.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,9 @@ only the event's title and URL.
 * `[club_events_my_events]` — user event dashboard.
 
 == Changelog ==
+
+= 2.1.14 =
+* New option for the Event Tiles block, shortcode and Elementor widget: swipe carousel on phones.
 
 = 2.1.13 =
 * Event tiles without a photo show a short accent bar instead of a bent top line.
@@ -359,6 +362,9 @@ only the event's title and URL.
   embeds, ICS export, and email subscriptions.
 
 == Upgrade Notice ==
+
+= 2.1.14 =
+Event tiles can become a swipe carousel on phones.
 
 = 2.1.13 =
 Cleaner event tiles without a photo.

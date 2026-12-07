@@ -500,6 +500,12 @@ msgstr "Beim Löschen des Plugins alle Daten entfernen"
 msgid "Off by default: events, subscribers and settings stay when the plugin is deleted, for example to reinstall it. Turn this on only to remove everything for good."
 msgstr "Standardmäßig aus: Anlässe, Abonnenten und Einstellungen bleiben erhalten, wenn das Plugin gelöscht wird, zum Beispiel für eine Neuinstallation. Nur einschalten, um alles endgültig zu entfernen."
 
+msgid "Swipe carousel on phones"
+msgstr "Auf dem Handy als Karussell zum Wischen"
+
+msgid "Swipe Carousel on Phones"
+msgstr "Auf dem Handy als Karussell zum Wischen"
+
 msgid "Groups"
 msgstr "Gruppen"
 

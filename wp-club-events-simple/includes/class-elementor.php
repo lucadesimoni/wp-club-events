@@ -412,6 +412,7 @@ class CE_Elementor_Tiles extends \Elementor\Widget_Base {
         $this->add_switcher( 'show_types',    __( 'Show Event Type Badges', 'wp-club-events-simple' ) );
         $this->add_switcher( 'show_share',    __( 'Show Share Button', 'wp-club-events-simple' ) );
         $this->add_switcher( 'show_ics',      __( 'Show "Add to Calendar" Button', 'wp-club-events-simple' ) );
+        $this->add_switcher( 'mobile_carousel', __( 'Swipe Carousel on Phones', 'wp-club-events-simple' ) );
 
         $this->add_control( 'cta', [
             'label'   => __( 'Call to Action Label', 'wp-club-events-simple' ),
@@ -429,7 +430,7 @@ class CE_Elementor_Tiles extends \Elementor\Widget_Base {
         echo $this->build_shortcode( 'club_events_tiles', [ // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shortcode output, escaped by its renderer.
             'category', 'event_type', 'limit', 'columns', 'show_image',
             'show_excerpt', 'show_location', 'show_time', 'show_types',
-            'show_share', 'show_ics', 'cta',
+            'show_share', 'show_ics', 'cta', 'mobile_carousel',
         ] );
     }
 }

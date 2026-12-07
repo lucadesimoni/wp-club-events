@@ -8,6 +8,8 @@ instead of «…».
 """
 
 MORE = {
+    "Swipe carousel on phones": "Auf dem Handy als Karussell zum Wischen",
+    "Swipe Carousel on Phones": "Auf dem Handy als Karussell zum Wischen",
     "Groups": "Gruppen",
     "Only certain groups or categories (optional)": "Nur bestimmte Gruppen oder Kategorien (optional)",
     "Show the subscription form on every event page": "Abo-Formular auf jeder Anlass-Seite anzeigen",

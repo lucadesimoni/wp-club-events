@@ -450,6 +450,7 @@
       show_share:    { type: 'boolean', default: false },
       show_ics:      { type: 'boolean', default: false },
       cta:           { type: 'string',  default: '' },
+      mobile_carousel: { type: 'boolean', default: false },
     }),
     edit: function (props) {
       var attrs = props.attributes;
@@ -476,6 +477,7 @@
             toggle(props, 'show_types',    __('Show event type badges', 'wp-club-events-simple')),
             toggle(props, 'show_share',    __('Show share button', 'wp-club-events-simple')),
             toggle(props, 'show_ics',      __('Show "Add to calendar" button', 'wp-club-events-simple')),
+            toggle(props, 'mobile_carousel', __('Swipe carousel on phones', 'wp-club-events-simple')),
             el(TextControl, {
               label: __('Call to action label', 'wp-club-events-simple'),
               help:  __('Leave empty for the default "Read more" (translated).', 'wp-club-events-simple'),

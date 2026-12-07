@@ -1539,6 +1539,35 @@ a.ce-btn, .ce-hub-subscribe, .ce-ics-link, .ce-view-btn, .ce-tile-card-cta,
   .ce-timeline--center .ce-timeline-item:nth-child(odd) .ce-event-meta { justify-content: flex-start; }
 }
 
+/* Optional swipe carousel on phones (block option "Swipe carousel on phones").
+   The row bleeds to the screen edges while the first card lines up with the
+   content column, whatever padding the theme uses: the space between content
+   column and screen edge is calc(50vw - 50cqw). */
+@media (max-width: 600px) {
+  .ce-tiles-wrap--carousel { container-type: inline-size; }
+  .ce-tiles-wrap--carousel .ce-tiles {
+    --ce-bleed: max(0px, calc(50vw - 50cqw));
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    width: 100vw;
+    max-width: none;
+    box-sizing: border-box;
+    margin-inline: calc(-1 * var(--ce-bleed));
+    padding: 4px var(--ce-bleed) 14px;
+    scroll-padding-inline: var(--ce-bleed);
+    scrollbar-width: none;
+  }
+  .ce-tiles-wrap--carousel .ce-tiles::-webkit-scrollbar { display: none; }
+  .ce-tiles-wrap--carousel .ce-tile-card {
+    flex: 0 0 82%;
+    max-width: 82%;
+    scroll-snap-align: start;
+  }
+}
+
 @media (max-width: 480px) {
   .ce-calendar-grid { grid-template-columns: repeat(7, 1fr); }
   .ce-cal-header, .ce-cal-day-num { font-size: 10px; }

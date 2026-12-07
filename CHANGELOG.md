@@ -3,6 +3,17 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.14] — 2026-12-07
+
+### Added
+- **Swipe carousel on phones for event tiles.** New option "Swipe carousel on
+  phones" on the Event Tiles block, `mobile_carousel="true"` on
+  `[club_events_tiles]` and a switch on the Elementor widget. Below 600 px the
+  tiles sit in one row that snaps card by card; the next card peeks in from
+  the edge. Pure CSS (scroll snap), no script. Tablet and desktop keep the
+  grid. The row reaches the screen edges while the first card lines up with
+  the page content, whatever padding the theme uses.
+
 ## [2.1.13] — 2026-12-06
 
 ### Fixed
