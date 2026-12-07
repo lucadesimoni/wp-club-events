@@ -31,6 +31,7 @@ class CE_Shortcodes {
                 'limit'       => [ 'type' => 'number',  'default' => 20 ],
                 'show_past'   => [ 'type' => 'boolean', 'default' => false ],
                 'show_filter' => [ 'type' => 'boolean', 'default' => true ],
+                'show_search' => [ 'type' => 'boolean', 'default' => false ],
                 'layout'      => [ 'type' => 'string',  'default' => 'default' ],
                 'heading_level' => [ 'type' => 'number', 'default' => 3 ],
             ],
@@ -43,6 +44,7 @@ class CE_Shortcodes {
                 'event_type'  => [ 'type' => 'string',  'default' => '' ],
                 'filter_by'   => [ 'type' => 'string',  'default' => 'category' ],
                 'show_filter' => [ 'type' => 'boolean', 'default' => true ],
+                'show_search' => [ 'type' => 'boolean', 'default' => false ],
             ],
         ] ) );
 
@@ -56,6 +58,7 @@ class CE_Shortcodes {
                 'columns'     => [ 'type' => 'number',  'default' => 3 ],
                 'show_past'   => [ 'type' => 'boolean', 'default' => false ],
                 'show_filter' => [ 'type' => 'boolean', 'default' => true ],
+                'show_search' => [ 'type' => 'boolean', 'default' => false ],
                 'show_image'  => [ 'type' => 'boolean', 'default' => true ],
             ],
         ] ) );
@@ -228,6 +231,7 @@ class CE_Shortcodes {
             'limit'       => 20,
             'show_past'   => false,
             'show_filter' => true,
+            'show_search' => false,
             'layout'      => 'default',
             'heading_level' => 3,
         ], $atts, 'club_events_timeline' );
@@ -359,6 +363,7 @@ class CE_Shortcodes {
             'event_type'  => '',
             'filter_by'   => 'category',
             'show_filter' => true,
+            'show_search' => false,
         ], $atts, 'club_events_overview' );
 
         $year  = isset( $_GET['ce_year'] )  ? (int) $_GET['ce_year']  : (int) current_time( 'Y' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view parameter, nothing is changed.
@@ -545,6 +550,7 @@ class CE_Shortcodes {
             'columns'     => 3,
             'show_past'   => false,
             'show_filter' => true,
+            'show_search' => false,
             'show_image'  => true,
         ], $atts, 'club_events_cards' );
 
@@ -1098,11 +1104,8 @@ class CE_Shortcodes {
         <div class="ce-hub" data-ce-component="hub" data-default-view="<?php echo esc_attr( $default_view ); ?>">
 
             <div class="ce-hub-toolbar">
-                <?php if ( ! empty( $atts['show_search'] ) ) : ?>
-                <div class="ce-hub-search">
-                    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                    <input type="search" class="ce-hub-search-input" placeholder="<?php esc_attr_e( 'Search events…', 'wp-club-events-simple' ); ?>" aria-label="<?php esc_attr_e( 'Search events', 'wp-club-events-simple' ); ?>">
-                </div>
+                <?php if ( self::truthy( $atts['show_search'] ) ) : ?>
+                <?php echo self::search_box( '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup built by an escaping helper. ?>
                 <?php endif; ?>
 
                 <div class="ce-hub-tools">
@@ -1237,8 +1240,14 @@ class CE_Shortcodes {
      * @param array $events Formatted events (CE_CPT::format_event()).
      */
     private static function filter_bars( array $atts, array $events ): string {
-        if ( empty( $atts['show_filter'] ) || in_array( strtolower( (string) $atts['show_filter'] ), [ 'false', '0', 'no' ], true ) ) {
+        $show_filter = self::truthy( $atts['show_filter'] ?? false );
+        $show_search = self::truthy( $atts['show_search'] ?? false );
+        if ( ! $show_filter && ! $show_search ) {
             return '';
+        }
+        $search_html = $show_search ? self::search_box( 'ce-filter-search' ) : '';
+        if ( ! $show_filter ) {
+            return $search_html . '<p class="ce-empty ce-filter-empty" hidden>' . esc_html__( 'No events match this selection.', 'wp-club-events-simple' ) . '</p>';
         }
         $rows = 'event_type' === ( $atts['filter_by'] ?? '' ) ? [ 'type' ] : [ 'category' ];
         if ( 'category' === $rows[0] && empty( $atts['event_type'] ) ) {
@@ -1261,12 +1270,12 @@ class CE_Shortcodes {
             natcasesort( $terms );
             $bars[ $key ] = [ $taxonomy, $terms ];
         }
-        if ( ! $bars ) {
+        if ( ! $bars && ! $search_html ) {
             return '';
         }
 
         $labelled = count( $bars ) > 1;
-        $html     = $labelled ? '<div class="ce-filters">' : '';
+        $html     = $search_html . ( $labelled ? '<div class="ce-filters">' : '' );
         foreach ( $bars as $key => list( $taxonomy, $terms ) ) {
             $tax   = get_taxonomy( $taxonomy );
             $label = $tax ? $tax->labels->singular_name : '';
@@ -1290,7 +1299,35 @@ class CE_Shortcodes {
      */
     private static function filter_data( array $event ): string {
         return ' data-category="' . esc_attr( implode( ' ', array_column( $event['categories'] ?? [], 'slug' ) ) ) . '"'
-            . ' data-type="' . esc_attr( implode( ' ', array_column( $event['types'] ?? [], 'slug' ) ) ) . '"';
+            . ' data-type="' . esc_attr( implode( ' ', array_column( $event['types'] ?? [], 'slug' ) ) ) . '"'
+            . ' data-search="' . esc_attr( self::search_text( $event ) ) . '"';
+    }
+
+    /**
+     * Lower-case text the search box matches: title, location, groups and
+     * categories.
+     */
+    private static function search_text( array $event ): string {
+        $text = ( $event['title'] ?? '' ) . ' ' . ( $event['location'] ?? '' ) . ' '
+            . implode( ' ', array_column( $event['types'] ?? [], 'name' ) ) . ' '
+            . implode( ' ', array_column( $event['categories'] ?? [], 'name' ) );
+        return function_exists( 'mb_strtolower' ) ? mb_strtolower( $text ) : strtolower( $text );
+    }
+
+    /** The search box shared by the hub and the filterable views. */
+    private static function search_box( string $class ): string {
+        return '<div class="ce-hub-search ' . esc_attr( $class ) . '">'
+            . '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+            . '<input type="search" class="ce-hub-search-input" placeholder="' . esc_attr__( 'Search events…', 'wp-club-events-simple' ) . '" aria-label="' . esc_attr__( 'Search events', 'wp-club-events-simple' ) . '">'
+            . '</div>';
+    }
+
+    /** Shortcode booleans arrive as strings; "false", "0", "no" and "" are off. */
+    private static function truthy( $value ): bool {
+        if ( is_bool( $value ) ) {
+            return $value;
+        }
+        return ! in_array( strtolower( trim( (string) $value ) ), [ '', 'false', '0', 'no', 'off' ], true );
     }
 
     public static function heading_tag( $level ) {

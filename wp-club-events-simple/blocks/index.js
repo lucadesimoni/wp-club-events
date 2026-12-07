@@ -177,6 +177,7 @@
       limit:       { type: 'number',  default: 20 },
       show_past:   { type: 'boolean', default: false },
       show_filter: { type: 'boolean', default: true },
+      show_search: { type: 'boolean', default: false },
       layout:      { type: 'string',  default: 'default' },
       heading_level: { type: 'number', default: 3 },
     }),
@@ -214,7 +215,8 @@
               ],
               onChange: function (v) { props.setAttributes({ heading_level: parseInt(v, 10) }); },
             }),
-            toggle(props, 'show_filter', __('Show filter bar', 'wp-club-events-simple'))
+            toggle(props, 'show_filter', __('Show filter bar', 'wp-club-events-simple')),
+            toggle(props, 'show_search', __('Show search box', 'wp-club-events-simple'))
           )
         ),
         preview('club-events/timeline', attrs, placeholder('list-view', __('Events Timeline — preview in frontend.', 'wp-club-events-simple')))
@@ -234,6 +236,7 @@
       event_type:  { type: 'string',  default: '' },
       filter_by:   { type: 'string',  default: 'category' },
       show_filter: { type: 'boolean', default: true },
+      show_search: { type: 'boolean', default: false },
     }),
     edit: function (props) {
       var attrs = props.attributes;
@@ -247,7 +250,8 @@
               label: __('Show filter bar', 'wp-club-events-simple'),
               checked: attrs.show_filter,
               onChange: function (v) { props.setAttributes({ show_filter: v }); },
-            })
+            }),
+            toggle(props, 'show_search', __('Show search box', 'wp-club-events-simple'))
           )
         ),
         preview('club-events/overview', attrs, placeholder('calendar-alt', __('Events Calendar — preview in frontend.', 'wp-club-events-simple')))
@@ -270,6 +274,7 @@
       columns:     { type: 'number',  default: 3 },
       show_past:   { type: 'boolean', default: false },
       show_filter: { type: 'boolean', default: true },
+      show_search: { type: 'boolean', default: false },
       show_image:  { type: 'boolean', default: true },
     }),
     edit: function (props) {
@@ -284,7 +289,8 @@
           el(PanelBody, { title: __('Display', 'wp-club-events-simple'), initialOpen: false },
             el(RangeControl, { label: __('Columns', 'wp-club-events-simple'), value: attrs.columns, min: 1, max: 4, onChange: function(v){ props.setAttributes({columns:v}); } }),
             el(ToggleControl, { label: __('Show image', 'wp-club-events-simple'), checked: attrs.show_image, onChange: function(v){ props.setAttributes({show_image:v}); } }),
-            el(ToggleControl, { label: __('Show filter bar', 'wp-club-events-simple'), checked: attrs.show_filter, onChange: function(v){ props.setAttributes({show_filter:v}); } })
+            el(ToggleControl, { label: __('Show filter bar', 'wp-club-events-simple'), checked: attrs.show_filter, onChange: function(v){ props.setAttributes({show_filter:v}); } }),
+            toggle(props, 'show_search', __('Show search box', 'wp-club-events-simple'))
           )
         ),
         preview('club-events/cards', attrs, placeholder('grid-view', __('Events Cards', 'wp-club-events-simple')))

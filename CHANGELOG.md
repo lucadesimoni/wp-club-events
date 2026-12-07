@@ -3,6 +3,16 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.17] — 2026-12-07
+
+### Added
+- **Search box for the timeline, cards and calendar.** New option
+  `show_search` (off by default) for the Events Timeline, Events Cards and
+  Events Calendar block, shortcode and Elementor widget. It shows the same
+  search box as the events hub above the events; it combines with the
+  filter chips and searches title, location, group and category. Example:
+  `[club_events_timeline show_search="true"]`.
+
 ## [2.1.16] — 2026-12-07
 
 ### Changed

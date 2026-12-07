@@ -4,7 +4,7 @@ Tags: events, calendar, google calendar, ics, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.16
+Stable tag: 2.1.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,9 @@ only the event's title and URL.
 * `[club_events_my_events]` — user event dashboard.
 
 == Changelog ==
+
+= 2.1.17 =
+* New option for the Events Timeline, Cards and Calendar (block, shortcode, Elementor widget): a search box above the events, the same as on the events hub.
 
 = 2.1.16 =
 * Astra live search: pages first, then events, then posts, at most 5 of each. Events show their date and group, posts their date; upcoming events come first.
@@ -368,6 +371,9 @@ only the event's title and URL.
   embeds, ICS export, and email subscriptions.
 
 == Upgrade Notice ==
+
+= 2.1.17 =
+Optional search box for the timeline, cards and calendar.
 
 = 2.1.16 =
 Clearer Astra live search: sorted by type, with dates.
