@@ -596,6 +596,27 @@
   outline: 2px solid var(--ce-primary);
   outline-offset: 2px;
 }
+/* Setting "plain list": checkboxes without chip frames, in even columns
+   that follow the width of the form (one column in narrow spots). */
+.ce-subscribe-form--plain .ce-cat-checkboxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 0 16px;
+}
+.ce-subscribe-form--plain .ce-checkbox-label,
+.ce-subscribe-form--plain .ce-checkbox-label:hover,
+.ce-subscribe-form--plain .ce-checkbox-label:has(input:checked) {
+  min-height: 44px;
+  padding: 0 4px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ce-text);
+}
+.ce-subscribe-form--plain .ce-checkbox-label:has(input:focus-visible) {
+  outline-offset: 0;
+  border-radius: 8px;
+}
+.ce-subscribe-form--plain .ce-checkbox-label input { box-shadow: none; }
 .ce-form-actions { margin-bottom: 0 !important; }
 .ce-form-actions .ce-form-hint { margin: 10px 0 0; text-align: center; }
 .ce-subscribe-form .required, .ce-submit-form .required { color: #ef4444; }

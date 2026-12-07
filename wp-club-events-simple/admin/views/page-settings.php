@@ -94,6 +94,15 @@
                 <p class="description"><?php esc_html_e( 'Off: the form only appears where you place the block or [club_events_subscribe], e.g. on the events overview.', 'wp-club-events-simple' ); ?></p>
             </div>
 
+            <div class="ce-form-row">
+                <label class="ce-checkbox-label">
+                    <input type="checkbox" name="ce_subscribe_plain_choices" value="1"
+                           <?php checked( get_option( 'ce_subscribe_plain_choices', '0' ), '1' ); ?>>
+                    <?php esc_html_e( 'Show the group and category choice as a plain list', 'wp-club-events-simple' ); ?>
+                </label>
+                <p class="description"><?php esc_html_e( 'Plain checkboxes without a frame around each choice, in even columns. Off: each choice is a rounded chip.', 'wp-club-events-simple' ); ?></p>
+            </div>
+
             <div class="ce-form-row ce-form-half">
                 <div>
                     <label for="ce_subscription_from_name"><?php esc_html_e( 'From Name', 'wp-club-events-simple' ); ?></label>

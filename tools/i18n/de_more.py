@@ -345,4 +345,6 @@ MORE = {
     "Let people choose groups": "Gruppen zur Auswahl anbieten",
     "Let people choose categories": "Kategorien zur Auswahl anbieten",
     "Breadcrumb": "Brotkrumen-Navigation",
+    "Show the group and category choice as a plain list": "Auswahl von Gruppen und Kategorien als schlichte Liste anzeigen",
+    "Plain checkboxes without a frame around each choice, in even columns. Off: each choice is a rounded chip.": "Einfache Checkboxen ohne Rahmen um jede Option, in gleichmäßigen Spalten. Aus: Jede Option ist eine abgerundete Pille.",
 }
