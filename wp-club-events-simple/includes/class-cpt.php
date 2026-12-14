@@ -620,8 +620,21 @@ class CE_CPT {
      * every event type always renders with a colour.
      */
     public static function type_color( $term_id ) {
-        $color = get_term_meta( (int) $term_id, '_ce_color', true );
+        $color = sanitize_hex_color( (string) get_term_meta( (int) $term_id, '_ce_color', true ) );
         return $color ? $color : 'var(--ce-primary)';
+    }
+
+    /**
+     * Short plain-text summary for listings, feeds and e-mails. Empty for
+     * password-protected events, whose text is only for those who know the
+     * password.
+     */
+    public static function public_excerpt( $post ): string {
+        if ( ! $post || '' !== (string) $post->post_password ) {
+            return '';
+        }
+        $text = $post->post_excerpt ? $post->post_excerpt : wp_trim_words( strip_shortcodes( $post->post_content ), 20 );
+        return trim( wp_strip_all_tags( $text ) );
     }
 
     public static function format_event( $post_id ) {
@@ -629,7 +642,7 @@ class CE_CPT {
         $start    = get_post_meta( $post_id, '_ce_start_date', true );
         $end      = get_post_meta( $post_id, '_ce_end_date', true );
         $all_day  = get_post_meta( $post_id, '_ce_all_day', true );
-        $color    = get_post_meta( $post_id, '_ce_color', true );
+        $color    = sanitize_hex_color( (string) get_post_meta( $post_id, '_ce_color', true ) );
         $location = get_post_meta( $post_id, '_ce_location', true );
         $loc_url  = get_post_meta( $post_id, '_ce_location_url', true );
         $ext_url  = get_post_meta( $post_id, '_ce_external_url', true );
@@ -647,7 +660,7 @@ class CE_CPT {
         return [
             'id'          => $post_id,
             'title'       => $post->post_title,
-            'excerpt'     => wp_strip_all_tags( $post->post_excerpt ?: wp_trim_words( $post->post_content, 20 ) ),
+            'excerpt'     => self::public_excerpt( $post ),
             'url'         => get_permalink( $post_id ),
             'ics'         => class_exists( 'CE_ICS_Export' ) ? CE_ICS_Export::get_single_url( $post_id ) : '',
             'thumbnail'   => get_the_post_thumbnail_url( $post_id, 'medium' ),

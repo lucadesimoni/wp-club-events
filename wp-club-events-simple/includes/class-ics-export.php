@@ -137,7 +137,10 @@ class CE_ICS_Export {
     }
 
     private function ics_escape( $str ) {
-        $str = strip_tags( html_entity_decode( $str, ENT_QUOTES, 'UTF-8' ) );
+        $str = strip_tags( html_entity_decode( (string) $str, ENT_QUOTES, 'UTF-8' ) );
+        // Every kind of line break becomes an escaped \n, so a value can never
+        // start a new property of its own.
+        $str = str_replace( [ "\r\n", "\r" ], "\n", $str );
         $str = str_replace( [ '\\', ';', ',' ], [ '\\\\', '\;', '\,' ], $str );
         $str = str_replace( "\n", '\n', $str );
         return $str;

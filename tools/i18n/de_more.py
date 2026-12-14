@@ -8,6 +8,8 @@ instead of «…».
 """
 
 MORE = {
+    "Too many attempts. Please try again later.": "Zu viele Versuche. Bitte versuche es später noch einmal.",
+    "The end must be after the start.": "Das Ende muss nach dem Beginn liegen.",
     "Swipe carousel on phones": "Auf dem Handy als Karussell zum Wischen",
     "Swipe Carousel on Phones": "Auf dem Handy als Karussell zum Wischen",
     "Groups": "Gruppen",

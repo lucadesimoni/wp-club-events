@@ -85,6 +85,14 @@ class CE_Admin {
         }
     }
 
+    /** Roles the self-service settings accept. */
+    const ROLES = [ 'subscriber', 'contributor', 'author', 'editor', 'administrator' ];
+
+    /** $value when it is one of $allowed, else $default. */
+    private static function pick( string $value, array $allowed, string $default ): string {
+        return in_array( $value, $allowed, true ) ? $value : $default;
+    }
+
     public function handle_save_settings() {
         if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'ce_save_settings' ) ) {
             wp_die( esc_html__( 'Security check failed.', 'wp-club-events-simple' ) );
@@ -98,8 +106,8 @@ class CE_Admin {
             'ce_subscription_from_name'  => sanitize_text_field( wp_unslash( $_POST['ce_subscription_from_name'] ?? '' ) ),
             'ce_subscription_from_email' => sanitize_email( wp_unslash( $_POST['ce_subscription_from_email'] ?? '' ) ),
             'ce_self_service_enabled'    => isset( $_POST['ce_self_service_enabled'] ) ? '1' : '0',
-            'ce_self_service_role'       => sanitize_text_field( wp_unslash( $_POST['ce_self_service_role'] ?? 'subscriber' ) ),
-            'ce_self_service_auto_publish_role' => sanitize_text_field( wp_unslash( $_POST['ce_self_service_auto_publish_role'] ?? 'editor' ) ),
+            'ce_self_service_role'       => self::pick( sanitize_key( wp_unslash( $_POST['ce_self_service_role'] ?? '' ) ), self::ROLES, 'subscriber' ),
+            'ce_self_service_auto_publish_role' => self::pick( sanitize_key( wp_unslash( $_POST['ce_self_service_auto_publish_role'] ?? '' ) ), self::ROLES, 'editor' ),
             'ce_events_page'             => (string) max( 0, absint( wp_unslash( $_POST['ce_events_page'] ?? 0 ) ) ),
             'ce_hide_archive'            => isset( $_POST['ce_hide_archive'] ) ? '1' : '0',
             'ce_live_search_grouped'     => isset( $_POST['ce_live_search_grouped'] ) ? '1' : '0',
@@ -121,7 +129,7 @@ class CE_Admin {
 
         $settings = [
             'ce_google_api_key' => sanitize_text_field( wp_unslash( $_POST['ce_google_api_key'] ?? '' ) ),
-            'ce_sync_interval'  => sanitize_text_field( wp_unslash( $_POST['ce_sync_interval'] ?? 'hourly' ) ),
+            'ce_sync_interval'  => self::pick( sanitize_key( wp_unslash( $_POST['ce_sync_interval'] ?? '' ) ), array_keys( wp_get_schedules() ), 'hourly' ),
             'ce_future_months'  => (string) max( 1, min( 24, absint( wp_unslash( $_POST['ce_future_months'] ?? 6 ) ) ) ),
             'ce_past_months'    => (string) max( 0, min( 12, absint( wp_unslash( $_POST['ce_past_months'] ?? 1 ) ) ) ),
         ];
