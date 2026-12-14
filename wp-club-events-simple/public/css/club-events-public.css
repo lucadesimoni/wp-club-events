@@ -1997,3 +1997,6 @@ body.ce-archive-page .ast-container {
   .ce-timeline .ce-event-meta .ce-type-badge { padding: 2px 8px; font-size: 12px; }
   .ce-timeline .ce-event-actions .ce-btn-outline.ce-btn-icon { flex: 0 0 36px; width: 36px; padding: 0 !important; border-radius: 50%; }
 }
+
+/* Spam trap of the subscribe form: invisible to people, also to screen readers. */
+.ce-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }

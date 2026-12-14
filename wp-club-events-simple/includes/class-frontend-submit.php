@@ -240,8 +240,29 @@ class CE_Frontend_Submit {
         $location    = sanitize_text_field( wp_unslash( $_POST['location'] ?? '' ) );
         $description = sanitize_textarea_field( wp_unslash( $_POST['description'] ?? '' ) );
         $color       = sanitize_hex_color( wp_unslash( $_POST['color'] ?? '' ) ) ?: '#3b82f6';
-        $category    = sanitize_text_field( wp_unslash( $_POST['category'] ?? '' ) );
-        $event_type  = sanitize_text_field( wp_unslash( $_POST['event_type'] ?? '' ) );
+        $category    = sanitize_title( wp_unslash( $_POST['category'] ?? '' ) );
+        $event_type  = sanitize_title( wp_unslash( $_POST['event_type'] ?? '' ) );
+
+        // Members pick from the existing terms; they cannot create new ones.
+        if ( $category && ! term_exists( $category, 'event_category' ) ) {
+            $category = '';
+        }
+        if ( $event_type && ! term_exists( $event_type, 'event_type' ) ) {
+            $event_type = '';
+        }
+
+        $title    = mb_substr( $title, 0, 200 );
+        $location = mb_substr( $location, 0, 300 );
+        $description = mb_substr( $description, 0, 2000 );
+
+        $start_ts = strtotime( $start );
+        $end_ts   = $end ? strtotime( $end ) : null;
+        if ( false === $start_ts ) {
+            wp_send_json_error( __( 'Please enter a start date.', 'wp-club-events-simple' ) );
+        }
+        if ( false === $end_ts || ( $end_ts && $end_ts < $start_ts ) ) {
+            wp_send_json_error( __( 'The end must be after the start.', 'wp-club-events-simple' ) );
+        }
 
         if ( $all_day ) {
             $start_date = gmdate( 'Y-m-d', strtotime( $start ) ) . ' 00:00:00';
@@ -305,7 +326,8 @@ class CE_Frontend_Submit {
             wp_send_json_error( __( 'Event not found.', 'wp-club-events-simple' ) );
         }
 
-        if ( (int) $post->post_author !== get_current_user_id() && ! current_user_can( 'manage_options' ) ) {
+        $own = (int) $post->post_author === get_current_user_id();
+        if ( ! $own && ! current_user_can( 'delete_post', $post_id ) ) {
             wp_send_json_error( __( 'You can only delete your own events.', 'wp-club-events-simple' ) );
         }
 

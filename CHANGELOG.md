@@ -3,6 +3,34 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.18] — 2026-12-14
+
+### Security
+- **Subscribe form.** A hidden spam trap; at most 10 requests per visitor
+  and hour (filter `ce_subscribe_max_per_hour`; the IP address is only kept
+  hashed for an hour); at most one confirmation e-mail per address every 10
+  minutes, so the form cannot flood someone's inbox. The answer no longer
+  reveals whether an address is already subscribed. Unconfirmed sign-ups are
+  removed after 7 days. Name and address lengths are limited.
+- **Member submissions.** Only existing categories and groups can be chosen
+  (members could create new terms before); unreadable dates and an end
+  before the start are refused. Deleting someone else's event uses the
+  `delete_post` capability.
+- **Password-protected events** show no text in listings, the REST API, the
+  calendar feed and e-mails; the abilities API returns their full text and
+  edit link only to editors. Listing drafts or private events through the
+  abilities API only returns events the user may read.
+- **Calendar files.** Every kind of line break in a text value is escaped, so
+  a title or location cannot add properties to an .ics file.
+- **Colours** read from the database are checked before they reach a style
+  attribute.
+
+### Changed
+- Settings only accept known roles and sync intervals.
+- Views, the REST API and the abilities load at most 200 events; the
+  calendar year from the address is kept within 100 years of today.
+- Excerpts no longer show shortcode text.
+
 ## [2.1.17] — 2026-12-07
 
 ### Added

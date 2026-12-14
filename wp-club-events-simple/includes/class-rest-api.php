@@ -44,7 +44,7 @@ class CE_REST_API {
 
     public function get_events( WP_REST_Request $request ) {
         $args = [
-            'posts_per_page' => $request->get_param( 'limit' ),
+            'posts_per_page' => max( 1, min( 200, (int) $request->get_param( 'limit' ) ) ),
         ];
 
         $from = $request->get_param( 'from' );

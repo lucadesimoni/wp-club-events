@@ -11,6 +11,15 @@ class CE_Subscription {
         add_action( 'publish_club_event', CE_Safe::action( 'publish_club_event', [ $this, 'notify_subscribers' ] ), 20, 2 );
     }
 
+    /** Seconds before the same address gets another confirmation e-mail. */
+    const RESEND_WAIT = 600;
+
+    /** Subscribe requests allowed per visitor (IP address) and hour. */
+    const MAX_PER_HOUR = 10;
+
+    /** Days an unconfirmed sign-up is kept before it is removed. */
+    const UNCONFIRMED_DAYS = 7;
+
     public function handle_subscribe() {
         check_ajax_referer( 'ce_subscribe_nonce', 'nonce' );
 
@@ -18,17 +27,33 @@ class CE_Subscription {
             wp_send_json_error( __( 'Subscriptions are disabled.', 'wp-club-events-simple' ) );
         }
 
+        // The same answer for every accepted request, so the form does not
+        // tell anyone whether an address is already on the list.
+        $done = __( 'Please check your email to confirm your subscription.', 'wp-club-events-simple' );
+
+        // Honeypot: a field people never see. Bots that fill it get the
+        // normal answer and nothing happens.
+        if ( '' !== trim( (string) wp_unslash( $_POST['ce_website'] ?? '' ) ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only checked for emptiness.
+            wp_send_json_success( $done );
+        }
+
+        if ( ! self::within_rate_limit() ) {
+            wp_send_json_error( __( 'Too many attempts. Please try again later.', 'wp-club-events-simple' ) );
+        }
+
         $email = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
-        $name  = sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) );
+        $name  = mb_substr( sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) ), 0, 100 );
         $cats  = self::clean_slugs( sanitize_text_field( wp_unslash( $_POST['categories'] ?? '' ) ), 'event_category' );
         $types = self::clean_slugs( sanitize_text_field( wp_unslash( $_POST['types'] ?? '' ) ), 'event_type' );
 
-        if ( ! is_email( $email ) ) {
+        if ( ! is_email( $email ) || strlen( $email ) > 190 ) {
             wp_send_json_error( __( 'Please enter a valid email address.', 'wp-club-events-simple' ) );
         }
 
         global $wpdb;
         $table = $wpdb->prefix . 'ce_subscribers';
+
+        self::purge_unconfirmed();
 
         $existing = $wpdb->get_row( $wpdb->prepare(
             "SELECT * FROM %i WHERE email = %s",
@@ -36,9 +61,18 @@ class CE_Subscription {
             $email
         ) );
 
+        // Already confirmed: nothing to do, and no e-mail to the address.
         if ( $existing && $existing->confirmed ) {
-            wp_send_json_error( __( 'You are already subscribed.', 'wp-club-events-simple' ) );
+            wp_send_json_success( $done );
         }
+
+        // One confirmation e-mail per address and RESEND_WAIT seconds, so the
+        // form cannot be used to flood someone's inbox.
+        $wait_key = 'ce_sub_wait_' . md5( strtolower( $email ) );
+        if ( get_transient( $wait_key ) ) {
+            wp_send_json_success( $done );
+        }
+        set_transient( $wait_key, 1, self::RESEND_WAIT );
 
         $token = bin2hex( random_bytes( 32 ) );
 
@@ -58,7 +92,29 @@ class CE_Subscription {
 
         $this->send_confirmation_email( $email, $name, $token );
 
-        wp_send_json_success( __( 'Please check your email to confirm your subscription.', 'wp-club-events-simple' ) );
+        wp_send_json_success( $done );
+    }
+
+    /**
+     * Counts this request against the visitor's hourly allowance. The IP
+     * address is only stored hashed and only for an hour.
+     */
+    private static function within_rate_limit(): bool {
+        $ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+        $key = 'ce_sub_rate_' . md5( wp_salt( 'nonce' ) . $ip );
+        $hits = (int) get_transient( $key );
+        if ( $hits >= (int) apply_filters( 'ce_subscribe_max_per_hour', self::MAX_PER_HOUR ) ) {
+            return false;
+        }
+        set_transient( $key, $hits + 1, HOUR_IN_SECONDS );
+        return true;
+    }
+
+    /** Removes sign-ups that were never confirmed within UNCONFIRMED_DAYS. */
+    private static function purge_unconfirmed(): void {
+        global $wpdb;
+        $cutoff = gmdate( 'Y-m-d H:i:s', (int) current_time( 'timestamp' ) - self::UNCONFIRMED_DAYS * DAY_IN_SECONDS ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- compared with created_at, which is site time.
+        $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE confirmed = 0 AND created_at < %s', $wpdb->prefix . 'ce_subscribers', $cutoff ) );
     }
 
     /**

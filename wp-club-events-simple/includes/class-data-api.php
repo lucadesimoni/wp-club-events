@@ -217,8 +217,12 @@ class CE_Data_API {
     public static function event_output( int $post_id ): array {
         $event              = CE_CPT::format_event( $post_id );
         $event['status']    = get_post_status( $post_id );
-        $event['content']   = (string) get_post_field( 'post_content', $post_id, 'raw' );
-        $event['editUrl']   = (string) get_edit_post_link( $post_id, 'raw' );
+        $can_edit           = current_user_can( 'edit_post', $post_id );
+        // The full text of a password-protected event only goes to editors.
+        $event['content']   = ( $can_edit || '' === (string) get_post_field( 'post_password', $post_id ) )
+            ? (string) get_post_field( 'post_content', $post_id, 'raw' )
+            : '';
+        $event['editUrl']   = $can_edit ? (string) get_edit_post_link( $post_id, 'raw' ) : '';
         $event['source']    = (string) get_post_meta( $post_id, '_ce_source', true );
         return $event;
     }
@@ -464,7 +468,7 @@ class CE_Data_API {
     public static function ability_list_events( $input = [] ) {
         $input = is_array( $input ) ? $input : [];
         $args  = [
-            'posts_per_page' => (int) ( $input['limit'] ?? 50 ),
+            'posts_per_page' => max( 1, min( 200, (int) ( $input['limit'] ?? 50 ) ) ),
             'post_status'    => $input['status'] ?? 'publish',
         ];
         if ( ! empty( $input['from'] ) || ! empty( $input['to'] ) ) {
@@ -484,8 +488,14 @@ class CE_Data_API {
             $args['event_type'] = sanitize_title( $input['type'] );
         }
         $posts = CE_CPT::get_events( $args );
-        return array_map( static function ( $p ) {
+        // Drafts, pending and private events only for those who may read them.
+        if ( 'publish' !== $args['post_status'] ) {
+            $posts = array_filter( $posts, static function ( $p ) {
+                return 'publish' === $p->post_status || current_user_can( 'read_post', $p->ID );
+            } );
+        }
+        return array_values( array_map( static function ( $p ) {
             return self::event_output( (int) $p->ID );
-        }, $posts );
+        }, $posts ) );
     }
 }

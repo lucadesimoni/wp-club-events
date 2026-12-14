@@ -241,7 +241,7 @@ class CE_Shortcodes {
         $is_center = 'center' === $atts['layout'];
 
         $query_args = [
-            'posts_per_page' => (int) $atts['limit'],
+            'posts_per_page' => self::limit( $atts['limit'], 20 ),
         ];
 
         if ( ! $atts['show_past'] ) {
@@ -366,8 +366,8 @@ class CE_Shortcodes {
             'show_search' => false,
         ], $atts, 'club_events_overview' );
 
-        $year  = isset( $_GET['ce_year'] )  ? (int) $_GET['ce_year']  : (int) current_time( 'Y' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view parameter, nothing is changed.
-        $month = isset( $_GET['ce_month'] ) ? (int) $_GET['ce_month'] : (int) current_time( 'n' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view parameter, nothing is changed.
+        $year  = self::view_year();
+        $month = isset( $_GET['ce_month'] ) ? max( 1, min( 12, (int) $_GET['ce_month'] ) ) : (int) current_time( 'n' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view parameter, nothing is changed.
 
         $month = max( 1, min( 12, $month ) );
 
@@ -506,7 +506,7 @@ class CE_Shortcodes {
             'show_past'  => false,
         ], $atts, 'club_events_list' );
 
-        $query_args = [ 'posts_per_page' => (int) $atts['limit'] ];
+        $query_args = [ 'posts_per_page' => self::limit( $atts['limit'], 5 ) ];
         if ( ! $atts['show_past'] ) {
             $query_args['upcoming'] = true;
         }
@@ -556,7 +556,7 @@ class CE_Shortcodes {
 
         $cols = max( 1, min( 4, (int) $atts['columns'] ) );
 
-        $query_args = [ 'posts_per_page' => (int) $atts['limit'] ];
+        $query_args = [ 'posts_per_page' => self::limit( $atts['limit'], 6 ) ];
         if ( ! $atts['show_past'] ) {
             $query_args['upcoming'] = true;
         }
@@ -704,7 +704,7 @@ class CE_Shortcodes {
 
         $year = (int) $atts['year'];
         if ( ! $year ) {
-            $year = isset( $_GET['ce_year'] ) ? (int) $_GET['ce_year'] : (int) current_time( 'Y' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view parameter, nothing is changed.
+            $year = self::view_year();
         }
 
         $from = "$year-01-01 00:00:00";
@@ -827,7 +827,7 @@ class CE_Shortcodes {
         $cols = max( 1, min( 4, (int) $atts['columns'] ) );
 
         $query_args = [
-            'posts_per_page' => (int) $atts['limit'],
+            'posts_per_page' => self::limit( $atts['limit'], 6 ),
             'upcoming'       => true,
         ];
         if ( $atts['event_type'] ) {
@@ -1071,7 +1071,7 @@ class CE_Shortcodes {
         $cols         = max( 1, min( 4, (int) $atts['columns'] ) );
 
         // Query the events that feed the tiles / list / timeline views.
-        $query_args = [ 'posts_per_page' => (int) $atts['limit'] ];
+        $query_args = [ 'posts_per_page' => self::limit( $atts['limit'], 60 ) ];
         if ( ! $atts['show_past'] ) {
             $query_args['upcoming'] = true;
         }
@@ -1330,6 +1330,21 @@ class CE_Shortcodes {
         return ! in_array( strtolower( trim( (string) $value ) ), [ '', 'false', '0', 'no', 'off' ], true );
     }
 
+    /** Year from ?ce_year=, kept within 100 years of today. */
+    private static function view_year(): int {
+        $now = (int) current_time( 'Y' );
+        if ( ! isset( $_GET['ce_year'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view parameter, nothing is changed.
+            return $now;
+        }
+        return max( $now - 100, min( $now + 100, (int) $_GET['ce_year'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only view parameter, nothing is changed.
+    }
+
+    /** Number of events a view may load: 1 to 200. */
+    private static function limit( $value, int $default ): int {
+        $n = (int) $value;
+        return $n < 1 ? $default : min( 200, $n );
+    }
+
     public static function heading_tag( $level ) {
         return 'h' . max( 2, min( 6, (int) $level ) );
     }
@@ -1462,6 +1477,10 @@ class CE_Shortcodes {
         <div class="ce-subscribe-wrap">
             <form class="ce-subscribe-form<?php echo get_option( 'ce_subscribe_plain_choices', '0' ) === '1' ? ' ce-subscribe-form--plain' : ''; ?>" id="ce-subscribe-form">
                 <?php wp_nonce_field( 'ce_subscribe_nonce', 'ce_subscribe_nonce_field' ); ?>
+                <div class="ce-hp" aria-hidden="true">
+                    <label for="ce-sub-website">Website</label>
+                    <input type="text" id="ce-sub-website" name="ce_website" tabindex="-1" autocomplete="off">
+                </div>
                 <?php if ( $show_heading ) : ?>
                 <h3 class="ce-subscribe-title"><?php echo esc_html( $title ); ?></h3>
                 <p class="ce-subscribe-desc"><?php echo esc_html( $description ); ?></p>
@@ -1470,12 +1489,12 @@ class CE_Shortcodes {
                 <div class="ce-form-grid">
                     <div class="ce-form-row">
                         <label for="ce-sub-name"><?php esc_html_e( 'Your Name', 'wp-club-events-simple' ); ?></label>
-                        <input type="text" id="ce-sub-name" name="name" placeholder="<?php esc_attr_e( 'Optional', 'wp-club-events-simple' ); ?>" autocomplete="name">
+                        <input type="text" id="ce-sub-name" name="name" maxlength="100" placeholder="<?php esc_attr_e( 'Optional', 'wp-club-events-simple' ); ?>" autocomplete="name">
                     </div>
 
                     <div class="ce-form-row">
                         <label for="ce-sub-email"><?php esc_html_e( 'Email Address', 'wp-club-events-simple' ); ?> <span class="required" aria-hidden="true">*</span></label>
-                        <input type="email" id="ce-sub-email" name="email" required aria-required="true" autocomplete="email" inputmode="email" placeholder="<?php esc_attr_e( 'you@example.com', 'wp-club-events-simple' ); ?>">
+                        <input type="email" id="ce-sub-email" name="email" required aria-required="true" maxlength="190" autocomplete="email" inputmode="email" placeholder="<?php esc_attr_e( 'you@example.com', 'wp-club-events-simple' ); ?>">
                     </div>
                 </div>
 
