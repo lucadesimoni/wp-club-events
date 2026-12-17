@@ -3,6 +3,26 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.19] — 2026-12-17
+
+### Added
+- **Past events stay out of the search** (Settings, on by default). Events
+  that are over no longer appear on the search results page or in Astra's
+  search dropdown; their pages stay reachable through links, and the admin
+  event list still searches everything. Lists already showed only upcoming
+  events unless "Show past events" is on.
+
+### Changed
+- **Live search counts running events as upcoming.** Multi-day events in
+  progress are listed with the upcoming ones, as in every list.
+- **Filters on phones.** Below 600 px the category and group chips fold
+  behind a "Filter" button next to the search box; a badge counts the active
+  filters. Desktop is unchanged, and without JavaScript the chips stay open.
+
+### Fixed
+- **Search field focus.** Themes such as Astra drew a dotted border around the
+  focused search field; it now keeps its solid rounded border.
+
 ## [2.1.18] — 2026-12-14
 
 ### Security

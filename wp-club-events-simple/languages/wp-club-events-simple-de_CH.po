@@ -1495,3 +1495,12 @@ msgstr "Auswahl von Gruppen und Kategorien als schlichte Liste anzeigen"
 
 msgid "Plain checkboxes without a frame around each choice, in even columns. Off: each choice is a rounded chip."
 msgstr "Einfache Checkboxen ohne Rahmen um jede Option, in gleichmässigen Spalten. Aus: Jede Option ist eine abgerundete Pille."
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Hide past events in the search"
+msgstr "Vergangene Anlässe in der Suche ausblenden"
+
+msgid "Events that are over no longer show up in the site search or the search dropdown. Their pages stay reachable through links."
+msgstr "Anlässe, die vorbei sind, erscheinen nicht mehr in der Suche und im Such-Dropdown. Die Seiten der Anlässe bleiben über Links erreichbar."

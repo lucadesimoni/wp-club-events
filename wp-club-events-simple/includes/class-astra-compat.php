@@ -472,6 +472,13 @@ CSS;
     public function live_search_query_args( array $args, $request ): array {
         $search = isset( $args['s'] ) ? trim( (string) $args['s'] ) : '';
         $types  = array_values( array_filter( (array) ( $args['post_type'] ?? [] ), 'is_string' ) );
+        // Past events stay out of the dropdown (Settings), grouped or not.
+        if ( '' !== $search && in_array( 'club_event', $types, true ) && CE_CPT::hide_past_in_search() ) {
+            $past = CE_CPT::past_event_ids();
+            if ( $past ) {
+                $args['post__not_in'] = array_merge( (array) ( $args['post__not_in'] ?? [] ), $past );
+            }
+        }
         if ( '' === $search || ! $types || ! self::live_search_grouped() ) {
             return $args;
         }
@@ -542,6 +549,9 @@ CSS;
             return [];
         }
         unset( $base['post__in'], $base['orderby'], $base['order'], $base['offset'] );
+        if ( isset( $vars['post__not_in'] ) ) {
+            $vars['post__not_in'] = array_merge( (array) ( $base['post__not_in'] ?? [] ), $vars['post__not_in'] );
+        }
         $query = new WP_Query(
             array_merge(
                 $base,
@@ -559,9 +569,12 @@ CSS;
         return array_map( 'intval', $query->posts );
     }
 
-    /** Matching events: upcoming first (soonest on top), then past ones. */
+    /**
+     * Matching events: upcoming first (soonest on top), then past ones (most
+     * recent first) unless past events are hidden from the search.
+     * "Upcoming" includes events in progress, as in every list.
+     */
     private static function live_search_event_ids( array $base, string $search, int $limit ): array {
-        $today    = CE_CPT::today() . ' 00:00:00';
         $upcoming = self::live_search_ids(
             $base,
             [
@@ -570,10 +583,13 @@ CSS;
                 'meta_key'   => '_ce_start_date',
                 'orderby'    => 'meta_value',
                 'order'      => 'ASC',
-                'meta_query' => [ [ 'key' => '_ce_start_date', 'value' => $today, 'compare' => '>=', 'type' => 'CHAR' ] ],
+                'meta_query' => [ CE_CPT::upcoming_meta_query() ],
             ],
             $limit
         );
+        if ( CE_CPT::hide_past_in_search() ) {
+            return $upcoming;
+        }
         $past = self::live_search_ids(
             $base,
             [
@@ -582,7 +598,6 @@ CSS;
                 'meta_key'     => '_ce_start_date',
                 'orderby'      => 'meta_value',
                 'order'        => 'DESC',
-                'meta_query'   => [ [ 'key' => '_ce_start_date', 'value' => $today, 'compare' => '<', 'type' => 'CHAR' ] ],
                 'post__not_in' => $upcoming ?: [ 0 ],
             ],
             $limit - count( $upcoming )

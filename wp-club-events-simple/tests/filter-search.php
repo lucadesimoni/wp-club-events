@@ -34,6 +34,7 @@ function __( $s, $d = null ) { return $s; }
 function add_action( ...$a ) {}
 function add_filter( ...$a ) {}
 function add_shortcode( ...$a ) {}
+function wp_unique_id( $p = '' ) { static $n = 0; return $p . ++$n; }
 function get_taxonomy( $t ) { return (object) [ 'labels' => (object) [ 'singular_name' => 'event_type' === $t ? 'Gruppe' : 'Kategorie' ] ]; }
 
 require $root . '/includes/class-shortcodes.php';
@@ -75,6 +76,24 @@ foreach ( [ '0', 'false', 'no', '' ] as $off ) {
 
 $bars = $call( 'filter_bars', [ 'show_filter' => true, 'show_search' => true, 'filter_by' => 'category' ], [ $events[0] ] );
 check( 'box shown even when one category leaves no chips', false !== strpos( $bars, 'ce-filter-search' ) );
+
+echo "\n=== Collapsible on phones ===\n";
+$bars = $call( 'filter_bars', [ 'show_filter' => true, 'show_search' => true, 'filter_by' => 'category' ], $events );
+check( 'Filter button rendered', false !== strpos( $bars, 'class="ce-filter-toggle"' ) );
+check( 'button starts collapsed', false !== strpos( $bars, 'aria-expanded="false"' ) );
+preg_match( '/aria-controls="([^"]+)"/', $bars, $m );
+check( 'button controls the chip panel', ! empty( $m[1] ) && false !== strpos( $bars, 'class="ce-filter-panel" id="' . $m[1] . '"' ) );
+check( 'chips sit inside the panel', strpos( $bars, 'ce-filter-panel' ) < strpos( $bars, 'ce-filter-btn' ) );
+check( 'search and button share the head row', strpos( $bars, 'ce-filter-head' ) < strpos( $bars, 'ce-filter-search' ) && strpos( $bars, 'ce-filter-search' ) < strpos( $bars, 'ce-filter-toggle' ) );
+check( 'active-filter count starts hidden', false !== strpos( $bars, 'class="ce-filter-count" hidden' ) );
+check( 'tags balanced', substr_count( $bars, '<div' ) === substr_count( $bars, '</div>' ) );
+$bars = $call( 'filter_bars', [ 'show_filter' => true, 'show_search' => true, 'filter_by' => 'category' ], [ $events[0] ] );
+check( 'no button or panel without chips', false === strpos( $bars, 'ce-filter-toggle' ) && false === strpos( $bars, 'ce-filter-panel' ) );
+check( 'tags balanced without chips', substr_count( $bars, '<div' ) === substr_count( $bars, '</div>' ) );
+$css = file_get_contents( $root . '/public/css/club-events-public.css' );
+check( 'panel folds only when the script marked the view', false !== strpos( $css, '.ce-filter-collapsible .ce-filter-panel:not(.is-open) { display: none; }' ) );
+$js = file_get_contents( $root . '/public/js/club-events-public.js' );
+check( 'script marks views collapsible and counts filters', false !== strpos( $js, "classList.add('ce-filter-collapsible')" ) && false !== strpos( $js, '.ce-filter-count' ) );
 
 echo "\n=== Searchable text ===\n";
 $data = $call( 'filter_data', $events[1] );

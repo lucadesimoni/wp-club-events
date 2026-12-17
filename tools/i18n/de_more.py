@@ -351,4 +351,9 @@ MORE = {
     "The search dropdown shows pages first, then events, then posts, at most 5 of each. Events show their date and group, posts their date. Upcoming events come before past ones.": "Die Suche zeigt zuerst Seiten, dann Anlässe, dann Beiträge, je höchstens 5. Anlässe zeigen Datum und Gruppe, Beiträge ihr Datum. Kommende Anlässe stehen vor vergangenen.",
     "Show the group and category choice as a plain list": "Auswahl von Gruppen und Kategorien als schlichte Liste anzeigen",
     "Plain checkboxes without a frame around each choice, in even columns. Off: each choice is a rounded chip.": "Einfache Checkboxen ohne Rahmen um jede Option, in gleichmäßigen Spalten. Aus: Jede Option ist eine abgerundete Pille.",
+    # Added in 2.1.19: collapsible filters on phones
+    "Filter": "Filter",
+    # Added in 2.1.19: hide past events in the search
+    "Hide past events in the search": "Vergangene Anlässe in der Suche ausblenden",
+    "Events that are over no longer show up in the site search or the search dropdown. Their pages stay reachable through links.": "Anlässe, die vorbei sind, erscheinen nicht mehr in der Suche und im Such-Dropdown. Die Seiten der Anlässe bleiben über Links erreichbar.",
 }

@@ -25,6 +25,7 @@ $options = [
     'ce_google_api_key',
     'ce_hide_archive',
     'ce_live_search_grouped',
+    'ce_hide_past_in_search',
     'ce_ics_feed_enabled',
     'ce_past_months',
     'ce_self_service_auto_publish_role',

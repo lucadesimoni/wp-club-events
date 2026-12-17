@@ -113,6 +113,23 @@
     applyFilters(wrap);
   });
 
+  // Phones: the chips fold behind a "Filter" button. The class is set here so
+  // that without the script the chips stay visible.
+  document.querySelectorAll('.ce-filter-toggle').forEach(function (toggle) {
+    var wrap = toggle.closest('[data-ce-component]');
+    if (wrap) wrap.classList.add('ce-filter-collapsible');
+  });
+
+  document.addEventListener('click', function (e) {
+    var toggle = e.target.closest('.ce-filter-toggle');
+    if (!toggle) return;
+    var panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    if (!panel) return;
+    var open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.classList.toggle('is-open', open);
+  });
+
   function activeFilters(wrap) {
     var active = {};
     wrap.querySelectorAll('.ce-filter-bar').forEach(function (bar) {
@@ -158,6 +175,13 @@
     });
     var empty = wrap.querySelector('.ce-filter-empty');
     if (empty) empty.hidden = any;
+    // Folded chips stay noticeable: the Filter button counts the active ones.
+    var count = wrap.querySelector('.ce-filter-count');
+    if (count) {
+      var n = Object.keys(active).length;
+      count.textContent = n;
+      count.hidden = !n;
+    }
   }
 
   /* ─── Copy to clipboard ───────────────────────────────────────────────── */
