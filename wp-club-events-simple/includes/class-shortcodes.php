@@ -1275,7 +1275,17 @@ class CE_Shortcodes {
         }
 
         $labelled = count( $bars ) > 1;
-        $html     = $search_html . ( $labelled ? '<div class="ce-filters">' : '' );
+        $panel_id = wp_unique_id( 'ce-filter-panel-' );
+        // On phones the script folds the chips behind this button (see
+        // .ce-filter-collapsible); without the script they simply stay open.
+        $toggle = $bars ? '<button type="button" class="ce-filter-toggle" aria-expanded="false" aria-controls="' . esc_attr( $panel_id ) . '">'
+            . '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+            . '<span>' . esc_html__( 'Filter', 'wp-club-events-simple' ) . '</span>'
+            . '<span class="ce-filter-count" hidden></span>'
+            . '</button>' : '';
+        $html = '<div class="ce-filter-head">' . $search_html . $toggle . '</div>'
+            . ( $bars ? '<div class="ce-filter-panel" id="' . esc_attr( $panel_id ) . '">' : '' )
+            . ( $labelled ? '<div class="ce-filters">' : '' );
         foreach ( $bars as $key => list( $taxonomy, $terms ) ) {
             $tax   = get_taxonomy( $taxonomy );
             $label = $tax ? $tax->labels->singular_name : '';
@@ -1289,7 +1299,7 @@ class CE_Shortcodes {
             }
             $html .= '</div>';
         }
-        $html .= $labelled ? '</div>' : '';
+        $html .= ( $labelled ? '</div>' : '' ) . ( $bars ? '</div>' : '' );
         $html .= '<p class="ce-empty ce-filter-empty" hidden>' . esc_html__( 'No events match this selection.', 'wp-club-events-simple' ) . '</p>';
         return $html;
     }

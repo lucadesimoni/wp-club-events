@@ -54,10 +54,60 @@
   color: var(--ce-text-muted);
 }
 .ce-filter-empty[hidden] { display: none; }
-/* Small screens: label on its own line, buttons wrap instead of being cut off. */
+/* Search box and (on phones) the Filter button share one row. */
+.ce-filter-head { display: flex; gap: 8px; align-items: center; }
+.ce-filter-head:empty { display: none; }
+.ce-filter-head .ce-filter-search { flex: 1 1 auto; min-width: 0; }
+.ce-filter-toggle {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  margin: 0 0 16px auto;
+  padding: 10px 16px;
+  border: 1.5px solid var(--ce-border);
+  border-radius: 999px;
+  background: var(--ce-white);
+  color: var(--ce-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+/* Themes colour every button on hover and focus; this one stays a light pill. */
+.ce-filter-head .ce-filter-toggle:hover,
+.ce-filter-head .ce-filter-toggle:focus {
+  background: var(--ce-white);
+  border-color: var(--ce-primary);
+  color: var(--ce-primary);
+}
+.ce-filter-head .ce-filter-toggle[aria-expanded="true"] {
+  background: var(--ce-primary);
+  border-color: var(--ce-primary);
+  color: var(--ce-white);
+}
+.ce-filter-toggle[aria-expanded="true"] .ce-filter-count { background: var(--ce-white); color: var(--ce-primary); }
+.ce-filter-count {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--ce-primary);
+  color: var(--ce-white);
+  font-size: 12px;
+  text-align: center;
+}
+.ce-filter-count[hidden] { display: none; }
+/* Small screens: label on its own line, buttons wrap instead of being cut off.
+   With the script running, the chips fold behind the Filter button. */
 @media (max-width: 600px) {
   .ce-filter-label { flex-basis: 100%; min-width: 0; margin-bottom: 2px; }
+  .ce-filter-collapsible .ce-filter-toggle { display: inline-flex; }
+  .ce-filter-collapsible .ce-filter-panel:not(.is-open) { display: none; }
+  .ce-filter-collapsible .ce-filter-panel { margin-bottom: 8px; }
 }
+/* Themes such as Astra draw a dotted focus border on search fields. */
+.ce-hub-search .ce-hub-search-input:focus { border-style: solid; outline: none; }
 
 /* ─── Timeline ───────────────────────────────────────────────────────────── */
 /* The timeline uses the width of its container, so it lines up with the
