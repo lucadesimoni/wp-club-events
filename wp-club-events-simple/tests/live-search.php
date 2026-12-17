@@ -62,7 +62,15 @@ class WP_REST_Response {
     public function get_data() { return $this->data; }
     public function set_data( $d ) { $this->data = $d; }
 }
-class CE_CPT { public static function today() { return '2026-12-07'; } }
+class CE_CPT {
+    public static function today() { return '2026-12-07'; }
+    // Flat stand-in the fake WP_Query understands: not over yet.
+    public static function upcoming_meta_query() { return [ 'key' => '_ce_start_date', 'value' => '2026-12-07 00:00:00', 'compare' => '>=' ]; }
+    public static function hide_past_in_search() { return '1' === get_option( 'ce_hide_past_in_search', '1' ); }
+    public static function past_event_ids() {
+        return array_keys( array_filter( $GLOBALS['posts'], fn( $p ) => 'club_event' === $p['type'] && $p['start'] < '2026-12-07 00:00:00' ) );
+    }
+}
 
 /**
  * Fake WP_Query over $GLOBALS['posts']: filters by type, search term in the
@@ -123,6 +131,7 @@ $req   = new WP_REST_Request( [ 'post_type' => 'ast_queried:post:page:club_event
 
 /* ── 1. Grouping ─────────────────────────────────────────────────────────── */
 section( '1. Groups and limits' );
+$GLOBALS['options'] = [ 'ce_hide_past_in_search' => '0' ];
 
 $args = $ls->live_search_query_args( $astra, $req );
 $ids  = $args['post__in'] ?? [];
@@ -145,9 +154,29 @@ check( 'higher limit → 5 per type cap', 5 === $count['club_event'] && 5 === $c
 
 $GLOBALS['options']['ce_live_search_grouped'] = '0';
 check( 'setting off → Astra args untouched', $astra === $ls->live_search_query_args( $astra, $req ) );
-$GLOBALS['options'] = [];
+$GLOBALS['options'] = [ 'ce_hide_past_in_search' => '0' ];
 check( 'empty search → untouched', array_merge( $astra, [ 's' => '' ] ) === $ls->live_search_query_args( array_merge( $astra, [ 's' => '' ] ), $req ) );
 check( 'no match → untouched', array_merge( $astra, [ 's' => 'zzz' ] ) === $ls->live_search_query_args( array_merge( $astra, [ 's' => 'zzz' ] ), $req ) );
+
+/* ── 1b. Past events hidden (default) ───────────────────────────────────── */
+section( '1b. Past events left out of the search' );
+$GLOBALS['options'] = [];
+check( 'on by default', CE_CPT::hide_past_in_search() );
+$args   = $ls->live_search_query_args( $astra, $req );
+$events = array_values( array_filter( $args['post__in'] ?? [], fn( $id ) => 'club_event' === $type( $id ) ) );
+check( 'only upcoming events, soonest first', [ 13, 11 ] === $events, implode( ',', $events ) );
+check( 'pages and posts still found', in_array( 1, $args['post__in'], true ) && in_array( 20, $args['post__in'], true ) );
+check( 'past ids excluded from the query', ! array_diff( [ 10, 12, 14, 15, 16 ], $args['post__not_in'] ?? [] ) );
+$GLOBALS['options']['ce_live_search_grouped'] = '0';
+$args = $ls->live_search_query_args( $astra, $req );
+check( 'ungrouped dropdown also drops past events', ! array_diff( [ 10, 12, 14, 15, 16 ], $args['post__not_in'] ?? [] ) && 'Weih' === $args['s'] );
+$args = $ls->live_search_query_args( array_merge( $astra, [ 'post_type' => [ 'post', 'page' ] ] ), $req );
+check( 'searches without events untouched', ! isset( $args['post__not_in'] ) );
+$GLOBALS['options'] = [ 'ce_hide_past_in_search' => '0' ];
+
+$cpt = file_get_contents( $root . '/includes/class-cpt.php' );
+check( 'search results page drops past events too', false !== strpos( $cpt, "'exclude_past_from_search'" ) && false !== strpos( $cpt, '! $query->is_search()' ) );
+check( 'admin search keeps every event', false !== strpos( $cpt, 'if ( is_admin() || ! $query->is_main_query()' ) );
 
 /* ── 2. Context in titles ────────────────────────────────────────────────── */
 section( '2. Title context' );

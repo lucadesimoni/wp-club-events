@@ -353,4 +353,7 @@ MORE = {
     "Plain checkboxes without a frame around each choice, in even columns. Off: each choice is a rounded chip.": "Einfache Checkboxen ohne Rahmen um jede Option, in gleichmäßigen Spalten. Aus: Jede Option ist eine abgerundete Pille.",
     # Added in 2.1.19: collapsible filters on phones
     "Filter": "Filter",
+    # Added in 2.1.19: hide past events in the search
+    "Hide past events in the search": "Vergangene Anlässe in der Suche ausblenden",
+    "Events that are over no longer show up in the site search or the search dropdown. Their pages stay reachable through links.": "Anlässe, die vorbei sind, erscheinen nicht mehr in der Suche und im Such-Dropdown. Die Seiten der Anlässe bleiben über Links erreichbar.",
 }

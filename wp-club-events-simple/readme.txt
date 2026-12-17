@@ -103,6 +103,7 @@ only the event's title and URL.
 == Changelog ==
 
 = 2.1.19 =
+* New setting, on by default: past events no longer show up in the site search or the search dropdown.
 * On phones the filter chips fold behind a "Filter" button next to the search box, with a count of active filters.
 * The focused search field keeps its solid border in themes that draw a dotted one.
 
@@ -383,7 +384,7 @@ only the event's title and URL.
 == Upgrade Notice ==
 
 = 2.1.19 =
-Tidier filters on phones.
+Tidier filters on phones; past events left out of the search.
 
 = 2.1.18 =
 Security hardening of the subscribe form, member submissions and feeds. Recommended.

@@ -44,6 +44,17 @@
                 </p>
             </div>
 
+            <div class="ce-form-row">
+                <label class="ce-checkbox-label">
+                    <input type="checkbox" name="ce_hide_past_in_search" value="1"
+                           <?php checked( get_option( 'ce_hide_past_in_search', '1' ), '1' ); ?>>
+                    <?php esc_html_e( 'Hide past events in the search', 'wp-club-events-simple' ); ?>
+                </label>
+                <p class="description">
+                    <?php esc_html_e( 'Events that are over no longer show up in the site search or the search dropdown. Their pages stay reachable through links.', 'wp-club-events-simple' ); ?>
+                </p>
+            </div>
+
             <?php if ( class_exists( 'CE_Astra_Compat' ) && CE_Astra_Compat::is_active() ) : ?>
             <div class="ce-form-row">
                 <label class="ce-checkbox-label">

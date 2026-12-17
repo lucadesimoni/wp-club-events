@@ -12,6 +12,7 @@ class CE_CPT {
         add_action( 'manage_club_event_posts_custom_column', CE_Safe::action( 'manage_club_event_posts_custom_column', [ $this, 'admin_column_content' ] ), 10, 2 );
         add_filter( 'manage_edit-club_event_sortable_columns', CE_Safe::filter( 'manage_edit-club_event_sortable_columns', [ $this, 'sortable_columns' ] ) );
         add_action( 'pre_get_posts', CE_Safe::action( 'pre_get_posts', [ $this, 'default_sort' ] ) );
+        add_action( 'pre_get_posts', CE_Safe::action( 'pre_get_posts', [ $this, 'exclude_past_from_search' ] ) );
         add_filter( 'template_include', CE_Safe::filter( 'template_include', [ $this, 'load_template' ] ) );
         add_action( 'wp_head', CE_Safe::action( 'wp_head', [ $this, 'output_event_schema' ] ), 20 );
         add_action( 'template_redirect', CE_Safe::action( 'template_redirect', [ $this, 'maybe_redirect_archive' ] ) );
@@ -464,6 +465,82 @@ class CE_CPT {
         return current_time( 'mysql' );
     }
 
+    /**
+     * Meta query for events that are not over yet: an event stays upcoming
+     * until it ends, so today's events and multi-day events in progress are
+     * kept. Dates are stored in site-local time, so compare with local "now".
+     */
+    public static function upcoming_meta_query(): array {
+        return [
+            'relation' => 'OR',
+            [
+                'key'     => '_ce_end_date',
+                'value'   => self::now(),
+                'compare' => '>=',
+                'type'    => 'CHAR', // Y-m-d H:i:s compares correctly as text on MySQL and SQLite.
+            ],
+            // Without an end date an event is kept for its whole day.
+            [
+                'relation' => 'AND',
+                [
+                    'key'     => '_ce_start_date',
+                    'value'   => self::today() . ' 00:00:00',
+                    'compare' => '>=',
+                    'type'    => 'CHAR',
+                ],
+                [
+                    'relation' => 'OR',
+                    [ 'key' => '_ce_end_date', 'compare' => 'NOT EXISTS' ],
+                    [ 'key' => '_ce_end_date', 'value' => '', 'compare' => '=' ],
+                ],
+            ],
+        ];
+    }
+
+    /** Whether past events are left out of the site search (Settings, on by default). */
+    public static function hide_past_in_search(): bool {
+        return '1' === get_option( 'ce_hide_past_in_search', '1' );
+    }
+
+    /**
+     * Ids of published events that are over. Worked out once per request:
+     * every event minus the upcoming ones.
+     */
+    public static function past_event_ids(): array {
+        static $ids = null;
+        if ( null === $ids ) {
+            $base     = [
+                'post_type'      => 'club_event',
+                'post_status'    => 'publish',
+                'posts_per_page' => -1,
+                'fields'         => 'ids',
+                'no_found_rows'  => true,
+                'suppress_filters' => false,
+            ];
+            $all      = ( new WP_Query( $base ) )->posts;
+            $upcoming = ( new WP_Query( $base + [ 'meta_query' => [ self::upcoming_meta_query() ] ] ) )->posts;
+            $ids      = array_values( array_diff( array_map( 'intval', $all ), array_map( 'intval', $upcoming ) ) );
+        }
+        return $ids;
+    }
+
+    /**
+     * Site search (search results page): leave out events that are over, so
+     * a search for "Weihnachtsfeier" finds this year's party, not every
+     * party since 2019. The admin event list keeps searching all of them.
+     *
+     * @param WP_Query $query Query.
+     */
+    public function exclude_past_from_search( $query ) {
+        if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() || ! self::hide_past_in_search() ) {
+            return;
+        }
+        $past = self::past_event_ids();
+        if ( $past ) {
+            $query->set( 'post__not_in', array_merge( (array) $query->get( 'post__not_in' ), $past ) );
+        }
+    }
+
     /** Current site-local date as `Y-m-d`. */
     public static function today() {
         return current_time( 'Y-m-d' );
@@ -551,30 +628,7 @@ class CE_CPT {
         // ends, so today's events and multi-day events in progress are kept.
         // Dates are stored in site-local time, so compare with local "now".
         if ( ! empty( $args['upcoming'] ) ) {
-            $defaults['meta_query'][] = [
-                'relation' => 'OR',
-                [
-                    'key'     => '_ce_end_date',
-                    'value'   => self::now(),
-                    'compare' => '>=',
-                    'type'    => 'CHAR', // Y-m-d H:i:s compares correctly as text on MySQL and SQLite.
-                ],
-                // Without an end date an event is kept for its whole day.
-                [
-                    'relation' => 'AND',
-                    [
-                        'key'     => '_ce_start_date',
-                        'value'   => self::today() . ' 00:00:00',
-                        'compare' => '>=',
-                        'type'    => 'CHAR', // Y-m-d H:i:s compares correctly as text on MySQL and SQLite.
-                    ],
-                    [
-                        'relation' => 'OR',
-                        [ 'key' => '_ce_end_date', 'compare' => 'NOT EXISTS' ],
-                        [ 'key' => '_ce_end_date', 'value' => '', 'compare' => '=' ],
-                    ],
-                ],
-            ];
+            $defaults['meta_query'][] = self::upcoming_meta_query();
         }
         unset( $args['upcoming'] );
 

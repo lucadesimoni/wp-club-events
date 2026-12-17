@@ -1498,3 +1498,9 @@ msgstr "Einfache Checkboxen ohne Rahmen um jede Option, in gleichmässigen Spalt
 
 msgid "Filter"
 msgstr "Filter"
+
+msgid "Hide past events in the search"
+msgstr "Vergangene Anlässe in der Suche ausblenden"
+
+msgid "Events that are over no longer show up in the site search or the search dropdown. Their pages stay reachable through links."
+msgstr "Anlässe, die vorbei sind, erscheinen nicht mehr in der Suche und im Such-Dropdown. Die Seiten der Anlässe bleiben über Links erreichbar."
