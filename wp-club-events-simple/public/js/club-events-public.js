@@ -120,6 +120,25 @@
     if (wrap) wrap.classList.add('ce-filter-collapsible');
   });
 
+  // Wide timeline: the sticky filter column stays below a fixed or sticky
+  // site header (Astra, Spectra and most themes pin the header this way).
+  var sides = document.querySelectorAll('.ce-timeline-wrap--side');
+  if (sides.length) {
+    var setStickyTop = function () {
+      var bottom = 0;
+      document.querySelectorAll('header, #masthead, .site-header, .ast-sticky-active').forEach(function (h) {
+        var pos = getComputedStyle(h).position;
+        if (pos !== 'fixed' && pos !== 'sticky') return;
+        var r = h.getBoundingClientRect();
+        if (r.top <= 1 && r.bottom > bottom && r.bottom < window.innerHeight / 2) bottom = r.bottom;
+      });
+      sides.forEach(function (w) { w.style.setProperty('--ce-sticky-top', Math.round(bottom + 24) + 'px'); });
+    };
+    setStickyTop();
+    window.addEventListener('scroll', setStickyTop, { passive: true });
+    window.addEventListener('resize', setStickyTop);
+  }
+
   document.addEventListener('click', function (e) {
     var toggle = e.target.closest('.ce-filter-toggle');
     if (!toggle) return;

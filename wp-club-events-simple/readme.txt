@@ -4,7 +4,7 @@ Tags: events, calendar, google calendar, ics, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.19
+Stable tag: 2.1.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,10 @@ only the event's title and URL.
 * `[club_events_my_events]` — user event dashboard.
 
 == Changelog ==
+
+= 2.1.20 =
+* Timeline on desktop: search and filter chips sit in a sticky column beside the list, which stays below a pinned theme header.
+* Each event is one compact row on desktop, with calendar and share as icon buttons (with tooltips).
 
 = 2.1.19 =
 * New setting, on by default: past events no longer show up in the site search or the search dropdown.
@@ -382,6 +386,9 @@ only the event's title and URL.
   embeds, ICS export, and email subscriptions.
 
 == Upgrade Notice ==
+
+= 2.1.20 =
+Modern two-column timeline on desktop.
 
 = 2.1.19 =
 Tidier filters on phones; past events left out of the search.

@@ -95,6 +95,14 @@ check( 'panel folds only when the script marked the view', false !== strpos( $cs
 $js = file_get_contents( $root . '/public/js/club-events-public.js' );
 check( 'script marks views collapsible and counts filters', false !== strpos( $js, "classList.add('ce-filter-collapsible')" ) && false !== strpos( $js, '.ce-filter-count' ) );
 
+echo "\n=== Wide layout ===\n";
+check( 'search and chips share one side column', 0 === strpos( $bars, '<div class="ce-filter-side"><div class="ce-filter-head">' ) && '</div></div></div>' === substr( rtrim( preg_replace( '/<p class="ce-empty.*$/s', '', $bars ) ), -18 ) );
+$tl = file_get_contents( $root . '/includes/class-shortcodes.php' );
+check( 'timeline marks the wide layout only with filters', false !== strpos( $tl, "' ce-timeline-wrap--side'" ) && false !== strpos( $tl, "strpos( \$filters, 'ce-filter-side' )" ) );
+check( 'side column is sticky on desktop', 1 === preg_match( '/@media \(min-width: 1024px\)[^@]*\.ce-timeline-wrap--side > \.ce-filter-side \{[^}]*position: sticky/s', $css ) );
+check( 'icon-only actions on desktop', false !== strpos( $css, '.ce-timeline-wrap--side .ce-btn-icon .ce-btn-label' ) );
+check( 'script keeps the column below a pinned header', false !== strpos( $js, "'--ce-sticky-top'" ) );
+
 echo "\n=== Searchable text ===\n";
 $data = $call( 'filter_data', $events[1] );
 check( 'events carry data-search', 1 === preg_match( '/data-search="([^"]*)"/', $data, $m ) );
