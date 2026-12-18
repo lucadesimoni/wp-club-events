@@ -3,6 +3,17 @@
 All notable changes to **WP Club Events Simple** are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.1.20] — 2026-12-18
+
+### Changed
+- **Two-column timeline on desktop** (1024px and wider). When a timeline has
+  a search box or filter chips, they move into a sticky column beside the
+  list. The script keeps that column below a fixed or sticky theme header
+  (Astra and others). Phones keep the folding Filter button.
+- **Compact event rows on desktop.** Title, details and badges sit on the
+  left, and "Details" with the calendar and share icon buttons on the right.
+  The icon buttons have tooltips, and their labels stay for screen readers.
+
 ## [2.1.19] — 2026-12-17
 
 ### Added

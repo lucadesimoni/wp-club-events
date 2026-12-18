@@ -263,10 +263,13 @@ class CE_Shortcodes {
         $posts  = CE_CPT::get_events( $query_args );
         $events = array_map( fn( $p ) => CE_CPT::format_event( $p->ID ), $posts );
 
+        $filters  = self::filter_bars( $atts, $events );
+        $wrap_cls = $is_center ? ' ce-timeline-wrap--center' : ( false !== strpos( $filters, 'ce-filter-side' ) ? ' ce-timeline-wrap--side' : '' );
+
         ob_start();
         ?>
-        <div class="ce-timeline-wrap<?php echo $is_center ? ' ce-timeline-wrap--center' : ''; ?>" data-ce-component="timeline">
-            <?php echo self::filter_bars( $atts, $events ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup built by an escaping renderer. ?>
+        <div class="ce-timeline-wrap<?php echo esc_attr( $wrap_cls ); ?>" data-ce-component="timeline">
+            <?php echo $filters; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup built by an escaping renderer. ?>
 
             <div class="ce-timeline<?php echo $is_center ? ' ce-timeline--center' : ''; ?>" id="ce-timeline">
                 <?php if ( empty( $events ) ) : ?>
@@ -332,12 +335,13 @@ class CE_Shortcodes {
                                     <a href="<?php echo esc_url( $event['url'] ); ?>" class="ce-btn ce-btn-primary">
                                         <?php esc_html_e( 'Details', 'wp-club-events-simple' ); ?>
                                     </a>
-                                    <a href="<?php echo esc_url( $event['ics'] ); ?>" class="ce-btn ce-btn-outline ce-btn-icon" aria-label="<?php esc_attr_e( 'Add to Calendar', 'wp-club-events-simple' ); ?>">
+                                    <a href="<?php echo esc_url( $event['ics'] ); ?>" class="ce-btn ce-btn-outline ce-btn-icon" aria-label="<?php esc_attr_e( 'Add to Calendar', 'wp-club-events-simple' ); ?>" title="<?php esc_attr_e( 'Add to Calendar', 'wp-club-events-simple' ); ?>">
                                         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2" y="3" width="12" height="12" rx="1.5" stroke="currentColor" fill="none"/><path d="M5 2v2M11 2v2M2 7h12" stroke="currentColor" stroke-linecap="round"/></svg>
                                         <span class="ce-btn-label"><?php esc_html_e( 'Add to Calendar', 'wp-club-events-simple' ); ?></span>
                                     </a>
                                     <button type="button" class="ce-btn ce-btn-outline ce-btn-icon ce-action-share"
                                             aria-label="<?php esc_attr_e( 'Share', 'wp-club-events-simple' ); ?>"
+                                            title="<?php esc_attr_e( 'Share', 'wp-club-events-simple' ); ?>"
                                             data-share-url="<?php echo esc_attr( $event['url'] ); ?>"
                                             data-share-title="<?php echo esc_attr( $event['title'] ); ?>">
                                         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -1283,7 +1287,9 @@ class CE_Shortcodes {
             . '<span>' . esc_html__( 'Filter', 'wp-club-events-simple' ) . '</span>'
             . '<span class="ce-filter-count" hidden></span>'
             . '</button>' : '';
-        $html = '<div class="ce-filter-head">' . $search_html . $toggle . '</div>'
+        // .ce-filter-side holds search and chips together, so a wide
+        // timeline can place them in a sticky column beside the list.
+        $html = '<div class="ce-filter-side"><div class="ce-filter-head">' . $search_html . $toggle . '</div>'
             . ( $bars ? '<div class="ce-filter-panel" id="' . esc_attr( $panel_id ) . '">' : '' )
             . ( $labelled ? '<div class="ce-filters">' : '' );
         foreach ( $bars as $key => list( $taxonomy, $terms ) ) {
@@ -1299,7 +1305,7 @@ class CE_Shortcodes {
             }
             $html .= '</div>';
         }
-        $html .= ( $labelled ? '</div>' : '' ) . ( $bars ? '</div>' : '' );
+        $html .= ( $labelled ? '</div>' : '' ) . ( $bars ? '</div>' : '' ) . '</div>';
         $html .= '<p class="ce-empty ce-filter-empty" hidden>' . esc_html__( 'No events match this selection.', 'wp-club-events-simple' ) . '</p>';
         return $html;
     }
